@@ -1,0 +1,327 @@
+[
+  {
+    "title": "Two Pointers: Opposite Ends Technique",
+    "category": "Algorithm Patterns",
+    "content": "For sorted arrays or palindromic strings, initialize two pointers at the start (left = 0) and end (right = len(arr) - 1). Move pointers inward based on comparisons such as sum vs target or character symmetry. This avoids nested iterations and reduces time complexity from O(N^2) to O(N) while maintaining O(1) auxiliary space."
+  },
+  {
+    "title": "Two Pointers: Fast and Slow Pointers (Floyd's Cycle Detection)",
+    "category": "Algorithm Patterns",
+    "content": "Use two pointers moving at different speeds—typically slow advances one step while fast advances two steps. This pattern detects cycles in linked lists, finds the middle element of a sequence in a single pass, and determines circular dependencies. If the fast pointer encounters None, no cycle exists; if fast and slow meet, a cycle is confirmed."
+  },
+  {
+    "title": "Sliding Window: Fixed Size",
+    "category": "Algorithm Patterns",
+    "content": "When evaluating contiguous subarrays of a fixed length K, calculate the metric for the initial window of size K. Advance the window across the sequence by adding the incoming element at right and removing the outgoing element at right - K. This ensures O(N) linear time by eliminating redundant recomputation of overlapping subsegments."
+  },
+  {
+    "title": "Sliding Window: Dynamic / Variable Size",
+    "category": "Algorithm Patterns",
+    "content": "For problems seeking the longest or shortest contiguous subarray satisfying a condition, expand the right boundary one element at a time while updating window state. When the condition is violated, contract the left boundary until the invariant is restored. Keep track of the optimal window length or content throughout the expansion and contraction phases."
+  },
+  {
+    "title": "Breadth-First Search (BFS) for Shortest Path",
+    "category": "Algorithm Patterns",
+    "content": "BFS explores graph or tree states level-by-level using a FIFO queue (collections.deque). It guarantees finding the shortest unweighted path from source to target. Always record visited nodes in a set immediately upon enqueueing to prevent infinite loops in cyclic graphs."
+  },
+  {
+    "title": "Depth-First Search (DFS) for Connectivity and Trees",
+    "category": "Algorithm Patterns",
+    "content": "DFS traverses as deep as possible along each branch before backtracking, naturally implemented via recursion or an explicit LIFO stack. It is optimal for finding connected components, detecting cycles in directed graphs using 3-color marking, and solving tree problems like subtree aggregations. Track visited nodes to avoid cyclic infinite recursion."
+  },
+  {
+    "title": "Dynamic Programming: 1D Memoization and Tabulation",
+    "category": "Algorithm Patterns",
+    "content": "1D dynamic programming solves problems exhibiting optimal substructure and overlapping subproblems by defining dp[i] as the solution for prefix i. Implement top-down using functools.lru_cache(None) or bottom-up by iteratively filling an array. Often, space can be optimized from O(N) to O(1) by maintaining only the last few computed variables."
+  },
+  {
+    "title": "Dynamic Programming: 2D Grid and Subsequence Alignment",
+    "category": "Algorithm Patterns",
+    "content": "For problems comparing two sequences (like Longest Common Subsequence or Edit Distance) or navigating a 2D matrix, construct a table dp[i][j]. Initialize row 0 and column 0 to handle empty prefix base cases. Space complexity can often be reduced from O(M*N) to O(min(M, N)) by storing only the previous and current rows during transitions."
+  },
+  {
+    "title": "Dynamic Programming: Knapsack Problems (0/1 and Unbounded)",
+    "category": "Algorithm Patterns",
+    "content": "In 0/1 knapsack, each item can be selected at most once; iterate capacities in reverse order (W down to weight[i]) when using a 1D array to avoid duplicate selection. In unbounded knapsack, iterate capacity forwards (weight[i] up to W) allowing items to be chosen multiple times. Ensure capacity constraints and zero-weight items are validated before looping."
+  },
+  {
+    "title": "Binary Search: Search Space Halving",
+    "category": "Algorithm Patterns",
+    "content": "Binary search finds a target in a sorted collection in O(log N) time by halving the search space at each iteration. Standard template initializes left = 0 and right = len(arr) - 1, looping while left <= right with mid = left + (right - left) // 2 to prevent integer overflow. Adjust pointers strictly to mid + 1 or mid - 1 upon inequality."
+  },
+  {
+    "title": "Binary Search: Monotonic Condition and Boundary Finding",
+    "category": "Algorithm Patterns",
+    "content": "Binary search applies to any monotonic predicate function condition(x) that transitions from False to True across an integer or real domain. Use the search interval [low, high] where low holds False and high holds True, narrowing until low + 1 == high. This is the optimal pattern for 'minimize the maximum' or 'maximize the minimum' optimization problems."
+  },
+  {
+    "title": "Recursion: Base Cases, State Passing, and Stack Depth",
+    "category": "Algorithm Patterns",
+    "content": "Every recursive function must define one or more unreachable base cases to terminate recursion cleanly. Pass minimal necessary state parameters through recursive arguments rather than mutating shared global state. Python's default recursion limit is 1000 calls; use sys.setrecursionlimit for deep trees or rewrite iteratively with an explicit stack."
+  },
+  {
+    "title": "Backtracking: Combinations, Permutations, and Subsets",
+    "category": "Algorithm Patterns",
+    "content": "Backtracking systematically explores the search tree by making a choice, recursively exploring its consequences, and undoing the choice before the next candidate. For combinations and subsets, pass a start index to prevent duplicate permutations. For permutations, maintain a boolean used array or swap elements in-place."
+  },
+  {
+    "title": "Backtracking: State Pruning with Constraints",
+    "category": "Algorithm Patterns",
+    "content": "Pruning terminates unviable recursive search paths early before exploring their subtrees, drastically reducing runtime from factorial to manageable complexity. Maintain bitmasks or hash sets for row, column, and diagonal constraints (e.g., in N-Queens or Sudoku). If a partial solution violates any invariant, immediately return without recursing deeper."
+  },
+  {
+    "title": "Divide and Conquer: Merge Sort and Recursive Splitting",
+    "category": "Algorithm Patterns",
+    "content": "Divide and conquer divides a problem into independent subproblems of equal size, solves each recursively, and combines their solutions. Merge sort splits an array in half (O(log N) depth) and merges two sorted halves in O(N) time, achieving stable O(N log N) time complexity. Ensure proper handling of leftover elements in either half during the merge step."
+  },
+  {
+    "title": "Divide and Conquer: Quickselect for K-th Element",
+    "category": "Algorithm Patterns",
+    "content": "Quickselect locates the k-th smallest or largest element in an unsorted list in O(N) average time and O(1) space. Partition the array around a chosen pivot; if the pivot lands at index k, return the element. Otherwise, recurse solely into the subarray containing index k, discarding the other partition."
+  },
+  {
+    "title": "Greedy Algorithms: Interval Scheduling and Activity Selection",
+    "category": "Algorithm Patterns",
+    "content": "Greedy algorithms make the locally optimal choice at each step hoping to find a global optimum. For interval scheduling (finding the maximum number of non-overlapping intervals), sort intervals by their end times in ascending order. Iterate through intervals and greedily select any interval whose start time is greater than or equal to the end time of the last chosen interval."
+  },
+  {
+    "title": "Topological Sort: Kahn's Algorithm (In-Degree BFS)",
+    "category": "Algorithm Patterns",
+    "content": "Kahn's algorithm orders directed acyclic graph (DAG) vertices such that every directed edge u -> v has u preceding v. Compute in-degrees for all vertices and seed a queue with vertices having in-degree 0. As vertices are dequeued and added to the topological ordering, decrement each neighbor's in-degree, enqueueing neighbors that reach 0; if total dequeued count is less than N, a cycle exists."
+  },
+  {
+    "title": "Topological Sort: DFS Post-Order Reversal",
+    "category": "Algorithm Patterns",
+    "content": "DFS topological sort traverses nodes and appends each node to an ordering list only after all of its descendants have been visited (post-order). Maintain three node states (unvisited, visiting, visited) to detect back-edges and circular dependencies. Reversing the post-order list produces a valid topological sequence if no cycles were found."
+  },
+  {
+    "title": "Monotonic Stack: Next Greater Element",
+    "category": "Algorithm Patterns",
+    "content": "A monotonic stack maintains elements in strictly increasing or decreasing order. It finds the next greater or smaller element for every position in an array in O(N) overall time. Iterate through elements and pop stack indices whose values are surpassed by the current element, resolving their next greater query in constant amortized time."
+  },
+  {
+    "title": "Monotonic Queue: Sliding Window Maximum",
+    "category": "Algorithm Patterns",
+    "content": "A monotonic deque preserves indices of candidate extrema in decreasing order of value within a sliding window. Before adding a new element, pop all smaller elements from the back because they can never be the maximum again. Then discard indices from the front that have expired outside the current window boundary."
+  },
+  {
+    "title": "Disjoint Set Union (DSU / Union-Find) with Optimizations",
+    "category": "Algorithm Patterns",
+    "content": "DSU manages partitions of elements into disjoint sets, supporting near O(1) amortized find and union operations. Implement path compression in find(x) by pointing every examined node directly to the root: parent[x] = find(parent[x]). Implement union by rank or size to attach the shallower tree beneath the deeper tree, preventing tree degradation."
+  },
+  {
+    "title": "Prefix Sums and 2D Range Queries",
+    "category": "Algorithm Patterns",
+    "content": "A prefix sum array precomputes cumulative sums up to each index, allowing any subarray sum query sum(arr[L:R+1]) to be resolved in O(1) time as prefix[R+1] - prefix[L]. In 2D grids, construct prefix[i][j] = val + prefix[i-1][j] + prefix[i][j-1] - prefix[i-1][j-1]. Query subgrid sums via inclusion-exclusion in constant time."
+  },
+  {
+    "title": "Kadane's Algorithm for Maximum Subarray Sum",
+    "category": "Algorithm Patterns",
+    "content": "Kadane's algorithm finds the maximum contiguous sum in a numerical array in O(N) time and O(1) space. Maintain current_sum = max(num, current_sum + num) and max_sum = max(max_sum, current_sum). Initialize max_sum to -infinity or the first element to correctly handle arrays containing all negative numbers."
+  },
+  {
+    "title": "Python List: Dynamic Array Mechanics and Slicing",
+    "category": "Python Data Structures",
+    "content": "Python lists are dynamically-sized arrays storing contiguous references to objects. Appending has amortized O(1) complexity due to geometric over-allocation, but inserting or deleting at index 0 requires O(N) memory shifts. Slicing (arr[a:b]) creates a shallow copy of the subsegment in O(b - a) time."
+  },
+  {
+    "title": "Python Dict: Hash Map Operations and Key Hashing",
+    "category": "Python Data Structures",
+    "content": "Python dictionaries use open-addressed hash tables with compact arrays, preserving insertion order as of Python 3.7+. Average time complexity for lookup, insertion, and deletion is O(1). Keys must be hashable and implement consistent __hash__ and __eq__ methods."
+  },
+  {
+    "title": "Python Set: Mathematical Set Operations and Membership",
+    "category": "Python Data Structures",
+    "content": "Python sets are implemented as hash tables containing only keys without values, providing average O(1) membership checks via the 'in' operator. Use built-in set operations: union (|), intersection (&), difference (-), and symmetric difference (^). Sets are mutable, while frozenset provides an immutable, hashable alternative that can be stored in sets or used as dict keys."
+  },
+  {
+    "title": "Collections Deque: Double-Ended Queues for O(1) Push/Pop",
+    "category": "Python Data Structures",
+    "content": "collections.deque is implemented as a doubly linked list of fixed-size memory blocks. It offers guaranteed O(1) append, appendleft, pop, and popleft operations from both ends. Unlike lists, deque avoids O(N) shifts when removing from the front, making it the ideal structure for BFS queues and sliding window buffers."
+  },
+  {
+    "title": "Heapq: Min-Heap Invariant and Priority Queue Operations",
+    "category": "Python Data Structures",
+    "content": "Python's heapq module provides binary min-heap algorithms built on top of standard lists. Use heapq.heappush(heap, item) and heapq.heappop(heap) to maintain heap invariants in O(log N) time, while heap[0] accesses the minimum element in O(1). Transform an arbitrary unsorted list into a valid min-heap in O(N) linear time using heapq.heapify(arr)."
+  },
+  {
+    "title": "Heapq: Max-Heap Inversion and Top-K Selection",
+    "category": "Python Data Structures",
+    "content": "To implement a max-heap using Python's heapq, store numbers negated (-val) or wrap items in tuples with inverted priority keys (-priority, item). For finding the K largest or smallest elements from a stream, maintain a heap bounded at size K. Use heapq.nlargest(k, iterable) or heapq.nsmallest(k, iterable) for efficient partial sorting."
+  },
+  {
+    "title": "Collections Defaultdict: Automatic Key Default Initialization",
+    "category": "Python Data Structures",
+    "content": "collections.defaultdict calls a callable factory (such as list, int, set) whenever an accessed key is absent. This eliminates boilerplate 'if key not in dict' checks when building adjacency lists (defaultdict(list)) or character histograms (defaultdict(int)). Be aware that querying absent keys with bracket notation mutates the dictionary by creating the entry."
+  },
+  {
+    "title": "Collections Counter: Frequency Counting and Multiset Arithmetic",
+    "category": "Python Data Structures",
+    "content": "collections.Counter is a dict subclass specialized for tallying hashable objects. It initializes frequencies in O(N) time and returns 0 for missing keys without mutating the counter. Supports multiset operations like addition, subtraction, intersection (&), union (|), and provides most_common(k) for fast top-frequency extraction."
+  },
+  {
+    "title": "Collections OrderedDict: Insertion Order and LRU Cache Mechanics",
+    "category": "Python Data Structures",
+    "content": "collections.OrderedDict remembers the order in which keys were inserted and provides specialized methods like move_to_end(key, last=True) and popitem(last=False). It is ideal for implementing Least Recently Used (LRU) caches and deterministic serialization. Equality comparisons between OrderedDict instances take key ordering into account."
+  },
+  {
+    "title": "Python Tuples and Namedtuples: Lightweight Immutable Records",
+    "category": "Python Data Structures",
+    "content": "Tuples are immutable sequences with lower memory overhead than lists, making them suitable for fixed heterogeneous records and dictionary keys. collections.namedtuple and typing.NamedTuple assign readable field names to tuple positions while retaining tuple unpackability. NamedTuples cannot be modified in-place; use _replace(**kwargs) to produce updated copies."
+  },
+  {
+    "title": "String Immutability and Efficient Concatenation",
+    "category": "Python Data Structures",
+    "content": "Strings in Python are immutable; repeated concatenation using the '+' operator in a loop creates a new string object each time, leading to quadratic O(N^2) memory copying. Instead, accumulate substrings inside a list and call ''.join(parts), which precalculates total byte size and builds the final string in linear O(N) time. For character manipulation, convert the string into a list of characters."
+  },
+  {
+    "title": "Collections ChainMap: Merging Scopes Without Copying",
+    "category": "Python Data Structures",
+    "content": "collections.ChainMap groups multiple dictionaries or mappings into a single updateable view without copying their underlying contents. Lookups search mappings sequentially from first to last, effectively simulating lexical scoping (e.g., local > enclosing > global). Mutations and deletions only affect the first dictionary in the chain."
+  },
+  {
+    "title": "Itertools Combinations and Permutations",
+    "category": "Python Stdlib Patterns",
+    "content": "itertools.combinations(iterable, r) yields r-length tuples in sorted order without replacement, while itertools.permutations(iterable, r) yields all possible ordered arrangements. Both generators produce items on demand without allocating entire result sets in memory. Elements are treated as unique based on their position rather than their value."
+  },
+  {
+    "title": "Itertools Groupby: Grouping Consecutive Elements",
+    "category": "Python Stdlib Patterns",
+    "content": "itertools.groupby(iterable, key=func) aggregates adjacent elements sharing identical evaluation under the key function. It only groups consecutive occurrences; therefore, you must sort the input sequence by the same key first if global grouping is desired. The sub-iterators returned for each group must be consumed immediately before advancing to the next group."
+  },
+  {
+    "title": "Itertools Islice, Cycle, and Chain for Stream Processing",
+    "category": "Python Stdlib Patterns",
+    "content": "itertools.islice provides slice-like slicing over arbitrary non-subscriptable iterators without loading elements into memory. itertools.chain combines multiple distinct iterables into a single seamless continuous stream. itertools.cycle infinitely repeats an iterable, useful for round-robin scheduling algorithms."
+  },
+  {
+    "title": "Itertools Accumulate: Running Prefix Reductions",
+    "category": "Python Stdlib Patterns",
+    "content": "itertools.accumulate(iterable, func=operator.add) produces a generator of cumulative sums or custom running binary reductions. By passing min or max as func, it calculates running minimums or running maximums in linear time. It accepts an initial parameter to seed the reduction before consuming elements."
+  },
+  {
+    "title": "Itertools Product: Cartesian Coordinates and Nested Loops",
+    "category": "Python Stdlib Patterns",
+    "content": "itertools.product(*iterables, repeat=1) computes the Cartesian product of input iterables, replacing deeply nested for-loops with a clean single generator. Setting repeat=N generates all combinations of length N from an alphabet (e.g. itertools.product([0, 1], repeat=3)). It consumes input iterables eagerly to allow repeated passes."
+  },
+  {
+    "title": "Functools LRU Cache and Cache Decorators",
+    "category": "Python Stdlib Patterns",
+    "content": "functools.lru_cache(maxsize=128) decorates functions with a memoization buffer, automatically caching arguments and return values. For recursive dynamic programming algorithms without memory constraints, use @functools.cache (Python 3.9+) or @lru_cache(None) for an unbounded cache. Cached arguments must be hashable, and cache_info() provides hit/miss statistics."
+  },
+  {
+    "title": "Functools Cmp_to_key: Custom Sort Comparators",
+    "category": "Python Stdlib Patterns",
+    "content": "functools.cmp_to_key converts a legacy two-argument comparator function (returning negative, zero, or positive) into a key function accepted by sorted() and list.sort(). This is essential for problems where elements have complex relative rankings that cannot be mapped to a single scalar key, such as arranging numbers to form the largest possible concatenated string."
+  },
+  {
+    "title": "Functools Partial: Function Currying and Specialization",
+    "category": "Python Stdlib Patterns",
+    "content": "functools.partial freezes a portion of a function's positional and keyword arguments, creating a new callable with a simplified signature. It is frequently used to customize callbacks, pass fixed configuration arguments to worker functions in multiprocessing, or adapt multi-argument predicates for filter() and map()."
+  },
+  {
+    "title": "Functools Reduce: Recursive Iterable Accumulation",
+    "category": "Python Stdlib Patterns",
+    "content": "functools.reduce applies a binary function cumulatively to iterable items from left to right to reduce the sequence to a single value. Always provide the optional initial argument to prevent TypeError exceptions when the input iterable is empty. For common mathematical aggregations, prefer built-ins like sum(), any(), or all() for clarity and speed."
+  },
+  {
+    "title": "Re Module: Regex Search, Match, and Capture Groups",
+    "category": "Python Stdlib Patterns",
+    "content": "Use re.search to find matches anywhere in a string, whereas re.match only matches from the beginning of the string. Compile frequent regex patterns using re.compile(pattern) for performance and readability. Use named capture groups (?P<name>pattern) and match.groupdict() to extract clean structured fields from unstructured text."
+  },
+  {
+    "title": "Re Module: Findall, Split, and Sub for Text Cleaning",
+    "category": "Python Stdlib Patterns",
+    "content": "re.findall extracts all non-overlapping matches as a list of strings or tuples of groups. re.sub(pattern, replacement, string) replaces matches and can accept a callback function for dynamic value replacement. re.split splits a string by regex delimiters, retaining delimiter groups if wrapped in parentheses."
+  },
+  {
+    "title": "String Methods: Strip, Split, Partition, and Join",
+    "category": "Python Stdlib Patterns",
+    "content": "str.partition(sep) splits a string at the first occurrence of sep and returns a 3-tuple (head, sep, tail), avoiding index error exceptions when sep is absent. str.split() with no arguments splits on arbitrary consecutive whitespace and discards empty tokens. str.strip() removes leading and trailing characters matching the given argument set."
+  },
+  {
+    "title": "Bisect Module: Sorted Array Searching and Insertion",
+    "category": "Python Stdlib Patterns",
+    "content": "The bisect module maintains sorted lists using binary search. bisect.bisect_left finds the first index where a target can be inserted to maintain order, while bisect_right finds the rightmost insertion point. bisect.insort_left inserts the element directly in O(N) time due to array resizing while avoiding a full O(N log N) resort."
+  },
+  {
+    "title": "Math Module: GCD, LCM, Comb, and Infinite Values",
+    "category": "Python Stdlib Patterns",
+    "content": "The math module offers built-in arithmetic utilities written in optimized C: math.gcd(*integers) and math.lcm(*integers) calculate greatest common divisor and least common multiple. math.comb(n, k) computes binomial coefficients without floating point rounding errors. Use math.inf and -math.inf for initializing minimum and maximum tracking variables."
+  },
+  {
+    "title": "Dataclasses: Frozen, Slots, and Factory Defaults",
+    "category": "Python Stdlib Patterns",
+    "content": "The dataclasses module automatically generates __init__, __repr__, and __eq__ methods for class definitions. Specifying @dataclass(frozen=True) produces immutable, hashable instances that can be stored in sets or dictionary keys. Setting slots=True (Python 3.10+) reduces memory consumption and accelerates attribute access by suppressing __dict__."
+  },
+  {
+    "title": "Copy Module: Shallow vs Deep Copying for Nested Structures",
+    "category": "Python Stdlib Patterns",
+    "content": "Shallow copying (copy.copy or list[:]) duplicates the outer container while preserving references to inner mutable objects. Deep copying (copy.deepcopy) recursively copies all nested containers and objects, preventing unintended side effects when modifying multidimensional matrices or tree nodes. Be mindful that deepcopy incurs higher performance overhead."
+  },
+  {
+    "title": "Defensive Input Validation and Guard Clauses",
+    "category": "Common Coding Patterns",
+    "content": "Validate input parameters at the top of functions using guard clauses and early returns. Check types, bounds, and null states before executing core algorithm logic to avoid nested indentation levels. Raise explicit standard exceptions (such as ValueError or TypeError) with informative error messages when preconditions fail."
+  },
+  {
+    "title": "Handling Empty Collections and None Values",
+    "category": "Common Coding Patterns",
+    "content": "Explicitly test for None versus falsy empty collections (such as [], {}, '', set()). Use 'if value is None:' when distinguishing an absent parameter from a valid empty container passed by caller. Return empty collections (e.g., return []) instead of None to allow callers to iterate over outputs safely without extra null checks."
+  },
+  {
+    "title": "Off-by-One Guarding and Range Invariants",
+    "category": "Common Coding Patterns",
+    "content": "Prevent off-by-one errors by clearly defining loop invariants: specify whether intervals are closed [left, right] or half-open [left, right). When iterating with range(len(arr)), remember the stop index is exclusive. When accessing arr[i+1] or arr[i-1], ensure loop bounds are constrained to range(len(arr) - 1) or range(1, len(arr))."
+  },
+  {
+    "title": "Integer Overflow, Floor Division, and Modulo Arithmetic",
+    "category": "Common Coding Patterns",
+    "content": "Python automatically supports arbitrarily large integers, eliminating 32-bit/64-bit integer overflow. However, integer division '//' floors toward negative infinity (-3 // 2 == -2), differing from C/Java truncation toward zero. For competitive programming modulo arithmetic, remember (a + b) % M == ((a % M) + (b % M)) % M."
+  },
+  {
+    "title": "Floating Point Precision and Math Isclose",
+    "category": "Common Coding Patterns",
+    "content": "Binary floating point representation causes inexact precision (such as 0.1 + 0.2 != 0.3). Never compare floats with exact equality '=='; instead, use math.isclose(a, b, rel_tol=1e-9, abs_tol=0.0). For exact monetary and decimal arithmetic, use the standard library decimal.Decimal class."
+  },
+  {
+    "title": "Granular Error Handling: Try-Except-Finally Best Practices",
+    "category": "Common Coding Patterns",
+    "content": "Catch specific exception types rather than using bare 'except:' clauses which inadvertently suppress KeyboardInterrupt and SystemExit. Place only the minimal risky operations inside the try block to avoid catching unrelated errors. Use finally blocks to guarantee resource cleanup (such as closing file descriptors or releasing locks)."
+  },
+  {
+    "title": "Multi-Level Sorting with Key Tuples and Sign Inversion",
+    "category": "Common Coding Patterns",
+    "content": "Python's sorted() and list.sort() are stable sorts powered by Timsort (O(N log N) worst-case, O(N) best-case). To sort by multiple criteria, return a tuple from the key lambda: key=lambda x: (x.category, -x.priority). Negating numeric fields allows ascending and descending ordering within the same sort pass."
+  },
+  {
+    "title": "In-Place Array Mutation with Constant Auxiliary Space",
+    "category": "Common Coding Patterns",
+    "content": "When required to modify an array in-place with O(1) extra memory, use two pointers—one reading and one writing (e.g., remove duplicates from sorted array). For array rotations, reverse the entire array then reverse the two sub-segments individually. Avoid operations that trigger hidden allocations such as list slicing inside a loop."
+  },
+  {
+    "title": "Matrix Manipulations: Transposition, Rotation, and Boundary Checks",
+    "category": "Common Coding Patterns",
+    "content": "To transpose a 2D matrix, use [list(row) for row in zip(*matrix)]. To rotate a matrix 90 degrees clockwise in-place, reverse the rows top-to-bottom and then transpose along the main diagonal. Always verify that coordinates satisfy 0 <= r < num_rows and 0 <= c < num_cols before accessing matrix[r][c]."
+  },
+  {
+    "title": "Bit Manipulation: Bitmasks, Bit Shifts, and XOR Properties",
+    "category": "Common Coding Patterns",
+    "content": "Bit manipulation performs arithmetic and set operations at hardware register speed. Bitwise XOR has unique properties: x ^ x == 0 and x ^ 0 == x, enabling single missing number discovery. Check if the k-th bit is set using (n >> k) & 1, toggle it using n ^ (1 << k), and clear it using n & ~(1 << k)."
+  },
+  {
+    "title": "Bit Manipulation: Brian Kernighan's Algorithm for Set Bits",
+    "category": "Common Coding Patterns",
+    "content": "Brian Kernighan's algorithm counts the number of set bits (1s) in an integer in O(K) iterations, where K is the number of set bits. The expression n & (n - 1) clears the lowest set bit of n; repeating this until n reaches 0 counts set bits efficiently. Similarly, n > 0 and (n & (n - 1)) == 0 checks if n is an exact power of two."
+  },
+  {
+    "title": "Avoiding Mutable Default Arguments in Functions",
+    "category": "Common Coding Patterns",
+    "content": "Default argument expressions in Python are evaluated once at function definition time, not at invocation. Using mutable default arguments like def add_item(item, items=[]): causes state to persist across calls. Always set the default to None and initialize a new container inside the function body: if items is None: items = []."
+  },
+  {
+    "title": "Context Managers and Custom Resource Management",
+    "category": "Common Coding Patterns",
+    "content": "Context managers guarantee deterministic acquisition and release of resources through the 'with' statement. Implement custom context managers by defining __enter__ and __exit__ methods on a class, or by using contextlib.contextmanager with a yield statement. The __exit__ handler runs even if exceptions occur inside the block."
+  }
+]

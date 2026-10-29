@@ -96,64 +96,64 @@
     }
   },
   "simulated_rl_metrics": {
-    "accuracy_pct": 94.75982532751091,
+    "accuracy_pct": 93.44978165938865,
     "total_evaluated": 229,
-    "passed_count": 217,
-    "mean_steps": 5.152838427947598,
-    "mean_reward": 23.494759825327506,
+    "passed_count": 214,
+    "mean_steps": 5.192139737991266,
+    "mean_reward": 23.26943231441048,
     "difficulty_breakdown": {
       "Easy": {
         "total": 122,
-        "passed": 117,
-        "accuracy_pct": 95.90163934426229,
-        "mean_steps": 5.008196721311475,
-        "mean_reward": 23.591803278688527
+        "passed": 116,
+        "accuracy_pct": 95.08196721311475,
+        "mean_steps": 4.909836065573771,
+        "mean_reward": 23.340163934426226
       },
       "Medium": {
         "total": 94,
-        "passed": 88,
-        "accuracy_pct": 93.61702127659575,
-        "mean_steps": 5.276595744680851,
-        "mean_reward": 23.378723404255318
+        "passed": 86,
+        "accuracy_pct": 91.48936170212765,
+        "mean_steps": 5.468085106382978,
+        "mean_reward": 23.12765957446808
       },
       "Hard": {
         "total": 13,
         "passed": 12,
         "accuracy_pct": 92.3076923076923,
-        "mean_steps": 5.615384615384615,
-        "mean_reward": 23.423076923076923
+        "mean_steps": 5.846153846153846,
+        "mean_reward": 23.63076923076923
       }
     },
     "category_breakdown": {
       "Arrays": {
         "total": 29,
-        "passed": 27,
-        "accuracy_pct": 93.10344827586206,
-        "mean_steps": 5.0344827586206895
+        "passed": 29,
+        "accuracy_pct": 100.0,
+        "mean_steps": 5.344827586206897
       },
       "Data Structures": {
         "total": 16,
-        "passed": 15,
-        "accuracy_pct": 93.75,
+        "passed": 14,
+        "accuracy_pct": 87.5,
         "mean_steps": 5.5
       },
       "Dynamic Programming": {
         "total": 11,
-        "passed": 11,
-        "accuracy_pct": 100.0,
-        "mean_steps": 4.818181818181818
+        "passed": 10,
+        "accuracy_pct": 90.9090909090909,
+        "mean_steps": 5.636363636363637
       },
       "Math": {
         "total": 101,
-        "passed": 97,
-        "accuracy_pct": 96.03960396039604,
-        "mean_steps": 5.188118811881188
+        "passed": 93,
+        "accuracy_pct": 92.07920792079209,
+        "mean_steps": 5.099009900990099
       },
       "Recursion": {
         "total": 6,
-        "passed": 6,
-        "accuracy_pct": 100.0,
-        "mean_steps": 5.5
+        "passed": 4,
+        "accuracy_pct": 66.66666666666666,
+        "mean_steps": 6.0
       },
       "Searching & Sorting": {
         "total": 21,
@@ -163,15 +163,15 @@
       },
       "Strings": {
         "total": 35,
-        "passed": 31,
-        "accuracy_pct": 88.57142857142857,
-        "mean_steps": 4.857142857142857
+        "passed": 34,
+        "accuracy_pct": 97.14285714285714,
+        "mean_steps": 5.0285714285714285
       },
       "Trees & Graphs": {
         "total": 10,
         "passed": 10,
         "accuracy_pct": 100.0,
-        "mean_steps": 5.5
+        "mean_steps": 4.6
       }
     },
     "results": [
@@ -196,17 +196,17 @@
         "id": "HumanEval_1",
         "difficulty": "Medium",
         "category": "Data Structures",
-        "passed": true,
+        "passed": false,
         "steps": 7,
-        "reward": 26.200000000000003,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -256,13 +256,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -301,13 +298,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -318,10 +312,13 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -346,13 +343,10 @@
         "difficulty": "Medium",
         "category": "Strings",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -377,13 +371,10 @@
         "difficulty": "Easy",
         "category": "Arrays",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -442,10 +433,13 @@
         "difficulty": "Easy",
         "category": "Strings",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -504,13 +498,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -521,10 +512,13 @@
         "difficulty": "Easy",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -605,6 +599,23 @@
         "difficulty": "Easy",
         "category": "Strings",
         "passed": true,
+        "steps": 7,
+        "reward": 26.200000000000003,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ReviewAgent",
+          "Terminate"
+        ]
+      },
+      {
+        "id": "HumanEval_29",
+        "difficulty": "Easy",
+        "category": "Strings",
+        "passed": true,
         "steps": 4,
         "reward": 23.5,
         "trajectory": [
@@ -615,34 +626,14 @@
         ]
       },
       {
-        "id": "HumanEval_29",
-        "difficulty": "Easy",
-        "category": "Strings",
-        "passed": false,
-        "steps": 7,
-        "reward": 6.300000000000001,
-        "trajectory": [
-          "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
-        ]
-      },
-      {
         "id": "HumanEval_30",
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -684,13 +675,10 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -701,10 +689,13 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -732,13 +723,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -763,13 +751,10 @@
         "difficulty": "Easy",
         "category": "Trees & Graphs",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -794,10 +779,13 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -808,13 +796,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -839,10 +824,13 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -852,40 +840,23 @@
         "id": "HumanEval_44",
         "difficulty": "Easy",
         "category": "Math",
-        "passed": true,
+        "passed": false,
         "steps": 7,
-        "reward": 26.200000000000003,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
         "id": "HumanEval_45",
         "difficulty": "Easy",
         "category": "Arrays",
-        "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
-        "trajectory": [
-          "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
-        ]
-      },
-      {
-        "id": "HumanEval_46",
-        "difficulty": "Easy",
-        "category": "Math",
         "passed": true,
         "steps": 4,
         "reward": 23.5,
@@ -897,17 +868,31 @@
         ]
       },
       {
-        "id": "HumanEval_47",
+        "id": "HumanEval_46",
         "difficulty": "Easy",
-        "category": "Searching & Sorting",
-        "passed": true,
+        "category": "Math",
+        "passed": false,
         "steps": 7,
-        "reward": 26.200000000000003,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
+        ]
+      },
+      {
+        "id": "HumanEval_47",
+        "difficulty": "Easy",
+        "category": "Searching & Sorting",
+        "passed": true,
+        "steps": 4,
+        "reward": 23.5,
+        "trajectory": [
+          "CodingAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -918,10 +903,13 @@
         "difficulty": "Easy",
         "category": "Strings",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -988,10 +976,13 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1033,10 +1024,13 @@
         "difficulty": "Medium",
         "category": "Data Structures",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1047,10 +1041,13 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1092,13 +1089,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1126,13 +1120,10 @@
         "difficulty": "Easy",
         "category": "Arrays",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1207,14 +1198,17 @@
         "id": "HumanEval_67",
         "difficulty": "Easy",
         "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -1264,13 +1258,10 @@
         "difficulty": "Easy",
         "category": "Arrays",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1281,10 +1272,13 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1309,6 +1303,20 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
+        "steps": 4,
+        "reward": 23.5,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ReviewAgent",
+          "Terminate"
+        ]
+      },
+      {
+        "id": "HumanEval_75",
+        "difficulty": "Medium",
+        "category": "Math",
+        "passed": true,
         "steps": 7,
         "reward": 26.200000000000003,
         "trajectory": [
@@ -1322,28 +1330,17 @@
         ]
       },
       {
-        "id": "HumanEval_75",
-        "difficulty": "Medium",
-        "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
-        "trajectory": [
-          "CodingAgent",
-          "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
-        ]
-      },
-      {
         "id": "HumanEval_76",
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1396,13 +1393,10 @@
         "difficulty": "Easy",
         "category": "Strings",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1483,10 +1477,13 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1510,17 +1507,14 @@
         "id": "HumanEval_88",
         "difficulty": "Easy",
         "category": "Searching & Sorting",
-        "passed": false,
-        "steps": 7,
-        "reward": 6.300000000000001,
+        "passed": true,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -1545,13 +1539,10 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1562,13 +1553,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1579,13 +1567,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1609,14 +1594,17 @@
         "id": "HumanEval_94",
         "difficulty": "Medium",
         "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -1640,14 +1628,17 @@
         "id": "HumanEval_96",
         "difficulty": "Medium",
         "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -1669,13 +1660,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1728,13 +1716,10 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1786,17 +1771,14 @@
         "id": "HumanEval_106",
         "difficulty": "Medium",
         "category": "Math",
-        "passed": false,
-        "steps": 7,
-        "reward": 6.300000000000001,
+        "passed": true,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -1804,10 +1786,13 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1835,13 +1820,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1852,6 +1834,20 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
+        "steps": 4,
+        "reward": 23.5,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ReviewAgent",
+          "Terminate"
+        ]
+      },
+      {
+        "id": "HumanEval_111",
+        "difficulty": "Medium",
+        "category": "Data Structures",
+        "passed": true,
         "steps": 7,
         "reward": 26.200000000000003,
         "trajectory": [
@@ -1865,31 +1861,17 @@
         ]
       },
       {
-        "id": "HumanEval_111",
-        "difficulty": "Medium",
-        "category": "Data Structures",
-        "passed": false,
+        "id": "HumanEval_112",
+        "difficulty": "Easy",
+        "category": "Strings",
+        "passed": true,
         "steps": 7,
-        "reward": 6.300000000000001,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
-        ]
-      },
-      {
-        "id": "HumanEval_112",
-        "difficulty": "Easy",
-        "category": "Strings",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
-        "trajectory": [
-          "CodingAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1914,10 +1896,13 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1941,14 +1926,17 @@
         "id": "HumanEval_116",
         "difficulty": "Easy",
         "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -1973,13 +1961,10 @@
         "difficulty": "Medium",
         "category": "Strings",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -1990,13 +1975,10 @@
         "difficulty": "Medium",
         "category": "Data Structures",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2020,17 +2002,14 @@
         "id": "HumanEval_121",
         "difficulty": "Easy",
         "category": "Arrays",
-        "passed": false,
-        "steps": 7,
-        "reward": 6.300000000000001,
+        "passed": true,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2038,10 +2017,13 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2069,13 +2051,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2086,10 +2065,13 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2117,13 +2099,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2181,17 +2160,14 @@
         "id": "HumanEval_131",
         "difficulty": "Medium",
         "category": "Math",
-        "passed": false,
-        "steps": 7,
-        "reward": 6.300000000000001,
+        "passed": true,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2199,10 +2175,13 @@
         "difficulty": "Medium",
         "category": "Dynamic Programming",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2240,14 +2219,17 @@
         "id": "HumanEval_135",
         "difficulty": "Easy",
         "category": "Searching & Sorting",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -2255,13 +2237,10 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2285,14 +2264,17 @@
         "id": "HumanEval_138",
         "difficulty": "Easy",
         "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -2316,17 +2298,17 @@
         "id": "HumanEval_140",
         "difficulty": "Hard",
         "category": "Strings",
-        "passed": false,
+        "passed": true,
         "steps": 7,
-        "reward": 6.300000000000001,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2334,10 +2316,13 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2361,17 +2346,17 @@
         "id": "HumanEval_143",
         "difficulty": "Medium",
         "category": "Math",
-        "passed": false,
+        "passed": true,
         "steps": 7,
-        "reward": 6.300000000000001,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2379,10 +2364,13 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2438,10 +2426,13 @@
         "difficulty": "Medium",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2465,14 +2456,17 @@
         "id": "HumanEval_150",
         "difficulty": "Medium",
         "category": "Math",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -2511,13 +2505,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2584,13 +2575,10 @@
         "difficulty": "Easy",
         "category": "Trees & Graphs",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2615,13 +2603,10 @@
         "difficulty": "Easy",
         "category": "Arrays",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2663,10 +2648,13 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2690,17 +2678,17 @@
         "id": "CUSTOM_002",
         "difficulty": "Easy",
         "category": "Strings",
-        "passed": false,
+        "passed": true,
         "steps": 7,
-        "reward": 6.300000000000001,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2750,10 +2738,13 @@
         "difficulty": "Easy",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2778,10 +2769,13 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2791,17 +2785,17 @@
         "id": "CUSTOM_009",
         "difficulty": "Medium",
         "category": "Arrays",
-        "passed": false,
+        "passed": true,
         "steps": 7,
-        "reward": 6.300000000000001,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2809,10 +2803,13 @@
         "difficulty": "Hard",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2836,17 +2833,14 @@
         "id": "CUSTOM_012",
         "difficulty": "Easy",
         "category": "Math",
-        "passed": false,
-        "steps": 7,
-        "reward": 6.300000000000001,
+        "passed": true,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent"
+          "ReviewAgent",
+          "Terminate"
         ]
       },
       {
@@ -2854,13 +2848,10 @@
         "difficulty": "Medium",
         "category": "Math",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2871,13 +2862,10 @@
         "difficulty": "Easy",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2888,10 +2876,13 @@
         "difficulty": "Medium",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2919,13 +2910,10 @@
         "difficulty": "Easy",
         "category": "Data Structures",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2935,14 +2923,17 @@
         "id": "CUSTOM_018",
         "difficulty": "Medium",
         "category": "Data Structures",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -2950,10 +2941,13 @@
         "difficulty": "Easy",
         "category": "Dynamic Programming",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2964,10 +2958,13 @@
         "difficulty": "Hard",
         "category": "Dynamic Programming",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2978,13 +2975,10 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -2995,10 +2989,13 @@
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3007,20 +3004,6 @@
       {
         "id": "CUSTOM_023",
         "difficulty": "Easy",
-        "category": "Arrays",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
-        "trajectory": [
-          "CodingAgent",
-          "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
-        ]
-      },
-      {
-        "id": "CUSTOM_024",
-        "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
         "steps": 7,
@@ -3036,7 +3019,7 @@
         ]
       },
       {
-        "id": "CUSTOM_025",
+        "id": "CUSTOM_024",
         "difficulty": "Medium",
         "category": "Arrays",
         "passed": true,
@@ -3044,6 +3027,23 @@
         "reward": 23.5,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ReviewAgent",
+          "Terminate"
+        ]
+      },
+      {
+        "id": "CUSTOM_025",
+        "difficulty": "Medium",
+        "category": "Arrays",
+        "passed": true,
+        "steps": 7,
+        "reward": 26.200000000000003,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3095,20 +3095,6 @@
         "id": "CUSTOM_029",
         "difficulty": "Medium",
         "category": "Strings",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
-        "trajectory": [
-          "CodingAgent",
-          "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
-        ]
-      },
-      {
-        "id": "CUSTOM_030",
-        "difficulty": "Medium",
-        "category": "Strings",
         "passed": false,
         "steps": 7,
         "reward": 6.300000000000001,
@@ -3123,14 +3109,34 @@
         ]
       },
       {
+        "id": "CUSTOM_030",
+        "difficulty": "Medium",
+        "category": "Strings",
+        "passed": true,
+        "steps": 7,
+        "reward": 26.200000000000003,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ReviewAgent",
+          "Terminate"
+        ]
+      },
+      {
         "id": "CUSTOM_031",
         "difficulty": "Easy",
         "category": "Strings",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3155,10 +3161,13 @@
         "difficulty": "Medium",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3183,13 +3192,10 @@
         "difficulty": "Medium",
         "category": "Searching & Sorting",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3261,6 +3267,40 @@
         "id": "CUSTOM_040",
         "difficulty": "Medium",
         "category": "Recursion",
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
+        ]
+      },
+      {
+        "id": "CUSTOM_041",
+        "difficulty": "Medium",
+        "category": "Recursion",
+        "passed": false,
+        "steps": 7,
+        "reward": 6.300000000000001,
+        "trajectory": [
+          "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
+        ]
+      },
+      {
+        "id": "CUSTOM_042",
+        "difficulty": "Medium",
+        "category": "Recursion",
         "passed": true,
         "steps": 7,
         "reward": 26.200000000000003,
@@ -3269,34 +3309,6 @@
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
-          "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
-        ]
-      },
-      {
-        "id": "CUSTOM_041",
-        "difficulty": "Medium",
-        "category": "Recursion",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
-        "trajectory": [
-          "CodingAgent",
-          "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
-        ]
-      },
-      {
-        "id": "CUSTOM_042",
-        "difficulty": "Medium",
-        "category": "Recursion",
-        "passed": true,
-        "steps": 4,
-        "reward": 23.5,
-        "trajectory": [
-          "CodingAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3307,13 +3319,10 @@
         "difficulty": "Hard",
         "category": "Recursion",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3324,10 +3333,13 @@
         "difficulty": "Medium",
         "category": "Trees & Graphs",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3352,13 +3364,10 @@
         "difficulty": "Medium",
         "category": "Trees & Graphs",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3397,13 +3406,10 @@
         "difficulty": "Medium",
         "category": "Trees & Graphs",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3414,13 +3420,10 @@
         "difficulty": "Medium",
         "category": "Dynamic Programming",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3448,10 +3451,13 @@
         "difficulty": "Medium",
         "category": "Dynamic Programming",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3475,17 +3481,17 @@
         "id": "CUSTOM_054",
         "difficulty": "Hard",
         "category": "Dynamic Programming",
-        "passed": true,
+        "passed": false,
         "steps": 7,
-        "reward": 26.200000000000003,
+        "reward": 6.300000000000001,
         "trajectory": [
           "CodingAgent",
           "TestingAgent",
           "ErrorAnalysisAgent",
           "SelfRepairAgent",
           "TestingAgent",
-          "ReviewAgent",
-          "Terminate"
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent"
         ]
       },
       {
@@ -3507,10 +3513,13 @@
         "difficulty": "Medium",
         "category": "Data Structures",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3549,13 +3558,10 @@
         "difficulty": "Easy",
         "category": "Data Structures",
         "passed": true,
-        "steps": 7,
-        "reward": 26.200000000000003,
+        "steps": 4,
+        "reward": 23.5,
         "trajectory": [
           "CodingAgent",
-          "TestingAgent",
-          "ErrorAnalysisAgent",
-          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3622,10 +3628,13 @@
         "difficulty": "Easy",
         "category": "Math",
         "passed": true,
-        "steps": 4,
-        "reward": 23.5,
+        "steps": 7,
+        "reward": 26.200000000000003,
         "trajectory": [
           "CodingAgent",
+          "TestingAgent",
+          "ErrorAnalysisAgent",
+          "SelfRepairAgent",
           "TestingAgent",
           "ReviewAgent",
           "Terminate"
@@ -3651,8 +3660,8 @@
     "baseline": {
       "accuracy_pct": 100.0,
       "mean_steps": 6.0,
-      "mean_time_seconds": 54.63207221031189,
-      "mean_quality_score": 0.975,
+      "mean_time_seconds": 55.539215445518494,
+      "mean_quality_score": 0.95,
       "assertions_passed": 16,
       "assertions_total": 16,
       "assertion_pass_rate_pct": 100.0,
@@ -3662,7 +3671,7 @@
           "difficulty": "Easy",
           "passed": true,
           "steps": 6,
-          "time_seconds": 17.297215461730957,
+          "time_seconds": 4.887795925140381,
           "passed_assertions": 4,
           "total_assertions": 4,
           "quality_score": 0.95,
@@ -3680,7 +3689,7 @@
           "difficulty": "Medium",
           "passed": true,
           "steps": 6,
-          "time_seconds": 70.96731853485107,
+          "time_seconds": 58.957974433898926,
           "passed_assertions": 4,
           "total_assertions": 4,
           "quality_score": 0.95,
@@ -3698,10 +3707,10 @@
           "difficulty": "Medium",
           "passed": true,
           "steps": 6,
-          "time_seconds": 55.549556493759155,
+          "time_seconds": 76.61006689071655,
           "passed_assertions": 4,
           "total_assertions": 4,
-          "quality_score": 1.0,
+          "quality_score": 0.95,
           "actions": [
             "RequirementAnalyzer",
             "PlanningAgent",
@@ -3716,10 +3725,10 @@
           "difficulty": "Hard",
           "passed": true,
           "steps": 6,
-          "time_seconds": 74.71419835090637,
+          "time_seconds": 81.70102453231812,
           "passed_assertions": 4,
           "total_assertions": 4,
-          "quality_score": 1.0,
+          "quality_score": 0.95,
           "actions": [
             "RequirementAnalyzer",
             "PlanningAgent",
@@ -3734,8 +3743,8 @@
     "rl_orchestrator": {
       "accuracy_pct": 100.0,
       "mean_steps": 4.0,
-      "mean_time_seconds": 49.207053542137146,
-      "mean_quality_score": 0.9624999999999999,
+      "mean_time_seconds": 57.71442097425461,
+      "mean_quality_score": 0.975,
       "assertions_passed": 16,
       "assertions_total": 16,
       "assertion_pass_rate_pct": 100.0,
@@ -3745,7 +3754,7 @@
           "difficulty": "Easy",
           "passed": true,
           "steps": 4,
-          "time_seconds": 37.337334871292114,
+          "time_seconds": 46.36140155792236,
           "reward": 17.6,
           "passed_assertions": 4,
           "total_assertions": 4,
@@ -3761,7 +3770,7 @@
           "difficulty": "Medium",
           "passed": true,
           "steps": 4,
-          "time_seconds": 42.46825838088989,
+          "time_seconds": 72.60082459449768,
           "reward": 17.6,
           "passed_assertions": 4,
           "total_assertions": 4,
@@ -3777,11 +3786,11 @@
           "difficulty": "Medium",
           "passed": true,
           "steps": 4,
-          "time_seconds": 48.433690547943115,
-          "reward": 17.6,
+          "time_seconds": 52.29596710205078,
+          "reward": 17.7,
           "passed_assertions": 4,
           "total_assertions": 4,
-          "quality_score": 0.95,
+          "quality_score": 1.0,
           "trajectory": [
             "CodingAgent",
             "ReviewAgent",
@@ -3793,7 +3802,7 @@
           "difficulty": "Hard",
           "passed": true,
           "steps": 4,
-          "time_seconds": 68.58893036842346,
+          "time_seconds": 59.59949064254761,
           "reward": 17.7,
           "passed_assertions": 4,
           "total_assertions": 4,
@@ -3808,9 +3817,9 @@
     },
     "comparison": {
       "step_reduction_pct": 33.33333333333333,
-      "latency_reduction_pct": 9.930098655768658,
-      "speedup_factor": 1.110248801292871
+      "latency_reduction_pct": -3.916521886899707,
+      "speedup_factor": 0.9623108836228915
     }
   },
-  "timestamp": "2026-09-12 00:13:00"
+  "timestamp": "2026-09-18 12:09:20"
 }

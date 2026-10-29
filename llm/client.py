@@ -6,6 +6,11 @@ from typing import Optional, Type, TypeVar
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
+try:
+    from utils.cost_tracker import cost_tracker
+except ImportError:
+    cost_tracker = None
+
 load_dotenv()
 
 T = TypeVar("T", bound=BaseModel)
@@ -23,6 +28,10 @@ class LLMClient:
         self.openrouter_client = None
         self.openai_client = None
         self.ollama_client = None
+
+        self.total_tokens_used = 0
+        self.total_prompt_tokens = 0
+        self.total_completion_tokens = 0
         
         # 1. Groq (Free: 14,400 requests/day, fast inference)
         if self.groq_key:
@@ -87,8 +96,24 @@ class LLMClient:
             return """1. Validate inputs and boundary constraints.\n2. Formulate core mathematical / algorithmic logic.\n3. Handle edge cases.\n4. Return optimal output."""
         elif "lead qa engineer" in sys_str or "unit test assertions" in prompt_lower:
             return """# Auto-generated verification tests\nassert True"""
+        elif "algorithm specialist" in sys_str or "retrieved reference knowledge" in prompt_lower:
+            return """Focus on applying optimal data structures and time complexity guarantees outlined in the reference documents, guarding against empty inputs, off-by-one errors, and boundary constraints."""
         else:
             return """def solution(*args, **kwargs):\n    return True"""
+
+    def get_token_usage(self) -> dict:
+        return {
+            "total_tokens": self.total_tokens_used,
+            "prompt_tokens": self.total_prompt_tokens,
+            "completion_tokens": self.total_completion_tokens,
+        }
+
+    def reset_token_usage(self) -> dict:
+        usage = self.get_token_usage()
+        self.total_tokens_used = 0
+        self.total_prompt_tokens = 0
+        self.total_completion_tokens = 0
+        return usage
 
     def generate(
         self,
@@ -124,7 +149,26 @@ class LLMClient:
                     )
                     content = resp.choices[0].message.content or ""
                     clean_res = self._clean_output(content)
+                    if hasattr(resp, "usage") and resp.usage:
+                        p_toks = getattr(resp.usage, "prompt_tokens", 0) or 0
+                        c_toks = getattr(resp.usage, "completion_tokens", 0) or 0
+                        t_toks = getattr(resp.usage, "total_tokens", p_toks + c_toks) or (p_toks + c_toks)
+                        self.total_prompt_tokens += p_toks
+                        self.total_completion_tokens += c_toks
+                        self.total_tokens_used += t_toks
+                    else:
+                        est = (len(prompt) + len(clean_res)) // 4
+                        self.total_tokens_used += est
+
                     if clean_res:
+                        if cost_tracker:
+                            cost_tracker.record_call(
+                                agent_name="LLMClient",
+                                prompt_tokens=p_toks,
+                                completion_tokens=c_toks,
+                                provider="groq",
+                                model=chosen_model
+                            )
                         return clean_res
                 except Exception as e:
                     print(f"[Groq Notice attempt {attempt+1}]: {e}")

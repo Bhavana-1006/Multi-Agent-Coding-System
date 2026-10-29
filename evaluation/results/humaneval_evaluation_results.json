@@ -1,0 +1,2492 @@
+{
+  "metadata": {
+    "timestamp": "2026-10-26T13:08:06Z",
+    "total_problems": 5,
+    "n_samples": 10,
+    "k_values": [
+      1,
+      5,
+      10
+    ],
+    "mode": "simulated",
+    "model_path": "training/models/ppo_orchestrator.zip"
+  },
+  "summary": {
+    "metadata": {
+      "timestamp": "2026-10-26T13:08:06Z",
+      "total_problems": 5,
+      "n_samples": 10,
+      "k_values": [
+        1,
+        5,
+        10
+      ],
+      "mode": "simulated",
+      "model_path": "training/models/ppo_orchestrator.zip"
+    },
+    "baseline": {
+      "pass_at_k": {
+        "pass@1": 82.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "pass_at_k_stderr": {
+        "pass@1_stderr": 3.35,
+        "pass@5_stderr": 0.0,
+        "pass@10_stderr": 0.0
+      },
+      "mean_steps": 6.0,
+      "mean_exec_time_sec": 0.206,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4264.2,
+      "mean_cost_usd": 0.0,
+      "total_problems": 5,
+      "difficulty_breakdown": {
+        "Easy": {
+          "count": 3,
+          "pass@1": 83.33,
+          "pass@5": 100.0,
+          "pass@10": 100.0,
+          "mean_steps": 6.0
+        },
+        "Medium": {
+          "count": 2,
+          "pass@1": 80.0,
+          "pass@5": 100.0,
+          "pass@10": 100.0,
+          "mean_steps": 6.0
+        }
+      },
+      "category_breakdown": {
+        "Arrays": {
+          "count": 1,
+          "pass@1": 90.0,
+          "pass@5": 100.0,
+          "pass@10": 100.0
+        },
+        "Data Structures": {
+          "count": 1,
+          "pass@1": 90.0,
+          "pass@5": 100.0,
+          "pass@10": 100.0
+        },
+        "Math": {
+          "count": 3,
+          "pass@1": 76.67,
+          "pass@5": 100.0,
+          "pass@10": 100.0
+        }
+      },
+      "error_distribution": {
+        "AssertionError": 9
+      }
+    },
+    "rl": {
+      "pass_at_k": {
+        "pass@1": 74.0,
+        "pass@5": 99.92,
+        "pass@10": 100.0
+      },
+      "pass_at_k_stderr": {
+        "pass@1_stderr": 6.07,
+        "pass@5_stderr": 0.07,
+        "pass@10_stderr": 0.0
+      },
+      "mean_steps": 6.86,
+      "mean_exec_time_sec": 0.181,
+      "mean_repairs": 0.4,
+      "mean_llm_calls": 4.2,
+      "mean_tokens": 4937.2,
+      "mean_cost_usd": 0.0,
+      "total_problems": 5,
+      "difficulty_breakdown": {
+        "Easy": {
+          "count": 3,
+          "pass@1": 70.0,
+          "pass@5": 99.87,
+          "pass@10": 100.0,
+          "mean_steps": 6.63
+        },
+        "Medium": {
+          "count": 2,
+          "pass@1": 80.0,
+          "pass@5": 100.0,
+          "pass@10": 100.0,
+          "mean_steps": 7.2
+        }
+      },
+      "category_breakdown": {
+        "Arrays": {
+          "count": 1,
+          "pass@1": 70.0,
+          "pass@5": 100.0,
+          "pass@10": 100.0
+        },
+        "Data Structures": {
+          "count": 1,
+          "pass@1": 80.0,
+          "pass@5": 100.0,
+          "pass@10": 100.0
+        },
+        "Math": {
+          "count": 3,
+          "pass@1": 73.33,
+          "pass@5": 99.87,
+          "pass@10": 100.0
+        }
+      },
+      "error_distribution": {
+        "AssertionError": 11,
+        "EmptyCodeError": 2
+      }
+    }
+  },
+  "baseline_per_problem": [
+    {
+      "task_id": "HumanEval/0",
+      "difficulty": "Medium",
+      "category": "Math",
+      "n_samples": 10,
+      "correct_count": 7,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.2076,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4304.7,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 70.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": false,
+          "execution_time": 0.2068,
+          "total_time": 0.2071,
+          "error_type": "AssertionError",
+          "error_message": "Test #3: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4202,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1736,
+          "total_time": 0.1737,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4413,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.3029,
+          "total_time": 0.3031,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4414,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.2007,
+          "total_time": 0.2009,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4215,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.1839,
+          "total_time": 0.1841,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4055,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": false,
+          "execution_time": 0.1885,
+          "total_time": 0.1886,
+          "error_type": "AssertionError",
+          "error_message": "Test #3: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4090,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1711,
+          "total_time": 0.1712,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4587,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.2164,
+          "total_time": 0.2166,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4282,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": false,
+          "execution_time": 0.2388,
+          "total_time": 0.239,
+          "error_type": "AssertionError",
+          "error_message": "Test #3: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4379,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.1932,
+          "total_time": 0.1933,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4410,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "difficulty": "Medium",
+      "category": "Data Structures",
+      "n_samples": 10,
+      "correct_count": 9,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.2078,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4252.6,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 90.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.2066,
+          "total_time": 0.2068,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4200,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1771,
+          "total_time": 0.1772,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4382,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.3011,
+          "total_time": 0.3012,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4489,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.1928,
+          "total_time": 0.1929,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4173,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": false,
+          "execution_time": 0.2032,
+          "total_time": 0.2033,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4340,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1798,
+          "total_time": 0.18,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4315,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1799,
+          "total_time": 0.1801,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 3984,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.2056,
+          "total_time": 0.2057,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4353,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.238,
+          "total_time": 0.2381,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4002,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.1942,
+          "total_time": 0.1943,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4288,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/2",
+      "difficulty": "Easy",
+      "category": "Math",
+      "n_samples": 10,
+      "correct_count": 8,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.2063,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4258.6,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 80.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.1993,
+          "total_time": 0.1995,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4258,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": false,
+          "execution_time": 0.1747,
+          "total_time": 0.1748,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4085,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.2898,
+          "total_time": 0.2899,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4224,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": false,
+          "execution_time": 0.1961,
+          "total_time": 0.1962,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4410,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.1935,
+          "total_time": 0.1937,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4249,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1826,
+          "total_time": 0.1828,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4246,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1734,
+          "total_time": 0.1735,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4260,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.2217,
+          "total_time": 0.2219,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4326,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.2411,
+          "total_time": 0.2412,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4214,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.1907,
+          "total_time": 0.1909,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4314,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "difficulty": "Easy",
+      "category": "Arrays",
+      "n_samples": 10,
+      "correct_count": 9,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.2084,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4179.1,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 90.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.2143,
+          "total_time": 0.2145,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 3954,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1734,
+          "total_time": 0.1735,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4577,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.3077,
+          "total_time": 0.3078,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4143,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.1911,
+          "total_time": 0.1912,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 3991,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": false,
+          "execution_time": 0.1889,
+          "total_time": 0.1891,
+          "error_type": "AssertionError",
+          "error_message": "Test #2: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4065,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1887,
+          "total_time": 0.1888,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4278,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1769,
+          "total_time": 0.1771,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4162,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.22,
+          "total_time": 0.2201,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4362,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.2337,
+          "total_time": 0.2339,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4149,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.1894,
+          "total_time": 0.1896,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4110,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "difficulty": "Easy",
+      "category": "Math",
+      "n_samples": 10,
+      "correct_count": 8,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.2,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4326.2,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 80.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": false,
+          "execution_time": 0.1892,
+          "total_time": 0.1895,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4377,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1978,
+          "total_time": 0.1983,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4516,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.2074,
+          "total_time": 0.2076,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4122,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.2014,
+          "total_time": 0.2016,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4185,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.224,
+          "total_time": 0.2241,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4254,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.205,
+          "total_time": 0.2052,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4608,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": false,
+          "execution_time": 0.189,
+          "total_time": 0.1892,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4295,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.1947,
+          "total_time": 0.1948,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4215,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.2001,
+          "total_time": 0.2002,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4408,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.1909,
+          "total_time": 0.191,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4282,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ],
+  "rl_per_problem": [
+    {
+      "task_id": "HumanEval/0",
+      "difficulty": "Medium",
+      "category": "Math",
+      "n_samples": 10,
+      "correct_count": 8,
+      "mean_steps": 7.3,
+      "mean_exec_time": 0.1822,
+      "mean_repairs": 0.5,
+      "mean_llm_calls": 4.6,
+      "mean_tokens": 5543.6,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 80.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.1783,
+          "total_time": 0.2021,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "ErrorAnalysisAgent",
+            "RetrievalAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "ReviewAgent",
+            "PlanningAgent",
+            "RetrievalAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 7277,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1814,
+          "total_time": 0.1857,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 7621,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.1931,
+          "total_time": 0.1971,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4349,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.1849,
+          "total_time": 0.1889,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4139,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.1957,
+          "total_time": 0.2013,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3185,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1806,
+          "total_time": 0.1886,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 5,
+          "total_tokens": 6874,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1924,
+          "total_time": 0.2,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "TestingAgent",
+            "ReviewAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 5,
+          "total_tokens": 6991,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": false,
+          "execution_time": 0.1801,
+          "total_time": 0.1844,
+          "error_type": "AssertionError",
+          "error_message": "Test #3: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3092,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": false,
+          "execution_time": 0.1743,
+          "total_time": 0.1806,
+          "error_type": "AssertionError",
+          "error_message": "Test #3: AssertionError: Condition evaluated to False",
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "PlanningAgent",
+            "ReviewAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4238,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.161,
+          "total_time": 0.166,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "PlanningAgent",
+            "ReviewAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 7670,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "difficulty": "Medium",
+      "category": "Data Structures",
+      "n_samples": 10,
+      "correct_count": 8,
+      "mean_steps": 7.1,
+      "mean_exec_time": 0.1663,
+      "mean_repairs": 0.4,
+      "mean_llm_calls": 4.3,
+      "mean_tokens": 4993.0,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 80.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": false,
+          "execution_time": 0.0,
+          "total_time": 0.0267,
+          "error_type": "EmptyCodeError",
+          "error_message": "No code provided for execution.",
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "PlanningAgent",
+            "TestingAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "RetrievalAgent",
+            "RetrievalAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 2352,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1822,
+          "total_time": 0.1896,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "SelfRepairAgent",
+            "ReviewAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 3,
+          "total_tokens": 3554,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.1848,
+          "total_time": 0.1954,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3291,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.1827,
+          "total_time": 0.1911,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3204,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.1774,
+          "total_time": 0.1881,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 8305,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": false,
+          "execution_time": 0.2009,
+          "total_time": 0.2059,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4128,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1826,
+          "total_time": 0.1927,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "CodingAgent",
+            "TestingAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 5,
+          "total_tokens": 5406,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.1806,
+          "total_time": 0.1857,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "ReviewAgent",
+            "RetrievalAgent",
+            "PlanningAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 7950,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.1911,
+          "total_time": 0.1999,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "TestingAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "PlanningAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4249,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.181,
+          "total_time": 0.1871,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 7491,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/2",
+      "difficulty": "Easy",
+      "category": "Math",
+      "n_samples": 10,
+      "correct_count": 5,
+      "mean_steps": 6.4,
+      "mean_exec_time": 0.1614,
+      "mean_repairs": 0.2,
+      "mean_llm_calls": 3.7,
+      "mean_tokens": 4261.9,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 50.0,
+        "pass@5": 99.6,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": false,
+          "execution_time": 0.0,
+          "total_time": 0.0087,
+          "error_type": "EmptyCodeError",
+          "error_message": "No code provided for execution.",
+          "steps": 3,
+          "action_history": [
+            "RequirementAnalyzer",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 1,
+          "total_tokens": 638,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": false,
+          "execution_time": 0.182,
+          "total_time": 0.2026,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "SelfRepairAgent",
+            "RetrievalAgent",
+            "RetrievalAgent",
+            "SelfRepairAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent"
+          ],
+          "repair_attempts": 2,
+          "llm_calls": 5,
+          "total_tokens": 7599,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.1792,
+          "total_time": 0.1912,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4212,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": false,
+          "execution_time": 0.1789,
+          "total_time": 0.1885,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "RetrievalAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4066,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.1832,
+          "total_time": 0.1934,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "CodingAgent",
+            "PlanningAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "ErrorAnalysisAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 6,
+          "total_tokens": 7561,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1983,
+          "total_time": 0.2031,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4363,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1758,
+          "total_time": 0.1829,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3452,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": false,
+          "execution_time": 0.1711,
+          "total_time": 0.1751,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3235,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.169,
+          "total_time": 0.1745,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4163,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": false,
+          "execution_time": 0.1765,
+          "total_time": 0.1802,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 5,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3330,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "difficulty": "Easy",
+      "category": "Arrays",
+      "n_samples": 10,
+      "correct_count": 7,
+      "mean_steps": 7.0,
+      "mean_exec_time": 0.1816,
+      "mean_repairs": 0.8,
+      "mean_llm_calls": 4.8,
+      "mean_tokens": 5867.2,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 70.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": false,
+          "execution_time": 0.188,
+          "total_time": 0.2123,
+          "error_type": "AssertionError",
+          "error_message": "Test #2: AssertionError: Condition evaluated to False",
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "SelfRepairAgent",
+            "TestingAgent",
+            "SelfRepairAgent",
+            "ReviewAgent",
+            "ReviewAgent",
+            "CodingAgent",
+            "PlanningAgent"
+          ],
+          "repair_attempts": 2,
+          "llm_calls": 7,
+          "total_tokens": 9260,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": true,
+          "execution_time": 0.1806,
+          "total_time": 0.1951,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "TestingAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "SelfRepairAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 5,
+          "total_tokens": 6116,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": false,
+          "execution_time": 0.1859,
+          "total_time": 0.1896,
+          "error_type": "AssertionError",
+          "error_message": "Test #2: AssertionError: Condition evaluated to False",
+          "steps": 3,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 2,
+          "total_tokens": 2428,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.1879,
+          "total_time": 0.2002,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "SelfRepairAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "TestingAgent",
+            "ReviewAgent",
+            "SelfRepairAgent"
+          ],
+          "repair_attempts": 3,
+          "llm_calls": 6,
+          "total_tokens": 8724,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": false,
+          "execution_time": 0.1895,
+          "total_time": 0.1938,
+          "error_type": "AssertionError",
+          "error_message": "Test #2: AssertionError: Condition evaluated to False",
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "TestingAgent",
+            "ReviewAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4126,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1774,
+          "total_time": 0.1901,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "ReviewAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "CodingAgent",
+            "PlanningAgent",
+            "ErrorAnalysisAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 6,
+          "total_tokens": 7231,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.1854,
+          "total_time": 0.1912,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3327,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.1869,
+          "total_time": 0.1957,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "TestingAgent",
+            "SelfRepairAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 5,
+          "total_tokens": 5312,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.175,
+          "total_time": 0.1796,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "ReviewAgent",
+            "PlanningAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4337,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.1597,
+          "total_time": 0.1665,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "RetrievalAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 6,
+          "total_tokens": 7811,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "difficulty": "Easy",
+      "category": "Math",
+      "n_samples": 10,
+      "correct_count": 9,
+      "mean_steps": 6.5,
+      "mean_exec_time": 0.2146,
+      "mean_repairs": 0.1,
+      "mean_llm_calls": 3.6,
+      "mean_tokens": 4020.1,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 90.0,
+        "pass@5": 100.0,
+        "pass@10": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.1683,
+          "total_time": 0.1728,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4181,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 2,
+          "passed": false,
+          "execution_time": 0.1924,
+          "total_time": 0.1954,
+          "error_type": "AssertionError",
+          "error_message": "Test #1: AssertionError: Condition evaluated to False",
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4087,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 3,
+          "passed": true,
+          "execution_time": 0.2213,
+          "total_time": 0.2271,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4320,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 4,
+          "passed": true,
+          "execution_time": 0.189,
+          "total_time": 0.1936,
+          "error_type": null,
+          "error_message": null,
+          "steps": 7,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4516,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 5,
+          "passed": true,
+          "execution_time": 0.218,
+          "total_time": 0.2215,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3106,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 6,
+          "passed": true,
+          "execution_time": 0.1959,
+          "total_time": 0.2011,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3291,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 7,
+          "passed": true,
+          "execution_time": 0.2482,
+          "total_time": 0.2532,
+          "error_type": null,
+          "error_message": null,
+          "steps": 8,
+          "action_history": [
+            "RequirementAnalyzer",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ErrorAnalysisAgent",
+            "SelfRepairAgent",
+            "TestingAgent"
+          ],
+          "repair_attempts": 1,
+          "llm_calls": 5,
+          "total_tokens": 6853,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 8,
+          "passed": true,
+          "execution_time": 0.2322,
+          "total_time": 0.2359,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "ReviewAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3463,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 9,
+          "passed": true,
+          "execution_time": 0.2263,
+          "total_time": 0.2293,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "CodingAgent",
+            "RetrievalAgent",
+            "PlanningAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3277,
+          "cost_usd": 0.0
+        },
+        {
+          "sample_idx": 10,
+          "passed": true,
+          "execution_time": 0.2539,
+          "total_time": 0.2575,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "CodingAgent",
+            "RetrievalAgent",
+            "TestingAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 3,
+          "total_tokens": 3107,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

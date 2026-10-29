@@ -9,7 +9,7 @@ from rich.table import Table
 
 from orchestrator.deterministic_router import DeterministicRouter
 from orchestrator.rl_orchestrator import MultiAgentCodingEnv
-from stable_baselines3 import PPO
+from sb3_contrib import MaskablePPO
 
 console = Console()
 
@@ -23,8 +23,8 @@ def run_rl_pipeline(requirement: str, test_code: str = ""):
     model = None
     if os.path.exists(model_path):
         try:
-            model = PPO.load(model_path)
-            console.print(f"[green]Loaded trained PPO policy from {model_path}[/green]")
+            model = MaskablePPO.load(model_path)
+            console.print(f"[green]Loaded trained MaskablePPO policy from {model_path}[/green]")
         except Exception as e:
             console.print(f"[yellow]Notice loading model: {e}. Using adaptive policy.[/yellow]")
 
@@ -35,21 +35,10 @@ def run_rl_pipeline(requirement: str, test_code: str = ""):
         action_mask = env.get_action_mask()
         
         # Decide next action
+        # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
         if model:
-            action, _ = model.predict(obs, deterministic=True)
+            action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
             action = int(action)
-            
-            # If predicted action is invalid/masked, fallback to highest priority valid action
-            if not action_mask[action]:
-                state = env.current_state
-                if action_mask[0]: action = 0  # Plan
-                elif action_mask[2]: action = 2  # Code
-                elif action_mask[4]: action = 4  # Test
-                elif action_mask[5]: action = 5  # Error Analysis
-                elif action_mask[6]: action = 6  # Self-Repair
-                elif action_mask[3]: action = 3  # Review
-                elif action_mask[7]: action = 7  # Terminate
-                else: action = int(np.where(action_mask)[0][0]) if np.any(action_mask) else 7
         else:
             state = env.current_state
             if action_mask[0]: action = 0

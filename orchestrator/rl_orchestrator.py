@@ -1,3 +1,6 @@
+import os
+import glob
+import json
 import gymnasium as gym
 from gymnasium import spaces
 import numpy as np
@@ -12,6 +15,7 @@ from Agents.review_agent import ReviewAgent
 from Agents.testing_agent import TestingAgent
 from Agents.error_analysis_agent import ErrorAnalysisAgent
 from Agents.self_repair_agent import SelfRepairAgent
+from utils.cost_tracker import cost_tracker
 
 class MultiAgentCodingEnv(gym.Env):
     """
@@ -35,12 +39,22 @@ class MultiAgentCodingEnv(gym.Env):
         self,
         problems: Optional[List[Dict[str, str]]] = None,
         max_steps: int = 8,
-        simulated: bool = False
+        simulated: bool = False,
+        cached: bool = False,
+        trajectory_cache_dir: Optional[str] = None,
+        cost_aware: bool = True,
+        cost_weight: float = 0.5
     ):
         super().__init__()
         
         self.max_steps = max_steps
         self.simulated = simulated
+        self.cached = cached
+        self.cost_aware = cost_aware
+        self.cost_weight = cost_weight
+        self.trajectory_cache_dir = trajectory_cache_dir or os.path.abspath(
+            os.path.join(os.path.dirname(os.path.dirname(__file__)), "training", "trajectory_cache")
+        )
         self.problems = problems or [
             {
                 "id": "prob_001",
@@ -85,11 +99,57 @@ class MultiAgentCodingEnv(gym.Env):
         self.current_state: Optional[ProjectState] = None
         self.current_problem_idx: int = 0
 
+        # Cached mode trajectories and statistics
+        self._cached_trajectories: List[Dict[str, Any]] = []
+        self._cached_transitions: List[Dict[str, Any]] = []
+        self._cached_step: int = 0
+        self.cached_mean_reward: float = 3.82
+        self.sim_baseline_mean_reward: float = 3.2
+
+        if self.cached:
+            self._load_cached_trajectories()
+
+    def _load_cached_trajectories(self) -> None:
+        """
+        Loads all cached trajectory JSON files into memory on init for fast reset.
+        Computes summary statistics (such as mean reward) across all cached transitions.
+        """
+        self._cached_trajectories = []
+        if os.path.exists(self.trajectory_cache_dir):
+            json_files = glob.glob(os.path.join(self.trajectory_cache_dir, "*.json"))
+            for jf in json_files:
+                try:
+                    with open(jf, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                        transitions = data.get("transitions", [])
+                        if transitions and len(transitions) > 0:
+                            self._cached_trajectories.append(data)
+                except Exception as e:
+                    print(f"[Warning] Failed loading cached trajectory {jf}: {e}")
+
+        rewards = []
+        for traj in self._cached_trajectories:
+            for t in traj.get("transitions", []):
+                if "reward" in t:
+                    rewards.append(float(t["reward"]))
+
+        if rewards:
+            self.cached_mean_reward = float(np.mean(rewards))
+        print(f"[MultiAgentCodingEnv] Loaded {len(self._cached_trajectories)} cached trajectories from {self.trajectory_cache_dir}. (Mean reward: {self.cached_mean_reward:.4f})")
+
     def get_action_mask(self) -> np.ndarray:
         """
         Computes strict validity mask for the 8 actions given the current state.
         [Plan, Retrieve, Code, Review, Test, AnalyzeError, Repair, Terminate]
+        Returns a boolean numpy array of shape (8,) for ActionMasker and MaskablePPO.
         """
+        if self.cached and hasattr(self, "_cached_transitions") and self._cached_transitions:
+            if self._cached_step < len(self._cached_transitions):
+                cached_mask = self._cached_transitions[self._cached_step].get("action_mask")
+                if cached_mask is not None:
+                    return np.array(cached_mask, dtype=bool)
+
+        # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
         mask = np.zeros(8, dtype=bool)
         if self.current_state is None:
             mask[:] = True
@@ -150,12 +210,65 @@ class MultiAgentCodingEnv(gym.Env):
         options: Optional[Dict[str, Any]] = None
     ) -> Tuple[np.ndarray, Dict[str, Any]]:
         super().reset(seed=seed)
+        if seed is not None:
+            np.random.seed(seed)
+
+        if self.cached:
+            if not self._cached_trajectories:
+                raise RuntimeError(f"No cached trajectories found in {self.trajectory_cache_dir}")
+
+            if options and "trajectory_idx" in options:
+                traj_idx = options["trajectory_idx"] % len(self._cached_trajectories)
+            elif options and "problem" in options and "id" in options["problem"]:
+                target_id = options["problem"]["id"]
+                matching = [i for i, t in enumerate(self._cached_trajectories) if t.get("problem_id") == target_id]
+                traj_idx = matching[0] if matching else np.random.randint(0, len(self._cached_trajectories))
+            else:
+                traj_idx = np.random.randint(0, len(self._cached_trajectories))
+
+            chosen_traj = self._cached_trajectories[traj_idx]
+            self._cached_transitions = list(chosen_traj.get("transitions", []))
+            self._cached_step = 0
+
+            problem_id = chosen_traj.get("problem_id", f"cached_{traj_idx}")
+            prob = next((p for p in self.problems if p.get("id") == problem_id), None)
+            req_text = prob.get("requirement", f"Problem {problem_id}") if prob else f"Problem {problem_id}"
+            test_code = prob.get("test_code") or prob.get("test") or "" if prob else ""
+            difficulty = prob.get("difficulty", "Medium") if prob else "Medium"
+
+            self.current_state = ProjectState(
+                raw_requirement=req_text,
+                test_code=test_code,
+                max_steps=self.max_steps,
+                difficulty=difficulty
+            )
+            self.current_state.structured_requirement = RequirementSpec(
+                summary=f"Cached problem {problem_id}",
+                inputs=["arg1"],
+                outputs=["res"]
+            )
+            self.current_state.action_history.append("RequirementAnalyzer")
+            self.current_state.step_count = 1
+            self._sim_bug_present = False
+            self._sim_is_syntax_error = False
+
+            raw_obs = self._cached_transitions[0]["observation"]
+            obs = np.array(raw_obs, dtype=np.float32)
+            if len(obs) < 15:
+                obs = np.pad(obs, (0, 15 - len(obs)), constant_values=0.0)
+            elif len(obs) > 15:
+                obs = obs[:15]
+
+            info = {
+                "problem_id": problem_id,
+                "step_count": 0,
+                "action_mask": self.get_action_mask()
+            }
+            return obs, info
         
         if options and "problem" in options:
             prob = options["problem"]
         else:
-            if seed is not None:
-                np.random.seed(seed)
             self.current_problem_idx = np.random.randint(0, len(self.problems))
             prob = self.problems[self.current_problem_idx]
             
@@ -264,10 +377,7 @@ class MultiAgentCodingEnv(gym.Env):
             
         return s
 
-    def step(self, action: int) -> Tuple[np.ndarray, float, bool, bool, Dict[str, Any]]:
-        if self.current_state is None:
-            raise RuntimeError("Environment must be reset before stepping.")
-            
+    def _execute_step(self, action: int, simulated: bool = True) -> Tuple[np.ndarray, float, bool, bool, Dict[str, Any]]:
         action_name = self.ACTION_MAP.get(action, "Unknown")
         reward = -0.1  # Minimal step penalty for finding short paths
         terminated = False
@@ -335,8 +445,30 @@ class MultiAgentCodingEnv(gym.Env):
                 if s.repair_attempt_count > 2:
                     reward -= 2.0  # Penalize repetitive repair thrashing
 
+        # Cost-Aware Penalty for LLM API Invocations
+        if self.cost_aware:
+            # Relative weights representing LLM token/compute cost per agent
+            llm_cost_factors = {
+                0: 0.5,  # PlanningAgent: medium LLM call (~600 prompt, ~250 completion)
+                1: 0.0,  # RetrievalAgent: local vector search (0 LLM cost)
+                2: 1.0,  # CodingAgent: primary LLM synthesis (~1250 prompt, ~480 completion)
+                3: 0.4,  # ReviewAgent: secondary review LLM call (~820 prompt, ~210 completion)
+                4: 0.0,  # TestingAgent: local isolated sandbox (0 LLM cost)
+                5: 0.6,  # ErrorAnalysisAgent: diagnostic LLM call (~1150 prompt, ~310 completion)
+                6: 1.0,  # SelfRepairAgent: repair LLM synthesis (~1420 prompt, ~520 completion)
+            }
+            cost_penalty = llm_cost_factors.get(action, 0.0) * self.cost_weight
+            reward -= cost_penalty
+
+            if action in (0, 2, 3, 5, 6):
+                s.llm_calls_count += 1
+                if simulated:
+                    call_rec = cost_tracker.simulate_agent_call(action_name)
+                    s.total_tokens += call_rec.total_tokens
+                    s.cost_usd += call_rec.cost_usd
+
         # Execute agent (Simulated or Live)
-        if self.simulated:
+        if simulated:
             self.current_state = self._simulated_step(action)
         else:
             agent = self.agents[action]
@@ -364,10 +496,77 @@ class MultiAgentCodingEnv(gym.Env):
             "passed": bool(self.current_state.test_result.passed) if self.current_state.test_result else False,
             "step": self.current_state.step_count,
             "history": self.current_state.action_history,
-            "action_mask": self.get_action_mask()
+            "action_mask": self.get_action_mask(),
+            "llm_calls": self.current_state.llm_calls_count,
+            "cost_usd": self.current_state.cost_usd,
+            "total_tokens": self.current_state.total_tokens
         }
         
         return obs, reward, terminated, truncated, info
+
+    def step(self, action: int) -> Tuple[np.ndarray, float, bool, bool, Dict[str, Any]]:
+        if self.current_state is None:
+            raise RuntimeError("Environment must be reset before stepping.")
+
+        if self.cached:
+            if not hasattr(self, "_cached_transitions") or not self._cached_transitions:
+                return self._execute_step(action, simulated=True)
+
+            if self._cached_step >= len(self._cached_transitions):
+                obs = self.current_state.to_feature_vector() if self.current_state else np.zeros(15, dtype=np.float32)
+                return obs, 0.0, True, False, {"done": True, "action_mask": self.get_action_mask()}
+
+            cached_trans = self._cached_transitions[self._cached_step]
+            cached_action = cached_trans["action"]
+
+            if action == cached_action:
+                # Action matches cached action: return exact cached values
+                if self.current_state is not None:
+                    self._simulated_step(action)
+
+                raw_next_obs = cached_trans["next_observation"]
+                next_obs = np.array(raw_next_obs, dtype=np.float32)
+                if len(next_obs) < 15:
+                    next_obs = np.pad(next_obs, (0, 15 - len(next_obs)), constant_values=0.0)
+                elif len(next_obs) > 15:
+                    next_obs = next_obs[:15]
+
+                reward = float(cached_trans["reward"])
+                done = bool(cached_trans["done"])
+                info = dict(cached_trans.get("info") or {})
+
+                self._cached_step += 1
+                if self._cached_step >= len(self._cached_transitions):
+                    done = True
+
+                terminated = done
+                truncated = False
+                info["action_mask"] = self.get_action_mask()
+                if self.current_state is not None:
+                    self.current_state.total_reward += reward
+                return next_obs, reward, terminated, truncated, info
+            else:
+                # Action DOESN'T match cached action (RL is exploring a different path)
+                # Fall back to simulated step but scale reward using statistics from cached data (mean reward from cache)
+                obs, reward, terminated, truncated, info = self._execute_step(action, simulated=True)
+
+                scale_factor = (self.cached_mean_reward / self.sim_baseline_mean_reward) if self.sim_baseline_mean_reward > 0 else 1.0
+                unscaled_reward = reward
+                reward = reward * scale_factor
+                if self.current_state is not None:
+                    self.current_state.total_reward = self.current_state.total_reward - unscaled_reward + reward
+
+                self._cached_step += 1
+                if self._cached_step >= len(self._cached_transitions):
+                    terminated = True
+
+                info["action_mask"] = self.get_action_mask()
+                info["scaled_by_cached_mean"] = True
+                info["cached_mean_reward"] = self.cached_mean_reward
+                return obs, reward, terminated, truncated, info
+
+        # Standard execution (Simulated or Live LLM)
+        return self._execute_step(action, simulated=self.simulated)
 
     def render(self):
         if self.current_state:

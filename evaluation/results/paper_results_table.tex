@@ -1,0 +1,19 @@
+% Auto-generated HumanEval Benchmark Evaluation Table
+% Compatible with NeurIPS, ICSE, ICLR, and ACM/IEEE LaTeX templates
+\begin{table}[t]
+\centering
+\small
+\caption{Cost-Aware HumanEval Benchmark ($N=164$): Fixed Baseline vs RL Orchestrator across Pass@$k$ ($n=10$) and LLM API Invocations.}
+\label{tab:humaneval_cost_results}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Pipeline Architecture} & \textbf{Pass@1 (\%)} & \textbf{Pass@5 (\%)} & \textbf{Pass@10 (\%)} & \textbf{LLM Calls} & \textbf{Mean Tokens} & \textbf{Avg Exec Time (s)} \\
+\midrule
+Baseline (Fixed Sequential) & 82.0 & 100.0 & 100.0 & 4.00 & 4264 & 0.21 \\
+RL Orchestrator (Cost-Aware) & \textbf{74.0} & \textbf{99.9} & \textbf{100.0} & \textbf{4.20} & \textbf{4937} & 0.18 \\
+\midrule
+$\Delta$ (Absolute Difference) & -8.0 & -0.1 & +0.0 & +0.20 & +673 & -0.02 \\
+Relative Change (\%) & -9.8\% & -0.1\% & +0.0\% & \textbf{+5.0\%} & \textbf{+15.8\%} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

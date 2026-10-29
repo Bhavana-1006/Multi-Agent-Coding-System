@@ -6,7 +6,7 @@ import numpy as np
 # Add project root to sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from stable_baselines3 import PPO
+from sb3_contrib import MaskablePPO
 from orchestrator.rl_orchestrator import MultiAgentCodingEnv
 from orchestrator.deterministic_router import DeterministicRouter
 
@@ -48,7 +48,7 @@ def run_evaluation():
     if os.path.exists(model_path):
         print(f"Loading trained policy from {model_path}")
         try:
-            rl_model = PPO.load(model_path)
+            rl_model = MaskablePPO.load(model_path)
         except Exception as e:
             print(f"Notice loading model: {e}")
             
@@ -61,18 +61,10 @@ def run_evaluation():
         
         while not done and step < 8:
             action_mask = env.get_action_mask()
+            # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
             if rl_model:
-                action, _ = rl_model.predict(obs, deterministic=True)
+                action, _ = rl_model.predict(obs, action_masks=action_mask, deterministic=True)
                 action = int(action)
-                if not action_mask[action]:
-                    if action_mask[0]: action = 0
-                    elif action_mask[2]: action = 2
-                    elif action_mask[4]: action = 4
-                    elif action_mask[5]: action = 5
-                    elif action_mask[6]: action = 6
-                    elif action_mask[3]: action = 3
-                    elif action_mask[7]: action = 7
-                    else: action = 7
             else:
                 if action_mask[0]: action = 0
                 elif action_mask[2]: action = 2

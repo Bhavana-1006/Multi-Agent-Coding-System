@@ -8,7 +8,7 @@ import numpy as np
 # Add project root to path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from stable_baselines3 import PPO
+from sb3_contrib import MaskablePPO
 from training.benchmark_loader import load_local_benchmark, get_benchmark_stats
 from orchestrator.deterministic_router import DeterministicRouter
 from orchestrator.rl_orchestrator import MultiAgentCodingEnv
@@ -34,7 +34,7 @@ def evaluate_rl_simulated(problems: List[Dict[str, Any]], model_path: str) -> Di
     if not os.path.exists(model_path):
         return {"error": f"Model not found at {model_path}"}
 
-    model = PPO.load(model_path)
+    model = MaskablePPO.load(model_path)
     env = MultiAgentCodingEnv(problems=problems, max_steps=8, simulated=True)
     results = []
 
@@ -47,10 +47,9 @@ def evaluate_rl_simulated(problems: List[Dict[str, Any]], model_path: str) -> Di
 
         while not done and step < 8:
             action_mask = env.get_action_mask()
-            action, _ = model.predict(obs, deterministic=True)
+            # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
+            action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
             action = int(action)
-            if not action_mask[action]:
-                action = int(np.where(action_mask)[0][0])
 
             trajectory.append(env.ACTION_MAP[action])
             obs, reward, terminated, truncated, info = env.step(action)
@@ -181,11 +180,10 @@ def evaluate_live_comparison(problems: List[Dict[str, Any]], model_path: str, ma
 
         while not done and step < 8:
             action_mask = env.get_action_mask()
+            # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
             if model:
-                action, _ = model.predict(obs, deterministic=True)
+                action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
                 action = int(action)
-                if not action_mask[action]:
-                    action = int(np.where(action_mask)[0][0])
             else:
                 action = int(np.where(action_mask)[0][0])
 

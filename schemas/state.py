@@ -52,6 +52,11 @@ class ProjectState(BaseModel):
     max_steps: int = 10
     total_reward: float = 0.0
     is_terminal: bool = False
+
+    # Cost-Aware Metrics Tracking
+    llm_calls_count: int = 0
+    total_tokens: int = 0
+    cost_usd: float = 0.0
     
     def to_feature_vector(self) -> np.ndarray:
         """

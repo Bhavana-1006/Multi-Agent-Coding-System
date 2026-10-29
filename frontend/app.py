@@ -1,6 +1,7 @@
 import os
 import sys
 import json
+import socket
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 
@@ -17,7 +18,7 @@ from schemas.state import TestCaseDetail, ProjectState
 from execution.pytest_runner import run_custom_input_in_sandbox
 from orchestrator.rl_orchestrator import MultiAgentCodingEnv
 from orchestrator.deterministic_router import DeterministicRouter
-from stable_baselines3 import PPO
+from sb3_contrib import MaskablePPO
 
 app = FastAPI(title="Multi-Agent Coding System with RL Orchestration")
 
@@ -254,7 +255,7 @@ def run_pipeline(req: PipelineRequest):
     model = None
     if os.path.exists(model_path):
         try:
-            model = PPO.load(model_path)
+            model = MaskablePPO.load(model_path)
         except Exception:
             pass
 
@@ -274,14 +275,10 @@ def run_pipeline(req: PipelineRequest):
     while not done and step < 8:
         action_mask = env.get_action_mask()
         
+        # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
         if model:
-            action, _ = model.predict(obs, deterministic=True)
+            action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
             action = int(action)
-            if not action_mask[action]:
-                for fallback in [0, 2, 4, 5, 6, 3, 7]:
-                    if action_mask[fallback]:
-                        action = fallback
-                        break
         else:
             action = 7
             for fallback in [0, 2, 4, 5, 6, 3, 7]:
@@ -418,14 +415,10 @@ def run_pipeline_stream(req: PipelineRequest):
                 action_mask = env.get_action_mask()
                 obs_vec = env.current_state.to_feature_vector().tolist()
 
+                # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
                 if model:
-                    action, _ = model.predict(obs, deterministic=True)
+                    action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
                     action = int(action)
-                    if not action_mask[action]:
-                        for fallback in [0, 2, 4, 5, 6, 3, 7]:
-                            if action_mask[fallback]:
-                                action = fallback
-                                break
                 else:
                     action = 7
                     for fallback in [0, 2, 4, 5, 6, 3, 7]:
@@ -514,10 +507,29 @@ def serve_index():
         )
     return HTMLResponse("<h1>Multi-Agent Coding System Frontend</h1>")
 
+def get_available_port(default_port: int = 8000, max_tries: int = 20) -> int:
+    requested_port = int(os.environ.get("PORT", str(default_port)))
+    port = requested_port
+
+    for _ in range(max_tries):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            try:
+                sock.bind(("127.0.0.1", port))
+                return port
+            except OSError:
+                port += 1
+
+    raise RuntimeError(
+        f"Unable to find an available port starting from {requested_port}. "
+        f"Tried ports {requested_port} through {requested_port + max_tries - 1}."
+    )
+
+
 if __name__ == "__main__":
+    port = get_available_port()
     print("\n" + "="*60)
     print("Multi-Agent RL Coding System Web UI")
-    print("Open your browser at: http://localhost:8000")
+    print(f"Open your browser at: http://localhost:{port}")
     print("="*60 + "\n")
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=port)
 
