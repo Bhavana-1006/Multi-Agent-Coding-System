@@ -21,6 +21,7 @@ COST_PER_1K_TOKENS = {
     "openai_gpt4o_mini": {"input": 0.00015, "output": 0.0006},    # GPT-4o-mini ($0.15/$0.60 per 1M)
     "openrouter": {"input": 0.001, "output": 0.002},              # Blended average across models
     "deepseek_v3": {"input": 0.00014, "output": 0.00028},         # DeepSeek-V3
+    "ollama": {"input": 0.0, "output": 0.0},                      # Local offline inference ($0.00)
 }
 
 # Empirical simulated token footprints per agent (prompt_tokens, completion_tokens, is_llm_call)

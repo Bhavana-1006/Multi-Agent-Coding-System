@@ -2,7 +2,8 @@ import os
 import sys
 import json
 import time
-from typing import Dict, List, Any
+import argparse
+from typing import Dict, List, Any, Optional
 import numpy as np
 
 # Add project root to path
@@ -12,6 +13,8 @@ from sb3_contrib import MaskablePPO
 from training.benchmark_loader import load_local_benchmark, get_benchmark_stats
 from orchestrator.deterministic_router import DeterministicRouter
 from orchestrator.rl_orchestrator import MultiAgentCodingEnv
+from utils.cost_tracker import cost_tracker
+from llm.client import client as llm_client, RateLimitQuotaError
 
 def calculate_dataset_metrics() -> Dict[str, Any]:
     full_problems = load_local_benchmark("all")
@@ -113,9 +116,15 @@ def evaluate_rl_simulated(problems: List[Dict[str, Any]], model_path: str) -> Di
         "results": results
     }
 
-def evaluate_live_comparison(problems: List[Dict[str, Any]], model_path: str, max_samples: int = 4) -> Dict[str, Any]:
-    # Select representative holdout subset across difficulties (1 Easy, 2 Medium, 1 Hard)
-    if len(problems) > max_samples:
+def evaluate_live_comparison(
+    problems: List[Dict[str, Any]],
+    model_path: str,
+    max_samples: Optional[int] = None,
+    checkpoint_path: Optional[str] = None,
+    locked_model: Optional[str] = "openai/gpt-oss-120b"
+) -> Dict[str, Any]:
+    # Select representative holdout subset if max_samples is specified; otherwise evaluate all problems
+    if max_samples is not None and len(problems) > max_samples:
         easy_probs = [p for p in problems if p.get("difficulty") == "Easy"]
         med_probs = [p for p in problems if p.get("difficulty") == "Medium"]
         hard_probs = [p for p in problems if p.get("difficulty") == "Hard"]
@@ -134,85 +143,185 @@ def evaluate_live_comparison(problems: List[Dict[str, Any]], model_path: str, ma
     else:
         eval_targets = problems
 
-    print(f"\n[Live Benchmark] Evaluating {len(eval_targets)} representative holdout problems with real LLM inference...")
-    
-    # 1. Deterministic Router Baseline
-    baseline_router = DeterministicRouter()
+    if checkpoint_path is None:
+        ckpt_name = (
+            f"controlled_{locked_model.replace('/', '_').replace('-', '')}_test_checkpoint.json"
+            if locked_model
+            else "live_test_checkpoint.json"
+        )
+        checkpoint_path = os.path.join(
+            os.path.abspath(os.path.join(os.path.dirname(__file__), "..")),
+            "logs",
+            ckpt_name
+        )
+
     baseline_records = []
-    
-    print("--- Running Deterministic Baseline ---")
-    for p in eval_targets:
-        t0 = time.time()
-        test_spec = p.get("test_code") or p.get("test") or ""
-        state = baseline_router.run(p["requirement"], test_spec)
-        dur = time.time() - t0
-        passed = bool(state.test_result and state.test_result.passed)
-        passed_t = state.test_result.passed_tests if state.test_result else 0
-        total_t = state.test_result.total_tests if state.test_result else 0
-        quality = state.review_feedback.quality_score if state.review_feedback else 0.0
-
-        baseline_records.append({
-            "id": p["id"],
-            "difficulty": p.get("difficulty", "Medium"),
-            "passed": passed,
-            "steps": state.step_count,
-            "time_seconds": dur,
-            "passed_assertions": passed_t,
-            "total_assertions": total_t,
-            "quality_score": quality,
-            "actions": list(state.action_history)
-        })
-        print(f"  [Baseline] {p['id']} ({p.get('difficulty')}): Passed={passed} ({passed_t}/{total_t}) in {state.step_count} steps ({dur:.2f}s)")
-
-    # 2. RL Orchestrator
     rl_records = []
-    model = PPO.load(model_path) if os.path.exists(model_path) else None
-    env = MultiAgentCodingEnv(problems=eval_targets, max_steps=8, simulated=False)
+    if os.path.exists(checkpoint_path):
+        try:
+            with open(checkpoint_path, "r", encoding="utf-8") as cf:
+                ckpt = json.load(cf)
+                baseline_records = ckpt.get("baseline_records", [])
+                rl_records = ckpt.get("rl_records", [])
+                print(f"[Checkpoint] Resuming with {len(baseline_records)} baseline and {len(rl_records)} RL records from {checkpoint_path}")
+        except Exception as e:
+            print(f"[Checkpoint Warning] Could not load checkpoint: {e}")
 
-    print("\n--- Running RL Orchestrator ---")
-    for p in eval_targets:
-        t0 = time.time()
-        obs, info = env.reset(options={"problem": p})
-        done = False
-        step = 0
-        total_rew = 0.0
-        trajectory = []
+    def _save_ckpt():
+        os.makedirs(os.path.dirname(checkpoint_path), exist_ok=True)
+        tmp_path = checkpoint_path + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as cf:
+            json.dump({
+                "experiment_config": {
+                    "locked_model": locked_model,
+                    "synthetic_fallback_enabled": False,
+                    "dataset_size": len(eval_targets),
+                },
+                "baseline_records": baseline_records,
+                "rl_records": rl_records,
+            }, cf, indent=2)
+        os.replace(tmp_path, checkpoint_path)
 
-        while not done and step < 8:
-            action_mask = env.get_action_mask()
-            # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
-            if model:
-                action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
-                action = int(action)
-            else:
-                action = int(np.where(action_mask)[0][0])
+    done_baseline_ids = {r["id"] for r in baseline_records}
+    done_rl_ids = {r["id"] for r in rl_records}
 
-            trajectory.append(env.ACTION_MAP[action])
-            obs, reward, terminated, truncated, info = env.step(action)
-            total_rew += reward
-            done = terminated or truncated
-            step += 1
+    print(f"\n[Live Benchmark] Evaluating {len(eval_targets)} holdout problems with real LLM inference...", flush=True)
+    print(f"[Controlled Config] locked_model={locked_model} | synthetic_fallback=False | checkpoint={checkpoint_path}", flush=True)
 
-        dur = time.time() - t0
-        s = env.current_state
-        passed = bool(s.test_result and s.test_result.passed)
-        passed_t = s.test_result.passed_tests if s.test_result else 0
-        total_t = s.test_result.total_tests if s.test_result else 0
-        quality = s.review_feedback.quality_score if s.review_feedback else 0.0
+    prev_allow_synthetic = getattr(llm_client, "allow_synthetic_fallback", True)
+    prev_locked_model = getattr(llm_client, "locked_model", None)
+    prev_log_calls = getattr(llm_client, "log_model_calls", False)
+    llm_client.allow_synthetic_fallback = False
+    llm_client.lock_model(locked_model, log_calls=True)
+    try:
+        # 1. Deterministic Router Baseline
+        baseline_router = DeterministicRouter()
 
-        rl_records.append({
-            "id": p["id"],
-            "difficulty": p.get("difficulty", "Medium"),
-            "passed": passed,
-            "steps": s.step_count,
-            "time_seconds": dur,
-            "reward": total_rew,
-            "passed_assertions": passed_t,
-            "total_assertions": total_t,
-            "quality_score": quality,
-            "trajectory": trajectory
-        })
-        print(f"  [RL Policy] {p['id']} ({p.get('difficulty')}): Passed={passed} ({passed_t}/{total_t}) in {s.step_count} steps ({dur:.2f}s) | Path: {' -> '.join(trajectory)}")
+        print("--- Running Deterministic Baseline ---", flush=True)
+        for p in eval_targets:
+            if p["id"] in done_baseline_ids:
+                continue
+            cost_tracker.reset_episode()
+            t0 = time.time()
+            test_spec = p.get("test_code") or p.get("test") or ""
+            state = baseline_router.run(p["requirement"], test_spec)
+            dur = time.time() - t0
+            ep_cost = cost_tracker.get_episode_summary()
+            call_history = ep_cost.get("call_history", [])
+            models_used = sorted({c.get("model") for c in call_history if c.get("model")})
+            if locked_model and any(m != locked_model for m in models_used):
+                raise RuntimeError(f"Model lock violation in baseline task {p['id']}: {models_used} != [{locked_model}]")
+            passed = bool(state.test_result and state.test_result.passed)
+            passed_t = state.test_result.passed_tests if state.test_result else 0
+            total_t = state.test_result.total_tests if state.test_result else 0
+            quality = state.review_feedback.quality_score if state.review_feedback else 0.0
+
+            baseline_records.append({
+                "id": p["id"],
+                "difficulty": p.get("difficulty", "Medium"),
+                "passed": passed,
+                "steps": state.step_count,
+                "time_seconds": dur,
+                "passed_assertions": passed_t,
+                "total_assertions": total_t,
+                "quality_score": quality,
+                "llm_calls": ep_cost.get("llm_calls_count", 0),
+                "total_tokens": ep_cost.get("total_tokens", 0),
+                "models_used": models_used,
+                "call_models": [
+                    {
+                        "model": c.get("model"),
+                        "prompt_tokens": c.get("prompt_tokens", 0),
+                        "completion_tokens": c.get("completion_tokens", 0),
+                        "total_tokens": c.get("total_tokens", 0),
+                    }
+                    for c in call_history
+                ],
+                "actions": list(state.action_history)
+            })
+            _save_ckpt()
+            print(f"  [Baseline {len(baseline_records)}/{len(eval_targets)}] {p['id']} ({p.get('difficulty')}): Passed={passed} ({passed_t}/{total_t}) in {state.step_count} steps ({dur:.2f}s, {ep_cost.get('total_tokens', 0)} tok, models={models_used})", flush=True)
+
+        # 2. RL Orchestrator
+        model = MaskablePPO.load(model_path) if os.path.exists(model_path) else None
+        env = MultiAgentCodingEnv(problems=eval_targets, max_steps=8, simulated=False)
+
+        print("\n--- Running RL Orchestrator ---", flush=True)
+        for p in eval_targets:
+            if p["id"] in done_rl_ids:
+                continue
+            cost_tracker.reset_episode()
+            t0 = time.time()
+            obs, info = env.reset(options={"problem": p})
+            done = False
+            step = 0
+            total_rew = 0.0
+            trajectory = []
+
+            while not done and step < 8:
+                action_mask = env.get_action_mask()
+                # MaskablePPO integrates action masking into policy training, unlike standard PPO where masks are only applied post-hoc at inference
+                if model:
+                    action, _ = model.predict(obs, action_masks=action_mask, deterministic=True)
+                    action = int(action)
+                else:
+                    action = int(np.where(action_mask)[0][0])
+
+                trajectory.append(env.ACTION_MAP[action])
+                obs, reward, terminated, truncated, info = env.step(action)
+                total_rew += reward
+                done = terminated or truncated
+                step += 1
+
+            dur = time.time() - t0
+            ep_cost = cost_tracker.get_episode_summary()
+            call_history = ep_cost.get("call_history", [])
+            models_used = sorted({c.get("model") for c in call_history if c.get("model")})
+            if locked_model and any(m != locked_model for m in models_used):
+                raise RuntimeError(f"Model lock violation in RL task {p['id']}: {models_used} != [{locked_model}]")
+            s = env.current_state
+            passed = bool(s.test_result and s.test_result.passed)
+            passed_t = s.test_result.passed_tests if s.test_result else 0
+            total_t = s.test_result.total_tests if s.test_result else 0
+            quality = s.review_feedback.quality_score if s.review_feedback else 0.0
+
+            rl_records.append({
+                "id": p["id"],
+                "difficulty": p.get("difficulty", "Medium"),
+                "passed": passed,
+                "steps": s.step_count,
+                "time_seconds": dur,
+                "reward": total_rew,
+                "passed_assertions": passed_t,
+                "total_assertions": total_t,
+                "quality_score": quality,
+                "llm_calls": ep_cost.get("llm_calls_count", 0),
+                "total_tokens": ep_cost.get("total_tokens", 0),
+                "models_used": models_used,
+                "call_models": [
+                    {
+                        "model": c.get("model"),
+                        "prompt_tokens": c.get("prompt_tokens", 0),
+                        "completion_tokens": c.get("completion_tokens", 0),
+                        "total_tokens": c.get("total_tokens", 0),
+                    }
+                    for c in call_history
+                ],
+                "trajectory": trajectory
+            })
+            _save_ckpt()
+            print(f"  [RL Policy {len(rl_records)}/{len(eval_targets)}] {p['id']} ({p.get('difficulty')}): Passed={passed} ({passed_t}/{total_t}) in {s.step_count} steps ({dur:.2f}s, {ep_cost.get('total_tokens', 0)} tok, models={models_used}) | Path: {' -> '.join(trajectory)}", flush=True)
+    except (RateLimitQuotaError, TimeoutError, ConnectionError, RuntimeError) as e:
+        print(
+            f"\n[Paused on Error] {e}\n"
+            f"[Checkpoint Preserved] Saved {len(baseline_records)} baseline and {len(rl_records)} RL records in {checkpoint_path}.\n"
+            f"Incomplete task was NOT written. Re-run to resume from the last valid checkpoint.",
+            flush=True,
+        )
+        raise
+    finally:
+        llm_client.allow_synthetic_fallback = prev_allow_synthetic
+        llm_client.lock_model(prev_locked_model, log_calls=prev_log_calls)
 
     # Aggregate summaries
     b_acc = (sum(1 for r in baseline_records if r["passed"]) / len(baseline_records)) * 100.0
@@ -264,13 +373,38 @@ def evaluate_live_comparison(problems: List[Dict[str, Any]], model_path: str, ma
     }
 
 def main():
+    parser = argparse.ArgumentParser(description="Controlled Multi-Agent Live & Simulated Evaluation")
+    parser.add_argument(
+        "--locked-model",
+        type=str,
+        default="openai/gpt-oss-120b",
+        help="Strict single Groq model to lock for both Baseline and RL live evaluation"
+    )
+    parser.add_argument(
+        "--checkpoint",
+        type=str,
+        default=None,
+        help="Optional explicit checkpoint path (defaults to logs/controlled_<model>_test_checkpoint.json)"
+    )
+    parser.add_argument(
+        "--output-json",
+        type=str,
+        default=None,
+        help="Optional output JSON path (defaults to logs/controlled_<model>_performance_metrics.json)"
+    )
+    args = parser.parse_args()
+
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     model_path = os.path.join(root, "training", "models", "ppo_orchestrator.zip")
     logs_dir = os.path.join(root, "logs")
     os.makedirs(logs_dir, exist_ok=True)
 
+    sanitized = args.locked_model.replace("/", "_").replace("-", "")
+    ckpt_path = args.checkpoint or os.path.join(logs_dir, f"controlled_{sanitized}_test_checkpoint.json")
+    json_path = args.output_json or os.path.join(logs_dir, f"controlled_{sanitized}_performance_metrics.json")
+
     print("=" * 70)
-    print("      MULTI-AGENT CODING SYSTEM: COMPREHENSIVE PERFORMANCE METRICS     ")
+    print("      MULTI-AGENT CODING SYSTEM: CONTROLLED EVALUATION METRICS     ")
     print("=" * 70)
 
     # 1. Dataset Breakdown
@@ -281,20 +415,29 @@ def main():
     print(f"   - Categories: {dict(dataset_metrics['full_stats']['categories'])}")
     print(f"   - Difficulties: {dict(dataset_metrics['full_stats']['difficulties'])}")
 
-    # 2. Full Benchmark Simulated RL Orchestrator Evaluation (20 problems)
+    # 2. Full Benchmark Simulated RL Orchestrator Evaluation
     full_problems = load_local_benchmark("all")
     simulated_metrics = evaluate_rl_simulated(full_problems, model_path)
-    print("\n2. RL POLICY SIMULATION BENCHMARK (All 20 Problems):")
+    print(f"\n2. RL POLICY SIMULATION BENCHMARK (All {len(full_problems)} Problems):")
     print(f"   - Functional Accuracy (Pass Rate): {simulated_metrics['accuracy_pct']:.1f}% ({simulated_metrics['passed_count']}/{simulated_metrics['total_evaluated']})")
     print(f"   - Mean Agent Steps: {simulated_metrics['mean_steps']:.2f}")
     print(f"   - Mean Cumulative Reward: {simulated_metrics['mean_reward']:.2f}")
 
-    # 3. Live Holdout Test Set Evaluation (3 problems: Easy, Medium, Hard)
+    # 3. Live Holdout Test Set Evaluation
     test_problems = load_local_benchmark("test")
-    live_metrics = evaluate_live_comparison(test_problems, model_path)
+    try:
+        live_metrics = evaluate_live_comparison(
+            test_problems,
+            model_path,
+            checkpoint_path=ckpt_path,
+            locked_model=args.locked_model,
+        )
+    except (RateLimitQuotaError, TimeoutError, ConnectionError, RuntimeError):
+        print(f"\n[Evaluation Paused] Exiting cleanly without overwriting {json_path}.")
+        sys.exit(2)
 
     print("\n" + "=" * 70)
-    print("3. LIVE LLM EVALUATION SUMMARY (Holdout Test Set):")
+    print(f"3. LIVE LLM EVALUATION SUMMARY (Holdout Test Set | Model: {args.locked_model}):")
     print("=" * 70)
     b = live_metrics["baseline"]
     r = live_metrics["rl_orchestrator"]
@@ -313,14 +456,18 @@ def main():
     print(f"Speedup Factor:    {c['speedup_factor']:.2f}x")
     print("=" * 70)
 
-    # Export full metrics to JSON
+    # Export full metrics to JSON (separate controlled file, preserving prior exploratory logs)
     output_data = {
+        "experiment_config": {
+            "locked_model": args.locked_model,
+            "synthetic_fallback_enabled": False,
+            "checkpoint_path": ckpt_path,
+        },
         "dataset_metrics": dataset_metrics,
         "simulated_rl_metrics": simulated_metrics,
         "live_metrics": live_metrics,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
     }
-    json_path = os.path.join(logs_dir, "performance_metrics.json")
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=2)
     print(f"\n[Saved] Detailed JSON metrics written to: {json_path}")

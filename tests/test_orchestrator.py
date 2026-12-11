@@ -83,3 +83,35 @@ def test_cached_mode_exhaustion_terminates():
         
     assert done is True
     assert env._cached_step >= total_steps
+
+
+@pytest.mark.parametrize(
+    "unsafe_code",
+    [
+        "import os\ndef f(): return os.getcwd()",
+        "from subprocess import run\ndef f(): return 1",
+        "import shutil\ndef f(): return 1",
+        "import socket\ndef f(): return 1",
+        "def f(): return __import__('os').getcwd()",
+    ],
+)
+def test_sandbox_blocks_unsafe_imports(unsafe_code):
+    from execution.pytest_runner import run_custom_input_in_sandbox
+
+    res = run_tests_in_sandbox(unsafe_code, "assert f() == 1")
+    assert res.passed is False
+    assert res.error_type == "SecurityError"
+
+    custom_res = run_custom_input_in_sandbox(unsafe_code, "f()")
+    assert custom_res["success"] is False
+    assert custom_res["error"] == "SecurityError"
+
+
+def test_sandbox_allows_safe_imports_and_enforces_memory_limit():
+    safe_code = "import math\nfrom typing import List\ndef area(r: float) -> float:\n    return round(math.pi * r * r, 2)"
+    res = run_tests_in_sandbox(safe_code, "assert area(1.0) == 3.14")
+    assert res.passed is True
+
+    oom_code = "def eat():\n    data = bytearray(256 * 1024 * 1024)\n    return len(data)"
+    oom_res = run_tests_in_sandbox(oom_code, "assert eat() > 0", memory_limit_mb=64)
+    assert oom_res.passed is False

@@ -149,6 +149,27 @@ const ApiClient = {
     }
 
     return await response.json();
+  },
+
+  /**
+   * Executes a standalone Python script (text or graphical SVG/turtle/matplotlib) in sandbox.
+   */
+  async runScript(code, timeout = 5.0) {
+    const response = await fetch('/api/run_script', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: code,
+        timeout: timeout
+      })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(errorText || `Script execution failed with status ${response.status}`);
+    }
+
+    return await response.json();
   }
 };
 

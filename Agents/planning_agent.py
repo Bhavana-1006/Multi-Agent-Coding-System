@@ -2,6 +2,7 @@ import json
 import re
 from typing import List
 from Agents.base_agent import BaseAgent
+from execution.visual_sandbox import is_visual_or_standalone_requirement
 from schemas.state import ProjectState
 from llm.client import generate
 
@@ -23,10 +24,18 @@ class PlanningAgent(BaseAgent):
             req_context += f"\nConstraints: {state.structured_requirement.constraints}"
             req_context += f"\nEdge Cases: {state.structured_requirement.edge_cases}"
             
+        visual_note = ""
+        if is_visual_or_standalone_requirement(state.raw_requirement):
+            visual_note = (
+                "\nNote: This is a standalone/visual browser task. Keep the plan simple (3-5 steps): "
+                "implement the logic and print the output via `print(...)` (or `<svg>...</svg>` / `turtle.done()` / `plt.show()` for anything visual/graphical/simulated) "
+                "inside `if __name__ == '__main__':`. Do NOT plan complex `(None, False)` validation tuples."
+            )
+
         prompt = f"""Based on the following software requirements, generate a concise, ordered list of development steps to implement the solution cleanly and handle all edge cases:
 
 Requirements:
-{req_context}
+{req_context}{visual_note}
 
 Output format: Return ONLY a numbered list of concrete steps (e.g. 1. Define signature..., 2. Handle base cases...).
 """

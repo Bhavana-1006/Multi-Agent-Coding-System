@@ -1,0 +1,8 @@
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented an adaptive multi-agent software engineering framework governed by a cost-aware Reinforcement Learning orchestrator. By cleanly decoupling upstream requirement preprocessing from 7 RL-dispatchable agents and modeling orchestration as a Markov Decision Process trained via Maskable PPO, the system mathematically eliminates invalid transitions, cyclic deadlocks, and redundant LLM invocations.
+
+Empirical evaluations across 229 tasks demonstrate three primary achievements: First, the framework delivers a 33.3\% reduction in trajectory steps on routine tasks by bypassing redundant planning and retrieval stages, cutting execution latency by 14.29\% (from 0.21\,s to 0.18\,s). Second, it demonstrates robust generalization, achieving an 88.24\% pass rate on strictly held-out test tasks, 93.45\% overall verification accuracy across the full benchmark, 100.0\% Pass@10 on HumanEval sampling, and zero incorrect submissions passing execution sandbox checks. Third, the diagnostic self-repair loop resolves 95.0\% of syntax errors and 85.0\% of logical defects with guaranteed termination within 3 repair attempts.
+
+Future work will expand this framework to repository-level benchmarks (e.g., SWE-bench), investigate hierarchical RL for coordinating parallel agent sub-teams, and explore offline reinforcement learning for sample-efficient policy updates.

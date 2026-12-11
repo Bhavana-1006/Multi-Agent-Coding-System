@@ -28,3 +28,25 @@ def test_state_vectorization():
     assert vec[13] == 0.0  # has_syntax_error
     assert vec[14] == 0.5  # medium difficulty norm
     assert np.all(vec >= 0.0) and np.all(vec <= 1.0)
+
+
+def test_centralized_config_loading():
+    from utils.config import load_config, get_section
+
+    cfg = load_config()
+    assert "llm" in cfg
+    assert "orchestrator" in cfg
+    assert "training" in cfg
+    assert "sandbox" in cfg
+
+    orch = get_section("orchestrator")
+    assert orch["max_steps"] == 8
+    assert orch["max_repairs"] == 3
+    assert orch["cost_weight"] == 0.5
+
+    train = get_section("training")
+    assert train["net_arch"] == [64, 64]
+    assert train["activation_fn"] == "Tanh"
+    assert train["clip_range"] == 0.2
+    assert train["gae_lambda"] == 0.95
+    assert train["vf_coef"] == 0.5

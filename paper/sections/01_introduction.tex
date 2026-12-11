@@ -1,0 +1,39 @@
+\section{Introduction}
+\label{sec:intro}
+
+The application of Large Language Models (LLMs) to software engineering has transitioned rapidly from standalone code completion~\cite{chen2021codex, austin2021mbpp} toward collaborative, multi-agent software development architectures~\cite{hong2024metagpt, qian2024chatdev, wu2023autogen, yang2024sweagent}. By mimicking the division of labor found in human engineering teams, multi-agent frameworks assign specialized functional personas---such as requirement analysts, architectural planners, software engineers, and quality assurance reviewers---to individual LLM instances. Empirical evidence demonstrates that such modular decomposition improves problem comprehension, encourages progressive reasoning, and enables structured self-correction~\cite{shinn2023reflexion, chen2023selfdebug}.
+
+Despite their initial success, existing multi-agent software engineering systems suffer from a fundamental architectural limitation: their workflow orchestration mechanisms are predominantly \textit{static} or \textit{unconstrained}. 
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{benchmark_comparison.png}
+\caption{Empirical comparison between the Fixed Baseline and our RL Orchestrator across execution steps, latency, verification accuracy, and code quality.}
+\label{fig:benchmark_comparison}
+\end{figure}
+
+On one hand, widely adopted frameworks such as ChatDev~\cite{qian2024chatdev} and MetaGPT~\cite{hong2024metagpt} structure agent interaction through predetermined, sequential waterfall pipelines (e.g., Requirement Analysis $\rightarrow$ Architecture Planning $\rightarrow$ Context Retrieval $\rightarrow$ Code Synthesis $\rightarrow$ Review $\rightarrow$ Test Execution). While effective for complex, multi-component systems, this uniform execution paradigm is highly inefficient for algorithmic or routine programming tasks. Forcing a system to invoke dedicated planning and vector-based retrieval agents for straightforward functions (e.g., palindrome validation or array reversing) introduces unnecessary latency and consumes substantial LLM API token quotas without delivering measurable gains in correctness~\cite{chen2023frugalgpt}.
+
+On the other hand, unconstrained communicative frameworks (such as free-form conversation loops~\cite{wu2023autogen}) grant agents full autonomy over message routing. However, absent formal transition constraints, these systems frequently encounter conversational degeneration, repetitive repair thrashing, or cyclic deadlocks---such as repeatedly running tests against unaltered failing code without invoking diagnostic analysis or repair agents~\cite{huang2022actionmasking}. Furthermore, commercial LLM APIs operate under explicit financial and rate-limiting constraints, yet existing agent dispatchers lack intrinsic cost-awareness to balance token expenditure against code verification quality.
+
+To address these foundational challenges, we present an autonomous multi-agent software engineering framework governed by an adaptive, cost-aware \textbf{Reinforcement Learning (RL) Orchestrator}. The architecture decouples requirement preprocessing from agent scheduling: an upstream \texttt{RequirementAnalyzer} structures raw problem prompts into an unambiguous JSON schema, after which a centralized RL policy dynamically schedules a pool of \textbf{7 specialized dispatchable agents} (Planning, Retrieval, Coding, Review, Testing, Error Analysis, Self-Repair) alongside a dedicated termination action ($|\mathcal{A}|=8$). Rather than relying on rigid heuristics, the orchestrator models multi-agent dispatching as a Markov Decision Process (MDP). The policy evaluates a continuous 15-dimensional state representation of the ongoing software engineering task and selects the optimal agent to activate next.
+
+To guarantee operational stability, we train the policy using \textbf{Maskable Proximal Policy Optimization (Maskable PPO)}~\cite{huang2022actionmasking}. Invalid action masking is integrated directly into the policy gradient optimization, mathematically preventing illegal transitions (such as invoking error diagnosis when all tests pass, or submitting code without execution verification). Moreover, our reward structure incorporates a multi-objective optimization objective: it rewards functional correctness and review quality while penalizing redundant execution steps and agent-specific LLM token costs.
+
+We evaluate our system across a diverse benchmark of 229 programming problems, combining the OpenAI HumanEval suite ($N=164$)~\cite{chen2021codex} with 65 multi-difficulty algorithmic challenges spanning 8 computer science domains. To provide a rigorous, leak-free evaluation, we partition the dataset into 160 training problems, 35 validation problems, and 34 strictly held-out test problems. Our experimental evaluation addresses four core research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Correctness \& Reliability):} How does dynamic RL orchestration compare against fixed deterministic pipelines in terms of Pass@$k$ correctness and verification reliability?
+    \item \textbf{RQ2 (Cost \& Operational Efficiency):} To what extent does cost-aware orchestration reduce unnecessary agent invocations, token expenditure, and execution latency?
+    \item \textbf{RQ3 (Adaptive Trajectory Routing):} Does the learned policy adaptively discover minimal-cost execution trajectories conditioned on problem complexity?
+    \item \textbf{RQ4 (Self-Repair \& Defect Isolation):} How effectively does the diagnostic error analysis and self-repair loop resolve syntax and assertion failures within an isolated execution sandbox?
+\end{itemize}
+
+Our empirical findings demonstrate that the RL orchestrator reduces execution steps by 33.3\% on routine tasks compared to fixed pipelines (reducing wall-clock latency by 14.29\%, from 0.21\,s to 0.18\,s), attains an 88.24\% verification pass rate on strictly held-out test tasks (30/34), and achieves an overall verification accuracy of 93.45\% (214/229) across the entire benchmark suite. In isolated sandbox execution, zero incorrect code submissions passed verification checks (100.0\% verification precision), and on the HumanEval sampling benchmark ($n=10$), the framework converges to 100.0\% Pass@10.
+
+In summary, this paper makes the following primary contributions:
+\begin{enumerate}
+    \item \textbf{MDP Formulation for Agent Dispatching:} We formally define multi-agent software engineering orchestration as an MDP with a 15-dimensional normalized state representation and a cost-aware multi-objective reward function.
+    \item \textbf{Maskable PPO Orchestration:} We integrate strict invalid action masking into policy gradient training, eliminating cyclic deadlocks, repair thrashing, and illegal agent transitions across an 8-dimensional action space.
+    \item \textbf{Architectural Decoupling:} We cleanly separate upstream deterministic requirement analysis from 7 RL-dispatchable agents and a dedicated termination action, establishing a flexible and extensible multi-agent paradigm.
+    \item \textbf{Rigorous Empirical Benchmarking:} We conduct extensive evaluations across 229 problems with distinct training, validation, and held-out test splits, providing detailed Pass@$k$ analyses, confusion matrix verifications, and trajectory case studies.
+\end{enumerate}

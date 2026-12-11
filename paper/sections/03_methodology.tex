@@ -1,0 +1,165 @@
+\section{Methodology}
+\label{sec:methodology}
+
+We formalize multi-agent software engineering orchestration as a finite-horizon Markov Decision Process (MDP) augmented with invalid action masking:
+\begin{equation}
+\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \mathcal{M}_{\text{mask}}, \gamma \rangle
+\end{equation}
+where $\mathcal{S}$ is the state space, $\mathcal{A}$ is the discrete action space, $\mathcal{P}: \mathcal{S} \times \mathcal{A} \rightarrow \Delta(\mathcal{S})$ represents state transition dynamics, $\mathcal{R}: \mathcal{S} \times \mathcal{A} \times \mathcal{S} \rightarrow \mathbb{R}$ is the multi-objective reward function, $\mathcal{M}_{\text{mask}}: \mathcal{S} \rightarrow \{0, 1\}^{|\mathcal{A}|}$ is the action validity mapping, and $\gamma \in (0, 1]$ is the discount factor.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=0.92\columnwidth]{mdp_system_flow.png}
+\caption{MDP orchestration loop. At each step $t$, the Maskable PPO policy observes the 15-dimensional state $\mathbf{s}_t$, receives a binary validity mask $\mathbf{m}(\mathbf{s}_t)$, selects a legal agent action $a_t$, and receives reward $r_t$ together with the updated state $\mathbf{s}_{t+1}$.}
+\label{fig:mdp_system_flow}
+\end{figure}
+
+\subsection{State Space Representation ($\mathcal{S}$)}
+At each decision step $t$, the orchestrator observes a normalized 15-dimensional continuous state vector $\mathbf{s}_t \in [0, 1]^{15}$ aggregated from the live project state:
+\begin{equation}
+    \mathbf{s}_t = \bigl[s^{(0)},\, s^{(1)},\, \ldots,\, s^{(14)}\bigr]^{\!\top}
+\end{equation}
+Table~\ref{tab:observation_space} details the semantic mapping of each feature dimension. The upstream \texttt{RequirementAnalyzer} populates $s^{(0)}$ during preprocessing. Subsequent dimensions track code artifact synthesis, review quality, isolated unit test outcomes, diagnostic error traces, repair iterations, and task difficulty tiers without exposing raw code tokens, accelerating RL convergence.
+
+\begin{table}[t]
+\centering
+\caption{The 15-Dimensional Observation Space ($\mathcal{S}$).}
+\label{tab:observation_space}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c p{0.34\columnwidth} p{0.43\columnwidth}}
+\toprule
+\textbf{Idx} & \textbf{Feature Dimension} & \textbf{Domain / Semantic Range} \\
+\midrule
+$s^{(0)}$  & Requirements Structured    & $\{0,1\}$: Structured JSON parsed \\
+$s^{(1)}$  & Implementation Plan Present & $\{0,1\}$: Non-empty plan generated \\
+$s^{(2)}$  & Knowledge Retrieval Present & $\{0,1\}$: Context vector retrieved \\
+$s^{(3)}$  & Code Artifact Synthesized   & $\{0,1\}$: Non-empty code body \\
+$s^{(4)}$  & Code Review Completed       & $\{0,1\}$: Static review conducted \\
+$s^{(5)}$  & Review Quality Score        & $[0,1]$: Normalized review score $q$ \\
+$s^{(6)}$  & Unit Test Suite Present     & $\{0,1\}$: Test assertions ready \\
+$s^{(7)}$  & Test Execution Passed       & $\{0,1\}$: All tests passed \\
+$s^{(8)}$  & Test Pass Ratio             & $[0,1]$: $n_{\text{passed}}/n_{\text{total}}$ \\
+$s^{(9)}$  & Error Analysis Diagnosed    & $\{0,1\}$: Diagnostic trace produced \\
+$s^{(10)}$ & Step Progress Ratio         & $[0,1]$: $t\,/\,T_{\max}$ \\
+$s^{(11)}$ & Recent Self-Repair Flag     & $\{0,1\}$: Previous action was Repair \\
+$s^{(12)}$ & Normalized Repair Count     & $[0,1]$: $\min(1,\,n_{\text{repairs}}/3)$ \\
+$s^{(13)}$ & Syntax Error Binary Flag    & $\{0,1\}$: \texttt{SyntaxError} detected \\
+$s^{(14)}$ & Problem Difficulty Tier     & $\{0,\,0.5,\,1\}$: Easy\,/\,Medium\,/\,Hard \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Action Space ($\mathcal{A}$) and Action Masking ($\mathcal{M}_{\text{mask}}$)}
+The action space consists of 8 discrete operations representing the dispatch of 7 specialized downstream agents or the final termination action:
+\begin{equation}
+    \mathcal{A} = \{a_0,\,a_1,\,a_2,\,a_3,\,a_4,\,a_5,\,a_6,\,a_7\}
+\end{equation}
+mapping to \texttt{PlanningAgent} ($a_0$), \texttt{RetrievalAgent} ($a_1$), \texttt{CodingAgent} ($a_2$), \texttt{ReviewAgent} ($a_3$), \texttt{TestingAgent} ($a_4$), \texttt{ErrorAnalysisAgent} ($a_5$), \texttt{SelfRepairAgent} ($a_6$), and \texttt{Terminate} ($a_7$). 
+
+To prevent the orchestrator from selecting logically invalid or hazardous actions, we define a state-dependent binary mask vector $\mathbf{m}(\mathbf{s}) \in \{0, 1\}^8$. Figure~\ref{fig:masking_fsm} depicts the three mutually exclusive masking regimes:
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{action_masking_fsm.png}
+\caption{Action masking finite-state machine. Three mutually exclusive regimes (Development, Failing Verification, Verified Passing) determine the valid action subset $\mathbf{m}(\mathbf{s})$ at every decision step.}
+\label{fig:masking_fsm}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Verified Passing State} ($s^{(7)}\!=\!1$): Once all test assertions pass, destructive actions are disabled. Only an optional final review ($a_3$, if not yet performed) and termination ($a_7$) remain permissible:
+    \begin{equation}
+        \mathbf{m}(\mathbf{s}) = \bigl[0,\,0,\,0,\,\mathbb{I}(s^{(4)}\!=\!0),\,0,\,0,\,0,\,1\bigr]^{\!\top}
+    \end{equation}
+
+    \item \textbf{Failing Verification State} ($s^{(7)}\!=\!0 \land \text{tests\_failed}$): Triggered when unit tests have executed ($n_{\text{total}}\!>\!0$) and failed. Re-running tests against the same unaltered erroneous code is strictly forbidden ($m_4\!=\!0$). Repair attempts are hard-capped at $N_{\max}\!=\!3$ to prevent infinite thrashing:
+    \begin{equation}
+        \mathbf{m}(\mathbf{s}) =
+        \begin{cases}
+            [0,0,0,0,0,0,0,1]^{\!\top}, & n_{\text{repairs}} \ge 3,\\[3pt]
+            [0,0,0,0,0,1,0,0]^{\!\top}, & s^{(9)}\!=\!0 \ \text{(diagnose first)},\\[3pt]
+            [0,0,0,0,0,0,1,0]^{\!\top}, & s^{(9)}\!=\!1 \ \text{(then repair)}.
+        \end{cases}
+    \end{equation}
+
+    \item \textbf{Development Phase} ($s^{(7)}\!=\!0 \land \neg\text{tests\_failed}$): Planning and retrieval remain enabled while their artifacts are missing; coding requires no existing code ($s^{(3)}\!=\!0$), whereas testing and review require existing code ($s^{(3)}\!=\!1$):
+    \begin{equation}
+    \begin{aligned}
+        m_0 &= \mathbb{I}(s^{(1)}\!=\!0),\;
+        m_1 = \mathbb{I}(s^{(2)}\!=\!0),\;
+        m_2 = \mathbb{I}(s^{(3)}\!=\!0),\\
+        m_3 &= \mathbb{I}(s^{(3)}\!=\!1 \land s^{(4)}\!=\!0),\;
+        m_4 = \mathbb{I}(s^{(3)}\!=\!1)
+    \end{aligned}
+    \end{equation}
+\end{itemize}
+
+During training, logits for invalid actions are set to $-\infty$ prior to the softmax, ensuring the policy assigns probability mass strictly to legal actions:
+\begin{equation}
+    \pi_\theta(a \mid \mathbf{s}) =
+    \frac{m_a(\mathbf{s})\,\exp\!\bigl(z_\theta(\mathbf{s})_a\bigr)}
+         {\displaystyle\sum_{a' \in \mathcal{A}} m_{a'}(\mathbf{s})\,\exp\!\bigl(z_\theta(\mathbf{s})_{a'}\bigr)}
+\end{equation}
+This mathematically guarantees stable policy gradients with zero gradient pollution from illegal actions~\cite{huang2022actionmasking}.
+
+\subsection{Multi-Objective Cost-Aware Reward Function}
+The reward function $\mathcal{R}(\mathbf{s}_t, a_t, \mathbf{s}_{t+1})$ jointly optimizes functional correctness, trajectory parsimony, code quality, and LLM token expenditure:
+\begin{equation}
+    \mathcal{R} = r_{\text{step}} + r_{\text{action}}(a_t) + r_{\text{cost}}(a_t) + r_{\text{terminal}}
+\end{equation}
+Each constituent term is calibrated with a specific behavioral rationale:
+
+\textit{1) Step Penalty ($r_{\text{step}} = -0.1$):} A constant negative step cost is deducted at each transition. This guarantees that for two trajectories achieving identical functional outcomes, the policy assigns strictly higher return to the shorter sequence, penalizing idle action cycles without dominating the terminal task completion reward.
+
+\textit{2) Action-Shaping Reward ($r_{\text{action}}$):} To mitigate sparse-reward exploration bottlenecks, positive shaping rewards reinforce essential developmental milestones ($+1.5$ for initial \texttt{PlanningAgent}, $+0.8$ for initial \texttt{RetrievalAgent}, $+2.0$ for \texttt{CodingAgent} synthesis, $+1.0$ for \texttt{ReviewAgent}, $+2.0$ for \texttt{TestingAgent}, $+2.0$ for root-cause diagnosis by \texttt{ErrorAnalysisAgent}, and $+2.5$ for patch generation by \texttt{SelfRepairAgent}, with a $-2.0$ thrashing penalty if $n_{\text{repairs}}\!>\!2$). Post-execution test outcomes on \texttt{TestingAgent} add $+4.0$ on first-attempt pass ($+5.0$ after repair) or $-1.5$ on failure. Conversely, steep negative penalties ($-5.0$ for pre-code review/testing, duplicate planning/retrieval, re-coding after passing tests, re-testing failing code, or out-of-state diagnosis/repair; $-3.0$ for redundant non-failing re-coding, duplicate review, or re-testing passing code) establish steep negative policy gradients against logically disordered actions.
+
+\textit{3) Cost-Aware Token Penalty ($r_{\text{cost}}$):} To penalize excessive external API invocation overhead, each agent is assigned a normalized token footprint factor $c_a$:
+\begin{equation}
+    r_{\text{cost}}(a_t) = -\,w_{\text{cost}} \cdot c_a
+\end{equation}
+where $c_a \in \{0.5,\,0.0,\,1.0,\,0.4,\,0.0,\,0.6,\,1.0,\,0.0\}$ for $a_0$ through $a_7$, and $w_{\text{cost}} = 0.5$. The footprint $c_a$ normalizes LLM invocation volume against the most intensive calls (\texttt{CodingAgent} and \texttt{SelfRepairAgent} at $1.0$, \texttt{ErrorAnalysisAgent} at $0.6$, \texttt{PlanningAgent} at $0.5$, and \texttt{ReviewAgent} at $0.4$). Local symbolic/sandbox agents ($a_1, a_4$) and termination ($a_7$) execute locally with zero external LLM token overhead ($c_a = 0.0$). The scaling weight $w_{\text{cost}} = 0.5$ bounds the per-step penalty to $[-0.5, 0.0]$, ensuring token frugality guides agent selection without overriding the primary objective of functional correctness.
+
+\textit{4) Terminal and Truncation Reward ($r_{\text{terminal}}$):} Upon triggering \texttt{Terminate} ($a_7$), the environment yields:
+\begin{equation}
+    r_{\text{terminal}} =
+    \begin{cases}
+        +10.0 + 3.0\,\mathbb{I}(n_{\text{repairs}}\!=\!0) + 2.0\,q, & \text{if tests passed},\\[4pt]
+        -15.0, & \text{otherwise},
+    \end{cases}
+\end{equation}
+where $q \in [0,1]$ is the static review quality score. The $+10.0$ baseline reward reinforces verified correctness; the $+3.0$ one-shot bonus rewards defect-free generation on the first attempt; and the $+2.0\,q$ factor rewards code clarity. The severe $-15.0$ penalty deters premature termination on failing implementations, and episodes truncated at $t \ge T_{\max}$ incur an additional $-5.0$ timeout penalty.
+
+\subsection{Policy Optimization via Maskable PPO}
+We parameterize the policy $\pi_\theta(a \mid \mathbf{s})$ and value function $V_\phi(\mathbf{s})$ using an Actor-Critic architecture with two hidden layers (64 units per layer, \texttt{Tanh} activations). Policy parameters $\theta$ are updated via the clipped surrogate objective applied exclusively over valid-action probability ratios:
+\begin{equation}
+    L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \Bigl[
+        \min\bigl(\rho_t(\theta)\hat{A}_t,\,\operatorname{clip}(\rho_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\bigr)
+    \Bigr]
+\end{equation}
+where $\rho_t(\theta) = \pi_\theta(a_t \mid \mathbf{s}_t) / \pi_{\theta_{\text{old}}}(a_t \mid \mathbf{s}_t)$, and advantages $\hat{A}_t$ are estimated via Generalized Advantage Estimation (GAE). Table~\ref{tab:hyperparams} summarizes the training hyperparameters.
+
+\begin{table}[t]
+\centering
+\caption{Maskable PPO Training Hyperparameters.}
+\label{tab:hyperparams}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Hyperparameter} & \textbf{Symbol} & \textbf{Value} \\
+\midrule
+Discount factor          & $\gamma$          & 0.99 \\
+GAE smoothing parameter  & $\lambda$         & 0.95 \\
+PPO clip ratio           & $\epsilon$        & 0.2  \\
+Value loss coefficient   & $c_1$             & 0.5  \\
+Entropy bonus coefficient & $c_2$            & 0.01 \\
+Hidden units per layer   & ---               & 64   \\
+MLP activation function  & ---               & Tanh \\
+Cost weight              & $w_{\text{cost}}$ & 0.5  \\
+Max steps per episode    & $T_{\max}$        & 8    \\
+Max repair attempts      & $N_{\max}$        & 3    \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -39,12 +39,15 @@ class ProjectState(BaseModel):
     plan: Optional[List[str]] = None
     retrieved_context: Optional[str] = None
     code: Optional[str] = None
+    best_code: Optional[str] = None
+    best_pass_ratio: float = -1.0
     review_feedback: Optional[ReviewResult] = None
     test_code: Optional[str] = None
     test_result: Optional[TestExecutionResult] = None
     error_analysis: Optional[str] = None
     difficulty: str = "Medium"
     repair_attempt_count: int = 0
+    repair_history: List[str] = Field(default_factory=list)
     
     # Execution Tracking
     action_history: List[str] = Field(default_factory=list)

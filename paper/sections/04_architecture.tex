@@ -1,0 +1,49 @@
+\section{System Architecture}
+\label{sec:architecture}
+
+Our autonomous software engineering framework comprises three principal tiers: (i) the centralized RL Orchestrator, (ii) the specialized agent pool, and (iii) an isolated execution sandbox backed by a multi-provider model routing engine.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{performance_metrics_dashboard.png}
+\caption{Empirical performance dashboard illustrating core classification metrics, stratified accuracy across difficulty tiers and algorithmic categories, and RL policy invocation efficiency.}
+\label{fig:dashboard}
+\end{figure*}
+
+\subsection{Agent Pool and Architectural Decoupling}
+The framework explicitly decouples specification preprocessing from dynamic agent dispatch:
+
+\subsubsection{Upstream Specification Preprocessor}
+The \textbf{Requirement Analyzer Agent} ingests raw prompts and synthesizes a schema-validated JSON specification containing function signatures, explicit argument types, docstrings, edge cases, and algorithmic complexity targets, populating $s^{(0)} = 1$ prior to RL dispatch (using deterministic AST/regex parsing for structured signatures with validated LLM JSON fallback for unstructured natural-language prompts).
+
+\subsubsection{RL-Dispatchable Specialized Agent Pool}
+The policy dynamically routes tasks across 7 specialized downstream agents ($\mathcal{A}_{\text{agents}} = \{a_0, \dots, a_6\}$):
+\begin{enumerate}
+    \item \textbf{Planning Agent ($a_0$):} Formulates structured implementation blueprints identifying invariant conditions and data structure selections.
+    \item \textbf{Retrieval Agent ($a_1$):} Queries indexed algorithmic reference libraries via local dense vector embeddings without external API cost ($c_a = 0.0$).
+    \item \textbf{Coding Agent ($a_2$):} Synthesizes executable Python implementations conditioned on the specification, blueprint, and retrieved snippets.
+    \item \textbf{Review Agent ($a_3$):} Inspects code quality, documentation, and cyclomatic complexity via AST parsing, static linting, and LLM-based semantic inspection, outputting normalized score $q \in [0, 1]$.
+    \item \textbf{Testing Agent ($a_4$):} Executes implementations against unit assertions inside the execution sandbox ($c_a = 0.0$ when assertions are provided; invokes LLM test synthesis if absent), reporting pass rates and execution traces.
+    \item \textbf{Error Analysis Agent ($a_5$):} Diagnoses compiler faults, runtime exceptions, and assertion failures into categorized root-cause fault classes.
+    \item \textbf{Self-Repair Agent ($a_6$):} Ingests diagnostic error traces and synthesizes targeted code patches to resolve identified defects.
+\end{enumerate}
+
+\subsection{Isolated Subprocess Execution Sandbox}
+To guarantee safety and prevent false verification reporting, candidate code is written to ephemeral storage and executed inside an isolated Python subprocess under strict operational guards:
+\begin{itemize}
+    \item \textbf{Hard Timeout Bounds:} A 5.0-second limit terminates infinite loops and recursive stack overflows.
+    \item \textbf{Output Stream Parsing:} Decoupled \texttt{stdout} and \texttt{stderr} channels capture assertion failures and line-number defect localizations.
+    \item \textbf{Zero False-Pass Guarantee:} Code is marked functionally verified if and only if the sandbox process exits with code 0 and all unit assertions pass.
+\end{itemize}
+
+\subsection{Multi-Provider LLM Engine and Resilient Fallback}
+The LLM engine provides unified abstraction across cloud and local model providers, ensuring operational resilience and cost flexibility:
+\begin{itemize}
+    \item \textbf{Groq Cloud:} High-throughput inference over open-weight architectures (e.g., \texttt{qwen/qwen3.8-27b}).
+    \item \textbf{Google Gemini \& OpenAI:} Cloud APIs for complex reasoning tasks.
+    \item \textbf{Local Ollama:} Air-gapped offline inference via local weights (\texttt{qwen2.5-coder:7b}).
+    \item \textbf{Adaptive Fallback:} Automatic failover to local or cached models upon transient network timeouts or HTTP 429 rate limits, ensuring continuous evaluation integrity.
+\end{itemize}
+
+\subsection{Developer Studio Workspace}
+For human-in-the-loop inspection, the system includes an asynchronous FastAPI workspace with vanilla JavaScript. It delivers real-time Server-Sent Events (SSE) telemetry visualizing agent dispatch trajectories, an interactive code editor, interactive test execution terminals, and live token expenditure metrics.

@@ -1,14 +1,173 @@
+import ast
 import os
 import sys
+import math
 import tempfile
 import subprocess
 import re
 import json
 import time
-from typing import Optional
+from typing import Optional, Set
 from schemas.state import TestExecutionResult, TestCaseDetail
+from execution.visual_sandbox import (
+    _TURTLE_SHIM_CODE,
+    detect_unsupported_graphics_library,
+    extract_svg_from_text,
+)
 
-def run_tests_in_sandbox(code: str, test_code: str, timeout: float = 5.0, entry_point: Optional[str] = None) -> TestExecutionResult:
+_BLOCKED_MODULES: Set[str] = {
+    "os",
+    "subprocess",
+    "shutil",
+    "socket",
+    "ctypes",
+    "pty",
+    "fcntl",
+    "webbrowser",
+    "http",
+    "urllib",
+    "requests",
+    "httpx",
+    "ftplib",
+    "smtplib",
+    "telnetlib",
+    "importlib",
+}
+
+_RESOURCE_LIMIT_SNIPPET = """
+def _apply_resource_limits(mem_mb: int, cpu_s: int) -> None:
+    try:
+        import resource
+        cpu_lim = max(1, int(cpu_s))
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_lim, cpu_lim))
+        mem_bytes = int(mem_mb) * 1024 * 1024
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (mem_bytes, mem_bytes))
+        except (ValueError, OSError):
+            try:
+                resource.setrlimit(resource.RLIMIT_DATA, (mem_bytes, mem_bytes))
+            except (ValueError, OSError):
+                pass
+        return
+    except ImportError:
+        pass
+    except Exception:
+        pass
+
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            from ctypes import wintypes
+
+            class IO_COUNTERS(ctypes.Structure):
+                _fields_ = [
+                    ("ReadOperationCount", ctypes.c_uint64),
+                    ("WriteOperationCount", ctypes.c_uint64),
+                    ("OtherOperationCount", ctypes.c_uint64),
+                    ("ReadTransferCount", ctypes.c_uint64),
+                    ("WriteTransferCount", ctypes.c_uint64),
+                    ("OtherTransferCount", ctypes.c_uint64),
+                ]
+
+            class JOBOBJECT_BASIC_LIMIT_INFORMATION(ctypes.Structure):
+                _fields_ = [
+                    ("PerProcessUserTimeLimit", ctypes.c_int64),
+                    ("PerJobUserTimeLimit", ctypes.c_int64),
+                    ("LimitFlags", wintypes.DWORD),
+                    ("MinimumWorkingSetSize", ctypes.c_size_t),
+                    ("MaximumWorkingSetSize", ctypes.c_size_t),
+                    ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t),
+                    ("PriorityClass", wintypes.DWORD),
+                    ("SchedulingClass", wintypes.DWORD),
+                ]
+
+            class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+                _fields_ = [
+                    ("BasicLimitInformation", JOBOBJECT_BASIC_LIMIT_INFORMATION),
+                    ("IoInfo", IO_COUNTERS),
+                    ("ProcessMemoryLimit", ctypes.c_size_t),
+                    ("JobMemoryLimit", ctypes.c_size_t),
+                    ("PeakProcessMemoryUsed", ctypes.c_size_t),
+                    ("PeakJobMemoryUsed", ctypes.c_size_t),
+                ]
+
+            k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            k32.CreateJobObjectW.argtypes = [wintypes.LPVOID, wintypes.LPCWSTR]
+            k32.CreateJobObjectW.restype = wintypes.HANDLE
+            k32.GetCurrentProcess.argtypes = []
+            k32.GetCurrentProcess.restype = wintypes.HANDLE
+            k32.SetInformationJobObject.argtypes = [
+                wintypes.HANDLE,
+                ctypes.c_int,
+                wintypes.LPVOID,
+                wintypes.DWORD,
+            ]
+            k32.SetInformationJobObject.restype = wintypes.BOOL
+            k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+            k32.AssignProcessToJobObject.restype = wintypes.BOOL
+
+            job = k32.CreateJobObjectW(None, None)
+            if job:
+                JOB_OBJECT_LIMIT_PROCESS_MEMORY = 0x00000100
+                JOB_OBJECT_LIMIT_PROCESS_TIME = 0x00000002
+                JobObjectExtendedLimitInformation = 9
+                info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+                info.BasicLimitInformation.LimitFlags = (
+                    JOB_OBJECT_LIMIT_PROCESS_MEMORY | JOB_OBJECT_LIMIT_PROCESS_TIME
+                )
+                info.BasicLimitInformation.PerProcessUserTimeLimit = int(max(1, cpu_s)) * 10_000_000
+                info.ProcessMemoryLimit = int(mem_mb) * 1024 * 1024
+                k32.SetInformationJobObject(
+                    job,
+                    JobObjectExtendedLimitInformation,
+                    ctypes.byref(info),
+                    ctypes.sizeof(info),
+                )
+                k32.AssignProcessToJobObject(job, k32.GetCurrentProcess())
+        except Exception:
+            pass
+
+_apply_resource_limits(__MEM_MB__, __CPU_S__)
+"""
+
+
+def _scan_code_for_unsafe_operations(code: str) -> Optional[str]:
+    """
+    AST pre-scan that blocks unsafe system/network imports and dynamic __import__
+    calls before executing untrusted generated code in the sandbox.
+    """
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return None
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root_mod = alias.name.split(".")[0]
+                if root_mod in _BLOCKED_MODULES:
+                    return f"SecurityError: Disallowed import '{alias.name}' on line {node.lineno}."
+        elif isinstance(node, ast.ImportFrom):
+            if node.module:
+                root_mod = node.module.split(".")[0]
+                if root_mod in _BLOCKED_MODULES:
+                    return f"SecurityError: Disallowed import from '{node.module}' on line {node.lineno}."
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name) and node.func.id == "__import__":
+                return f"SecurityError: Disallowed dynamic '__import__' call on line {node.lineno}."
+            if isinstance(node.func, ast.Attribute) and node.func.attr == "__import__":
+                return f"SecurityError: Disallowed dynamic '__import__' call on line {node.lineno}."
+    return None
+
+
+def run_tests_in_sandbox(
+    code: str,
+    test_code: str,
+    timeout: float = 5.0,
+    entry_point: Optional[str] = None,
+    memory_limit_mb: int = 512,
+) -> TestExecutionResult:
     """
     Executes generated code against unit test code in an isolated temporary environment.
     Safely evaluates individual assertions / test functions and captures stdout, stderr,
@@ -41,6 +200,19 @@ def run_tests_in_sandbox(code: str, test_code: str, timeout: float = 5.0, entry_
             error_type="SyntaxError"
         )
 
+    security_violation = _scan_code_for_unsafe_operations(code)
+    if security_violation:
+        return TestExecutionResult(
+            passed=False,
+            total_tests=1,
+            passed_tests=0,
+            failed_tests=1,
+            test_details=[TestCaseDetail(name="Security Pre-Scan", assertion="AST safety check", passed=False, error=security_violation)],
+            stdout="",
+            stderr=security_violation,
+            error_type="SecurityError"
+        )
+
     if not test_code or not test_code.strip():
         return TestExecutionResult(
             passed=True,
@@ -70,13 +242,18 @@ def run_tests_in_sandbox(code: str, test_code: str, timeout: float = 5.0, entry_
                 ef.write(entry_point)
 
         # Build an isolated execution harness script
+        limit_block = (
+            _RESOURCE_LIMIT_SNIPPET
+            .replace("__MEM_MB__", str(int(memory_limit_mb)))
+            .replace("__CPU_S__", str(max(1, int(math.ceil(timeout)))))
+        )
         harness_code = """
 import sys
 import os
 import json
 import ast
 import traceback
-
+""" + limit_block + """
 results_path = "results.json"
 spec_path = "test_spec.txt"
 
@@ -356,7 +533,12 @@ else:
             )
 
 
-def run_custom_input_in_sandbox(code: str, custom_input: str, timeout: float = 5.0) -> dict:
+def run_custom_input_in_sandbox(
+    code: str,
+    custom_input: str,
+    timeout: float = 5.0,
+    memory_limit_mb: int = 512,
+) -> dict:
     """
     Executes a custom function call or input expression against the generated code in a sandbox.
     Returns return_value, stdout, stderr, execution_time_ms, and status.
@@ -382,6 +564,17 @@ def run_custom_input_in_sandbox(code: str, custom_input: str, timeout: float = 5
             "error": "EmptyInputError"
         }
 
+    security_violation = _scan_code_for_unsafe_operations(code) or _scan_code_for_unsafe_operations(input_str)
+    if security_violation:
+        return {
+            "success": False,
+            "return_value": None,
+            "stdout": "",
+            "stderr": security_violation,
+            "execution_time_ms": 0.0,
+            "error": "SecurityError"
+        }
+
     # Find the primary function name defined in code if the user passed raw arguments like `"racecar"` or `5`
     func_names = re.findall(r"def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(", code)
     primary_func = func_names[0] if func_names else None
@@ -405,6 +598,11 @@ def run_custom_input_in_sandbox(code: str, custom_input: str, timeout: float = 5
         with open(os.path.join(tmpdir, "input_expr.txt"), "w", encoding="utf-8") as f:
             f.write(formatted_expr)
 
+        limit_block = (
+            _RESOURCE_LIMIT_SNIPPET
+            .replace("__MEM_MB__", str(int(memory_limit_mb)))
+            .replace("__CPU_S__", str(max(1, int(math.ceil(timeout)))))
+        )
         runner_code = """
 import sys
 import io
@@ -412,7 +610,7 @@ import json
 import time
 import traceback
 from contextlib import redirect_stdout, redirect_stderr
-
+""" + limit_block + """
 out_file = "output.json"
 with open("input_expr.txt", "r", encoding="utf-8") as f:
     expr = f.read().strip()
@@ -508,4 +706,256 @@ with open(out_file, "w", encoding="utf-8") as f:
                 "stderr": f"Sandbox execution error: {ex}",
                 "execution_time_ms": 0.0,
                 "error": type(ex).__name__
+            }
+
+
+def run_script_in_sandbox(
+    code: str,
+    timeout: float = 5.0,
+    memory_limit_mb: int = 512,
+) -> dict:
+    """
+    Executes a standalone Python script (text, SVG, turtle, or matplotlib) in an
+    isolated sandbox directory without opening desktop windows.
+    Captures stdout, stderr, execution timing, and any rendered SVG visual output.
+    """
+    if not code or not code.strip():
+        return {
+            "success": False,
+            "stdout": "",
+            "stderr": "No code provided to execute.",
+            "svg": None,
+            "output_type": "error",
+            "execution_time_ms": 0.0,
+            "error": "EmptyCodeError",
+        }
+
+    try:
+        compile(code, "<string>", "exec")
+    except SyntaxError as e:
+        return {
+            "success": False,
+            "stdout": "",
+            "stderr": f"SyntaxError on line {e.lineno}: {e.msg}\n  {e.text.strip() if e.text else ''}",
+            "svg": None,
+            "output_type": "error",
+            "execution_time_ms": 0.0,
+            "error": f"SyntaxError: {e.msg}",
+        }
+
+    security_violation = _scan_code_for_unsafe_operations(code)
+    if security_violation:
+        return {
+            "success": False,
+            "stdout": "",
+            "stderr": security_violation,
+            "svg": None,
+            "output_type": "error",
+            "execution_time_ms": 0.0,
+            "error": "SecurityError",
+        }
+
+    unsupported_gui = detect_unsupported_graphics_library(code)
+    if unsupported_gui:
+        return {
+            "success": False,
+            "stdout": "",
+            "stderr": (
+                f"Unsupported graphical library '{unsupported_gui}' in browser sandbox. "
+                "Desktop GUI windows are not supported; use SVG output, turtle, or matplotlib instead."
+            ),
+            "svg": None,
+            "output_type": "unsupported_graphics",
+            "execution_time_ms": 0.0,
+            "error": f"UnsupportedGraphicalLibrary: {unsupported_gui}",
+        }
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        script_path = os.path.join(tmpdir, "solution.py")
+        turtle_path = os.path.join(tmpdir, "turtle.py")
+        runner_path = os.path.join(tmpdir, "script_runner.py")
+        out_json_path = os.path.join(tmpdir, "script_output.json")
+
+        with open(script_path, "w", encoding="utf-8") as f:
+            f.write(code)
+        with open(turtle_path, "w", encoding="utf-8") as f:
+            f.write(_TURTLE_SHIM_CODE)
+
+        limit_block = (
+            _RESOURCE_LIMIT_SNIPPET
+            .replace("__MEM_MB__", str(int(memory_limit_mb)))
+            .replace("__CPU_S__", str(max(1, int(math.ceil(timeout)))))
+        )
+
+        runner_code = """
+import os
+os.environ["MPLBACKEND"] = "Agg"
+import sys
+import io
+import json
+import time
+import glob
+import traceback
+from contextlib import redirect_stdout, redirect_stderr
+""" + limit_block + """
+captured_stdout = io.StringIO()
+captured_stderr = io.StringIO()
+success = False
+err_msg = None
+mpl_svgs = []
+_plt = None
+
+start_time = time.perf_counter()
+try:
+    with open("solution.py", "r", encoding="utf-8") as sf:
+        user_src = sf.read()
+
+    # Pre-configure headless matplotlib only when the script uses matplotlib
+    if "matplotlib" in user_src:
+        try:
+            import matplotlib
+            matplotlib.use("Agg", force=True)
+            import matplotlib.pyplot as _plt
+            _orig_savefig = _plt.savefig
+            def _capture_fig_svg(fig):
+                buf = io.StringIO()
+                fig.savefig(buf, format="svg", bbox_inches="tight")
+                svg_val = buf.getvalue()
+                if svg_val and svg_val not in mpl_svgs:
+                    mpl_svgs.append(svg_val)
+            def _headless_show(*args, **kwargs):
+                for fignum in list(_plt.get_fignums()):
+                    fig = _plt.figure(fignum)
+                    _capture_fig_svg(fig)
+                    _plt.close(fig)
+            def _headless_savefig(*args, **kwargs):
+                res = _orig_savefig(*args, **kwargs)
+                if _plt.get_fignums():
+                    _capture_fig_svg(_plt.gcf())
+                return res
+            _plt.show = _headless_show
+            _plt.savefig = _headless_savefig
+        except Exception:
+            _plt = None
+
+    with redirect_stdout(captured_stdout), redirect_stderr(captured_stderr):
+        exec_globals = {"__name__": "__main__", "__file__": "solution.py"}
+        exec(compile(user_src, "solution.py", "exec"), exec_globals)
+    if "turtle" in sys.modules:
+        try:
+            sys.modules["turtle"].done()
+        except Exception:
+            pass
+    if _plt is not None and _plt.get_fignums():
+        for fignum in list(_plt.get_fignums()):
+            fig = _plt.figure(fignum)
+            buf = io.StringIO()
+            fig.savefig(buf, format="svg", bbox_inches="tight")
+            mpl_svgs.append(buf.getvalue())
+            _plt.close(fig)
+    success = True
+except Exception as e:
+    err_msg = f"{type(e).__name__}: {e}"
+    captured_stderr.write(traceback.format_exc())
+    success = False
+
+elapsed_ms = (time.perf_counter() - start_time) * 1000.0
+
+svg_content = None
+if mpl_svgs:
+    svg_content = "\\n".join(mpl_svgs)
+elif os.path.exists("_turtle_output.svg"):
+    with open("_turtle_output.svg", "r", encoding="utf-8") as tf:
+        svg_content = tf.read().strip()
+else:
+    for svg_file in sorted(glob.glob("*.svg")):
+        with open(svg_file, "r", encoding="utf-8") as uf:
+            svg_content = uf.read().strip()
+            break
+
+res = {
+    "success": success,
+    "stdout": captured_stdout.getvalue(),
+    "stderr": captured_stderr.getvalue().strip(),
+    "svg": svg_content,
+    "execution_time_ms": round(elapsed_ms, 2),
+    "error": err_msg,
+}
+with open("script_output.json", "w", encoding="utf-8") as f:
+    json.dump(res, f)
+"""
+        with open(runner_path, "w", encoding="utf-8") as f:
+            f.write(runner_code)
+
+        try:
+            sub = subprocess.run(
+                [sys.executable, runner_path],
+                cwd=tmpdir,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+
+            if os.path.exists(out_json_path):
+                with open(out_json_path, "r", encoding="utf-8") as rf:
+                    data = json.load(rf)
+                raw_stdout = data.get("stdout", "") or ""
+                svg_out = data.get("svg")
+                if not svg_out and raw_stdout:
+                    extracted_svg, remaining_stdout = extract_svg_from_text(raw_stdout)
+                    if extracted_svg:
+                        svg_out = extracted_svg
+                        raw_stdout = remaining_stdout
+                    else:
+                        raw_stdout = raw_stdout.rstrip()
+                else:
+                    raw_stdout = raw_stdout.rstrip()
+
+                if not data.get("success", False):
+                    out_type = "error"
+                elif svg_out:
+                    out_type = "svg"
+                elif raw_stdout:
+                    out_type = "text"
+                else:
+                    out_type = "none"
+
+                return {
+                    "success": bool(data.get("success", False)),
+                    "stdout": raw_stdout,
+                    "stderr": data.get("stderr", ""),
+                    "svg": svg_out,
+                    "output_type": out_type,
+                    "execution_time_ms": float(data.get("execution_time_ms", 0.0)),
+                    "error": data.get("error"),
+                }
+
+            return {
+                "success": False,
+                "stdout": sub.stdout.strip(),
+                "stderr": sub.stderr.strip() or "Script runner failed to produce output.",
+                "svg": None,
+                "output_type": "error",
+                "execution_time_ms": 0.0,
+                "error": "ExecutionError",
+            }
+        except subprocess.TimeoutExpired:
+            return {
+                "success": False,
+                "stdout": "",
+                "stderr": f"Execution timed out after {timeout} seconds.",
+                "svg": None,
+                "output_type": "error",
+                "execution_time_ms": timeout * 1000.0,
+                "error": "TimeoutError",
+            }
+        except Exception as ex:
+            return {
+                "success": False,
+                "stdout": "",
+                "stderr": f"Sandbox execution error: {ex}",
+                "svg": None,
+                "output_type": "error",
+                "execution_time_ms": 0.0,
+                "error": type(ex).__name__,
             }

@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from schemas.state import TestCaseDetail, ProjectState
-from execution.pytest_runner import run_custom_input_in_sandbox
+from execution.pytest_runner import run_custom_input_in_sandbox, run_script_in_sandbox
 from orchestrator.rl_orchestrator import MultiAgentCodingEnv
 from orchestrator.deterministic_router import DeterministicRouter
 from sb3_contrib import MaskablePPO
@@ -112,6 +112,21 @@ class CustomInputResponse(BaseModel):
     execution_time_ms: float = 0.0
     error: Optional[str] = None
     expression_evaluated: Optional[str] = None
+
+
+class ScriptRunRequest(BaseModel):
+    code: str
+    timeout: Optional[float] = 5.0
+
+
+class ScriptRunResponse(BaseModel):
+    success: bool
+    stdout: str = ""
+    stderr: str = ""
+    svg: Optional[str] = None
+    output_type: str = "none"
+    execution_time_ms: float = 0.0
+    error: Optional[str] = None
 
 def build_pipeline_response(
     state: ProjectState,
@@ -222,6 +237,25 @@ def execute_custom_input(req: CustomInputRequest):
         execution_time_ms=result.get("execution_time_ms", 0.0),
         error=result.get("error"),
         expression_evaluated=result.get("expression_evaluated")
+    )
+
+
+@app.post("/api/run_script", response_model=ScriptRunResponse)
+def execute_standalone_script(req: ScriptRunRequest):
+    code = req.code.strip()
+    if not code:
+        raise HTTPException(status_code=400, detail="No source code available to execute.")
+
+    timeout = max(0.5, min(float(req.timeout or 5.0), 15.0))
+    result = run_script_in_sandbox(code=code, timeout=timeout)
+    return ScriptRunResponse(
+        success=result.get("success", False),
+        stdout=result.get("stdout", ""),
+        stderr=result.get("stderr", ""),
+        svg=result.get("svg"),
+        output_type=result.get("output_type", "none"),
+        execution_time_ms=result.get("execution_time_ms", 0.0),
+        error=result.get("error"),
     )
 
 @app.post("/api/run", response_model=PipelineResponse)
@@ -391,7 +425,7 @@ def run_pipeline_stream(req: PipelineRequest):
             model = None
             if os.path.exists(model_path):
                 try:
-                    model = PPO.load(model_path)
+                    model = MaskablePPO.load(model_path)
                 except Exception:
                     pass
 

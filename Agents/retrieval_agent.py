@@ -2,14 +2,13 @@ from typing import Optional
 from Agents.base_agent import BaseAgent
 from schemas.state import ProjectState
 from retrieval.vector_store import VectorStore, vector_store
-from llm.client import generate
 
 
 class RetrievalAgent(BaseAgent):
     """
     RetrievalAgent retrieves relevant algorithmic patterns, data structures, and standard library
-    guidelines from the FAISS-backed VectorStore using semantic similarity, then uses an LLM
-    to synthesize tailored implementation advice and edge-case reminders for downstream agents.
+    guidelines from the FAISS-backed VectorStore using local semantic similarity search
+    with zero external LLM cost.
     """
 
     def __init__(self, store: Optional[VectorStore] = None):
@@ -27,11 +26,10 @@ class RetrievalAgent(BaseAgent):
 
     def run(self, state: ProjectState) -> ProjectState:
         """
-        Execute the retrieval pipeline:
+        Execute the local retrieval pipeline:
         1. Formulates search query from user requirements and structured specs.
         2. Retrieves top-k relevant knowledge documents using FAISS semantic search.
-        3. Formats documents and prompts the LLM to synthesize targeted implementation advice.
-        4. Populates state.retrieved_context with synthesized guidance and reference material.
+        3. Populates state.retrieved_context with formatted reference material (zero LLM calls).
 
         Args:
             state: The current ProjectState.
@@ -61,46 +59,14 @@ class RetrievalAgent(BaseAgent):
 
         formatted_docs = "\n\n".join(formatted_doc_entries)
 
-        # Build prompt for LLM synthesis including retrieved documents
-        prompt = f"""You are a Principal Software Engineer and Algorithm Specialist.
-Analyze the user problem requirement and the retrieved reference documentation below.
-Synthesize actionable implementation guidance, recommended data structures, optimal time/space complexity, and critical edge cases for implementation.
-
-Problem Requirement:
-\"\"\"
-{query}
-\"\"\"
-
-Retrieved Reference Knowledge:
-\"\"\"
-{formatted_docs if formatted_docs else 'No specific reference documents matched.'}
-\"\"\"
-
-Provide concise, high-signal technical guidance for the coding agent.
-"""
-
-        try:
-            llm_guidance = generate(
-                prompt=prompt,
-                system_prompt="You are a Principal Software Engineer specializing in algorithms and systems architecture.",
-                max_tokens=1024,
-            )
-        except Exception as e:
-            self.log(f"LLM synthesis fallback: {e}")
-            llm_guidance = ""
-
-        # Update state with synthesized guidance and reference patterns
-        if llm_guidance and not llm_guidance.strip().startswith("def solution"):
-            state.retrieved_context = (
-                f"### Synthesized Implementation Guidance\n"
-                f"{llm_guidance.strip()}\n\n"
-                f"### Retrieved Reference Patterns\n"
-                f"{formatted_docs}"
-            )
-        else:
-            state.retrieved_context = formatted_docs or "No reference documents retrieved."
+        # Populate state directly from local FAISS retrieval (0 LLM cost)
+        state.retrieved_context = (
+            f"### Retrieved Reference Patterns\n{formatted_docs}"
+            if formatted_docs
+            else "No reference documents retrieved."
+        )
 
         state.action_history.append(self.name)
         state.step_count += 1
-        self.log(f"Retrieved {len(retrieved_docs)} reference documents and synthesized context.")
+        self.log(f"Retrieved {len(retrieved_docs)} reference documents via local FAISS search.")
         return state

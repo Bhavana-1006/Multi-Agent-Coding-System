@@ -13,7 +13,7 @@ class DeterministicRouter:
     Standard sequential multi-agent baseline (fixed execution pipeline).
     Used as the comparison benchmark against the RL Orchestrator.
     """
-    def __init__(self, max_repair_attempts: int = 2):
+    def __init__(self, max_repair_attempts: int = 3):
         self.req_analyzer = RequirementAnalyzerAgent()
         self.planner = PlanningAgent()
         self.retriever = RetrievalAgent()

@@ -15,6 +15,7 @@ from Agents.review_agent import ReviewAgent
 from Agents.testing_agent import TestingAgent
 from Agents.error_analysis_agent import ErrorAnalysisAgent
 from Agents.self_repair_agent import SelfRepairAgent
+from utils.config import get_section
 from utils.cost_tracker import cost_tracker
 
 class MultiAgentCodingEnv(gym.Env):
@@ -38,20 +39,30 @@ class MultiAgentCodingEnv(gym.Env):
     def __init__(
         self,
         problems: Optional[List[Dict[str, str]]] = None,
-        max_steps: int = 8,
+        max_steps: Optional[int] = None,
         simulated: bool = False,
         cached: bool = False,
         trajectory_cache_dir: Optional[str] = None,
-        cost_aware: bool = True,
-        cost_weight: float = 0.5
+        cost_aware: Optional[bool] = None,
+        cost_weight: Optional[float] = None,
+        max_repairs: Optional[int] = None,
     ):
         super().__init__()
-        
-        self.max_steps = max_steps
+
+        orch_cfg = get_section("orchestrator")
+        self.max_steps = int(max_steps if max_steps is not None else orch_cfg.get("max_steps", 8))
+        self.max_repairs = int(max_repairs if max_repairs is not None else orch_cfg.get("max_repairs", 3))
         self.simulated = simulated
         self.cached = cached
-        self.cost_aware = cost_aware
-        self.cost_weight = cost_weight
+        self.cost_aware = bool(cost_aware if cost_aware is not None else orch_cfg.get("cost_aware", True))
+        self.cost_weight = float(cost_weight if cost_weight is not None else orch_cfg.get("cost_weight", 0.5))
+        raw_factors = orch_cfg.get("llm_cost_factors", {})
+        default_factors = {0: 0.5, 1: 0.0, 2: 1.0, 3: 0.4, 4: 0.0, 5: 0.6, 6: 1.0}
+        self.llm_cost_factors = {
+            act_id: float(raw_factors.get(name, default_factors.get(act_id, 0.0)))
+            for act_id, name in self.ACTION_MAP.items()
+            if act_id != 7
+        }
         self.trajectory_cache_dir = trajectory_cache_dir or os.path.abspath(
             os.path.join(os.path.dirname(os.path.dirname(__file__)), "training", "trajectory_cache")
         )
@@ -173,7 +184,7 @@ class MultiAgentCodingEnv(gym.Env):
 
         if tests_failed:
             # If max repair attempts reached, allow termination to prevent infinite loops
-            if s.repair_attempt_count >= 3:
+            if s.repair_attempt_count >= self.max_repairs:
                 mask[7] = True
                 return mask
             # Re-testing the exact same failing code is FORBIDDEN.
@@ -338,6 +349,8 @@ class MultiAgentCodingEnv(gym.Env):
             s.review_feedback = ReviewResult(quality_score=0.95, passed_review=True)
         elif action == 4:  # Testing
             if s.code:
+                if not (s.test_code and s.test_code.strip()):
+                    s.test_code = "assert True"
                 if getattr(self, "_sim_bug_present", False):
                     if getattr(self, "_sim_is_syntax_error", False):
                         s.test_result = TestExecutionResult(
@@ -447,23 +460,22 @@ class MultiAgentCodingEnv(gym.Env):
 
         # Cost-Aware Penalty for LLM API Invocations
         if self.cost_aware:
-            # Relative weights representing LLM token/compute cost per agent
-            llm_cost_factors = {
-                0: 0.5,  # PlanningAgent: medium LLM call (~600 prompt, ~250 completion)
-                1: 0.0,  # RetrievalAgent: local vector search (0 LLM cost)
-                2: 1.0,  # CodingAgent: primary LLM synthesis (~1250 prompt, ~480 completion)
-                3: 0.4,  # ReviewAgent: secondary review LLM call (~820 prompt, ~210 completion)
-                4: 0.0,  # TestingAgent: local isolated sandbox (0 LLM cost)
-                5: 0.6,  # ErrorAnalysisAgent: diagnostic LLM call (~1150 prompt, ~310 completion)
-                6: 1.0,  # SelfRepairAgent: repair LLM synthesis (~1420 prompt, ~520 completion)
-            }
-            cost_penalty = llm_cost_factors.get(action, 0.0) * self.cost_weight
+            testing_synthesizes = (
+                action == 4
+                and has_code
+                and not (s.test_code and s.test_code.strip())
+            )
+            cost_factor = (
+                0.5 if testing_synthesizes else self.llm_cost_factors.get(action, 0.0)
+            )
+            cost_penalty = cost_factor * self.cost_weight
             reward -= cost_penalty
 
-            if action in (0, 2, 3, 5, 6):
+            if action in (0, 2, 3, 5, 6) or testing_synthesizes:
                 s.llm_calls_count += 1
                 if simulated:
-                    call_rec = cost_tracker.simulate_agent_call(action_name)
+                    sim_agent_name = "TestingAgent_Synthesizing" if testing_synthesizes else action_name
+                    call_rec = cost_tracker.simulate_agent_call(sim_agent_name)
                     s.total_tokens += call_rec.total_tokens
                     s.cost_usd += call_rec.cost_usd
 

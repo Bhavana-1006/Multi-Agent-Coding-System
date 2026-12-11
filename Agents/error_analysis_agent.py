@@ -19,7 +19,11 @@ class ErrorAnalysisAgent(BaseAgent):
             return state
             
         err_context = f"Error Type: {state.test_result.error_type}\nStderr:\n{state.test_result.stderr}\nStdout:\n{state.test_result.stdout}"
-        
+        history_block = ""
+        if state.repair_history:
+            recent = "\n".join(f"- {entry}" for entry in state.repair_history[-5:])
+            history_block = f"\nPrior Failed Repair Attempts (DO NOT repeat these broken fixes):\n{recent}\n"
+
         prompt = f"""You are debugging a failing Python code implementation. Analyze the error trace below and identify the exact root cause of the failure:
 
 Requirements:
@@ -37,7 +41,7 @@ Test Code Executed:
 
 Test Failure Diagnostics:
 {err_context}
-
+{history_block}
 Provide a concise breakdown:
 1. Root Cause: What exact line or logic is causing the failure?
 2. Expected vs Actual Behavior.

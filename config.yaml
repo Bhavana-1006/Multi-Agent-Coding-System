@@ -1,0 +1,39 @@
+llm:
+  groq_model: "qwen/qwen3.8-27b"
+  ollama_model: "qwen2.5-coder:7b"
+  ollama_base_url: "http://localhost:11434/v1"
+  groq_timeout_seconds: 90.0
+
+orchestrator:
+  max_steps: 8
+  max_repairs: 3
+  cost_aware: true
+  cost_weight: 0.5
+  llm_cost_factors:
+    PlanningAgent: 0.5
+    RetrievalAgent: 0.0
+    CodingAgent: 1.0
+    ReviewAgent: 0.4
+    TestingAgent: 0.0
+    ErrorAnalysisAgent: 0.6
+    SelfRepairAgent: 1.0
+
+training:
+  mode: "cached"
+  total_timesteps: 3000
+  save_dir: "training/models"
+  learning_rate: 0.001
+  n_steps: 64
+  batch_size: 32
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  net_arch: [64, 64]
+  activation_fn: "Tanh"
+
+sandbox:
+  timeout_seconds: 5.0
+  memory_limit_mb: 512

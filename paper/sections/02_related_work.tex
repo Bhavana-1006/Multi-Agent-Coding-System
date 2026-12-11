@@ -1,0 +1,56 @@
+\section{Literature Survey}
+\label{sec:literature}
+
+Automating software engineering (SE) with Large Language Models (LLMs) has transitioned from single-turn prompting to communicative multi-agent architectures, automated program repair (APR), and domain-specific code generators. Below, we synthesize related literature across specification integrity, domain-specific multi-agent systems, and program repair, followed by a comparative analysis exposing key research gaps.
+
+\begin{table*}[t]
+\centering
+\caption{Comparative Synthesis of Related Multi-Agent and Automated Software Engineering Frameworks.}
+\label{tab:literature_survey}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{p{0.12\textwidth} p{0.14\textwidth} p{0.15\textwidth} p{0.11\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth}}
+\toprule
+\textbf{Paper \& Year} & \textbf{Core Objective} & \textbf{Research Gap Addressed} & \textbf{Dataset / Scope} & \textbf{Methodology / Architecture} & \textbf{Key Results} & \textbf{Primary Limitations} \\
+\midrule
+Abdalla et al.~\cite{abdalla2026automas} (2026) & Simulink model generation and verification & LLM hallucinations in design; lacks formal automotive verification & ASWE-Bench (38 reqs, 378 unit tests) & AutoMAS-SL: Developer, Compliance, Test, Diagnosis \& Fixer agents & 73.7\% model pass, 92.3\% test pass rate & High token cost; Simulink-only; lacks RL policy \\
+\midrule
+Wei~\cite{wei2024requirements} (2024) & OO design, test, and code synthesis from reqs & Requirements-to-code gap beyond naive single-turn prompts & SuperFrog Scheduler (26 use cases) & Progressive prompting with grounded SE knowledge base & Complete functional code generated for target cases & Single-project scope; heavy human intervention \\
+\midrule
+Kirchner \& Knoll~\cite{kirchner2025automotive} (2025) & Safety-critical automotive code generation & Absence of iterative refinement and static checks in automotive code & Adaptive Cruise Control (ACC) requirements & LLM generation coupled with TDD and static analysis & Validated ACC code meeting functional safety specs & Simulation-only; static scheduling without adaptive routing \\
+\midrule
+Ruan et al.~\cite{ruan2025specrover} (2025) & Autonomous repository-level software repair & Navigating large codebases and complex issue reports & SWE-bench Lite \& SWE-bench Verified & SpecRover: Exploration, patch synthesis, and test feedback agents & 37.3\% (Lite) and 46.2\% (Verified) resolve rate & Bug-fixing only; lacks cost-aware RL orchestrator \\
+\midrule
+Lubos~\cite{lubos2025requirements} (2025) & QA and flaw detection in software specifications & Lack of systematic quality assessment across diverse metrics & Stopwatch App (10 reqs) and industrial case & LLM-based requirement classification, explanation, and revision & High flaw identification rate with explainable fixes & Small scale; static prompt template; requires human review \\
+\midrule
+Zhao et al.~\cite{zhao2025mage} (2025) & Multi-agent Verilog RTL synthesis & Monolithic models struggle with task switching and hardware debugging & VerilogEval-v1 and VerilogEval-v2 & MAGE: Testbench, RTL, Judge, and Debug agents + checkpoints & 94.8\% (v1) and 95.7\% (v2) Pass@1 accuracy & Fixed 5-iteration limit; Verilog-specific; static routing \\
+\midrule
+Huang et al.~\cite{huang2024agentcoder} (2024) & Multi-agent test-driven code synthesis & Self-testing bias when code generator writes its own unit tests & HumanEval ($N=164$) and MBPP ($N=397$) & AgentCoder: Programmer, Test Designer, and Test Executor agents & 96.3\% (HumanEval), 91.8\% (MBPP) Pass@1 & Rigid sequential pipeline; no cost optimization; function-level \\
+\midrule
+Qian et al.~\cite{qian2024chatdev} (2024) & Communicative software development chat chain & Fragmented phases and hallucination in monolithic LLMs & SRDD Benchmark (1,200 task prompts) & ChatDev: Communicative agents collaborating via waterfall phases & 0.8800 software executability score & Fixed chat chain incurs high token waste on routine tasks \\
+\midrule
+Hong et al.~\cite{hong2024metagpt} (2024) & SOP-based multi-agent software collaboration & Lack of standardized operating procedures and structured outputs & HumanEval, MBPP, SoftwareDev (70 tasks) & MetaGPT: PM, Architect, and Engineer agents via SOPs & State-of-the-art code generation across benchmarks & High token footprint; rigid waterfall execution topology \\
+\midrule
+\textbf{This Work} & \textbf{Cost-aware adaptive multi-agent orchestration} & \textbf{Static pipelines waste tokens; unconstrained loops deadlock} & \textbf{229 Tasks (HumanEval + 65 Custom, 8 Domains)} & \textbf{Maskable PPO orchestrator (7 agents + stop, $|\mathcal{A}|=8$)} & \textbf{93.45\% overall acc., 100\% Pass@10, $-$33.3\% steps on easy tasks} & \textbf{Focuses on algorithmic tasks; repo repair planned} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Related Paradigms in Automated Software Engineering}
+\label{subsec:related_paradigms}
+Translating ambiguous requirements into verified implementations without semantic drift remains a central challenge in autonomous SE. Lubos~\cite{lubos2025requirements} investigated LLM-based quality assurance to identify ambiguities and omissions in specifications, though its reliability depends heavily on domain grounding. Wei~\cite{wei2024requirements} proposed progressive prompting to map specifications into designs, tests, and code, but required continuous human oversight. In contrast, our \texttt{RequirementAnalyzer} acts as a deterministic front-end preprocessor, converting unstructured inputs into strictly validated JSON schemas to enforce semantic invariants prior to code synthesis.
+
+In specialized and safety-critical domains, role-specialized multi-agent frameworks have shown substantial promise. AutoMAS-SL~\cite{abdalla2026automas} coordinates developer, compliance, test, and diagnostic agents to achieve a 73.7\% model pass rate on MATLAB/Simulink models (ASWE-Bench), while Kirchner and Knoll~\cite{kirchner2025automotive} integrated test-driven development (TDD) and static analysis to generate safety-critical automotive control logic (e.g., Adaptive Cruise Control). Similarly, MAGE~\cite{zhao2025mage} achieved 95.7\% Pass@1 on VerilogEval-v2 by decoupling RTL generation, testbench authoring, and hardware debugging with state checkpointing. Nonetheless, these domain-specific pipelines operate over rigid, hard-coded iteration loops (e.g., MAGE's static 5-turn cap) without dynamic policy adaptation.
+
+To manage broader development lifecycles, communicative frameworks assign structured operational roles to LLMs. MetaGPT~\cite{hong2024metagpt} organizes agent collaboration around Standardized Operating Procedures (SOPs), whereas ChatDev~\cite{qian2024chatdev} establishes communicative chat chains across traditional waterfall phases. In automated program repair and test synthesis, AgentCoder~\cite{huang2024agentcoder} decouples programmers from test designers to mitigate self-testing bias (achieving 96.3\% Pass@1 on HumanEval and 91.8\% on MBPP), and SpecRover~\cite{ruan2025specrover} navigates repository-level codebases to resolve GitHub issues (37.3\% on SWE-bench Lite, 46.2\% on Verified). However, these architectures suffer from two systemic drawbacks: rigid sequential chains enforce costly, redundant steps on routine tasks~\cite{chen2023frugalgpt}, while unconstrained iterative loops risk patch thrashing and non-terminating cycles.
+
+\subsection{Research Gaps and Synthesis}
+\label{subsec:gaps_synthesis}
+As summarized in Table~\ref{tab:literature_survey}, existing frameworks exhibit three fundamental limitations:
+\begin{enumerate}
+    \item \textbf{Rigid Execution Topologies:} Frameworks such as MetaGPT, ChatDev, and AgentCoder execute predetermined sequences that cannot dynamically bypass unnecessary planning or testing phases for simple tasks.
+    \item \textbf{Absence of Formal Transition Guarantees:} Unconstrained communicative loops lack mathematical safeguards against invalid agent transitions and repair deadlocks.
+    \item \textbf{Neglect of Operational Cost:} Existing orchestrators do not internalize token expenditure and execution latency into their scheduling decisions.
+\end{enumerate}
+Our framework resolves these gaps by formulating multi-agent coordination as a cost-aware multi-objective Markov Decision Process (MDP) governed by Maskable PPO. Operating over a 15-dimensional state representation with an 8-action space ($|\mathcal{A}|=8$, managing 7 specialized agents plus early termination), the orchestrator dynamically prunes execution trajectories via state-dependent action masking, minimizing token consumption while maximizing solution correctness.

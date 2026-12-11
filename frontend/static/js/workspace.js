@@ -175,6 +175,7 @@ const WorkspaceManager = {
 
     this.isExecuting = true;
     this.setGeneratingUI(true);
+    this.clearOutputPanel();
 
     const codeDisplay = document.getElementById('code-display');
     if (codeDisplay) {
@@ -286,9 +287,108 @@ const WorkspaceManager = {
     if (window.lucide) lucide.createIcons();
   },
 
+  clearOutputPanel() {
+    const outVal = document.getElementById('playground-output-val');
+    const errBox = document.getElementById('playground-err-box');
+    const errVal = document.getElementById('playground-err-val');
+    const stdoutBox = document.getElementById('playground-stdout-box');
+    const stdoutVal = document.getElementById('playground-stdout-val');
+    const visualBox = document.getElementById('playground-visual-box');
+    const visualCanvas = document.getElementById('playground-visual-canvas');
+    const timeVal = document.getElementById('playground-time');
+    const badge = document.getElementById('playground-status-badge');
+
+    if (outVal) {
+      outVal.textContent = '(Click "Run Code" or "Run" to execute your program)';
+      outVal.className = 'output-display-box p-3.5 rounded-lg bg-theme-input border border-theme-subtle font-mono text-xs sm:text-sm text-slate-400 select-text min-h-[44px] flex items-center whitespace-pre-wrap';
+    }
+    if (badge) {
+      badge.textContent = 'Awaiting run';
+      badge.className = 'text-[10px] font-mono text-slate-400';
+    }
+    if (timeVal) timeVal.textContent = '0.0 ms';
+    if (errBox) errBox.classList.add('hidden');
+    if (errVal) errVal.textContent = '';
+    if (stdoutBox) stdoutBox.classList.add('hidden');
+    if (stdoutVal) stdoutVal.textContent = '';
+    if (visualBox) visualBox.classList.add('hidden');
+    if (visualCanvas) visualCanvas.innerHTML = '';
+  },
+
+  isStandaloneOrVisualCode(code) {
+    if (!code) return false;
+    if (/if\s+__name__\s*==\s*['"]__main__['"]/.test(code)) return true;
+    if (/(?:^|\n)\s*(?:import|from)\s+(?:turtle|matplotlib|tkinter|_tkinter|pygame|PyQt5|PyQt6|PySide2|PySide6|wx|kivy|pyglet)\b/.test(code)) return true;
+    if (/<svg\b/i.test(code)) return true;
+    if (!/\bdef\s+[a-zA-Z_][a-zA-Z0-9_]*\s*\(/.test(code)) return true;
+    if (/^(?:print|for|while|with)\b/m.test(code)) return true;
+    if (/^[a-zA-Z_][a-zA-Z0-9_]*\s*\(/m.test(code)) return true;
+    return false;
+  },
+
+  sanitizeSvg(svgString) {
+    try {
+      const cleanedInput = String(svgString)
+        .replace(/<\?xml[\s\S]*?\?>/gi, '')
+        .replace(/<!DOCTYPE[\s\S]*?>/gi, '')
+        .trim();
+
+      const parser = new DOMParser();
+      let doc = parser.parseFromString(cleanedInput, 'image/svg+xml');
+      let svgEl = (!doc.querySelector('parsererror')) ? doc.querySelector('svg') : null;
+
+      if (!svgEl) {
+        doc = parser.parseFromString(cleanedInput, 'text/html');
+        svgEl = doc.querySelector('svg');
+      }
+      if (!svgEl) return null;
+
+      // Strip scripts and inline event handlers
+      svgEl.querySelectorAll('script, foreignObject').forEach(el => el.remove());
+      svgEl.querySelectorAll('*').forEach(el => {
+        for (const attr of Array.from(el.attributes)) {
+          const name = attr.name.toLowerCase();
+          const val = (attr.value || '').trim().toLowerCase();
+          if (name.startsWith('on') || val.startsWith('javascript:')) {
+            el.removeAttribute(attr.name);
+          }
+        }
+      });
+
+      svgEl.style.maxWidth = '100%';
+      svgEl.style.height = 'auto';
+      svgEl.style.display = 'block';
+      return svgEl.outerHTML;
+    } catch (e) {
+      return null;
+    }
+  },
+
+  renderVisualOutput(svgString) {
+    const visualBox = document.getElementById('playground-visual-box');
+    const visualCanvas = document.getElementById('playground-visual-canvas');
+    if (!visualBox || !visualCanvas) return false;
+
+    const cleanSvg = this.sanitizeSvg(svgString);
+    if (!cleanSvg) {
+      visualBox.classList.add('hidden');
+      visualCanvas.innerHTML = '';
+      return false;
+    }
+
+    visualCanvas.innerHTML = cleanSvg;
+    visualBox.classList.remove('hidden');
+    return true;
+  },
+
   derivePlaygroundFunctionCall() {
     const playgroundInput = document.getElementById('playground-input');
     if (!playgroundInput || !this.latestCode) return;
+
+    if (this.isStandaloneOrVisualCode(this.latestCode)) {
+      playgroundInput.value = '';
+      return;
+    }
 
     const fnMatch = this.latestCode.match(/def\s+([a-zA-Z0-9_]+)\s*\((.*?)\):/);
     if (fnMatch) {
@@ -322,6 +422,8 @@ const WorkspaceManager = {
     const errVal = document.getElementById('playground-err-val');
     const stdoutBox = document.getElementById('playground-stdout-box');
     const stdoutVal = document.getElementById('playground-stdout-val');
+    const visualBox = document.getElementById('playground-visual-box');
+    const visualCanvas = document.getElementById('playground-visual-canvas');
     const timeVal = document.getElementById('playground-time');
     const badge = document.getElementById('playground-status-badge');
 
@@ -337,19 +439,33 @@ const WorkspaceManager = {
     }
     if (errBox) errBox.classList.add('hidden');
     if (stdoutBox) stdoutBox.classList.add('hidden');
+    if (visualBox) visualBox.classList.add('hidden');
+    if (visualCanvas) visualCanvas.innerHTML = '';
 
     try {
       const res = await ApiClient.runCustomInput(code, customInput);
 
       if (timeVal) timeVal.textContent = `${res.execution_time_ms} ms`;
 
+      let remainingStdout = res.stdout || '';
+      const svgRegex = /<svg\b[^>]*>[\s\S]*?<\/svg>/i;
+      const svgMatch = remainingStdout.match(svgRegex) || (typeof res.return_value === 'string' ? res.return_value.match(svgRegex) : null);
+      const renderedVisual = svgMatch ? this.renderVisualOutput(svgMatch[0]) : false;
+      if (renderedVisual) {
+        remainingStdout = remainingStdout.replace(svgRegex, '').trim();
+      }
+
       if (res.success) {
         if (outVal) {
-          outVal.textContent = res.return_value !== null ? res.return_value : '(Returned None)';
+          if (renderedVisual && (res.return_value === null || svgMatch)) {
+            outVal.textContent = 'Visual output rendered below';
+          } else {
+            outVal.textContent = res.return_value !== null ? res.return_value : '(Returned None)';
+          }
           outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center';
         }
         if (badge) {
-          badge.textContent = 'Returned successfully';
+          badge.textContent = renderedVisual ? 'Visual output rendered' : 'Returned successfully';
           badge.className = 'text-[10px] font-mono text-emerald-400';
         }
       } else {
@@ -363,9 +479,9 @@ const WorkspaceManager = {
         }
       }
 
-      if (res.stdout && stdoutBox && stdoutVal) {
+      if (remainingStdout && stdoutBox && stdoutVal) {
         stdoutBox.classList.remove('hidden');
-        stdoutVal.textContent = res.stdout;
+        stdoutVal.textContent = remainingStdout;
       }
 
       if ((res.error || res.stderr) && errBox && errVal) {
@@ -525,8 +641,138 @@ const WorkspaceManager = {
   // ACTION BUTTONS (Copy, Run, Regenerate, Explain, Edit)
   // =========================================================================
   runGeneratedCode() {
-    // Executes custom input playground with active expression
-    this.runCustomInputLive();
+    const code = this.latestCode || document.getElementById('code-display')?.textContent || '';
+    const customInput = document.getElementById('playground-input')?.value.trim() || '';
+
+    if (this.isStandaloneOrVisualCode(code) || !customInput) {
+      this.runScriptLive();
+    } else {
+      this.runCustomInputLive();
+    }
+  },
+
+  async runScriptLive() {
+    const code = this.latestCode || document.getElementById('code-display')?.textContent || '';
+    const editorRunBtn = document.getElementById('editor-run-btn');
+    const playgroundRunBtn = document.getElementById('playground-run-btn');
+    const outVal = document.getElementById('playground-output-val');
+    const errBox = document.getElementById('playground-err-box');
+    const errVal = document.getElementById('playground-err-val');
+    const stdoutBox = document.getElementById('playground-stdout-box');
+    const stdoutVal = document.getElementById('playground-stdout-val');
+    const visualBox = document.getElementById('playground-visual-box');
+    const visualCanvas = document.getElementById('playground-visual-canvas');
+    const timeVal = document.getElementById('playground-time');
+    const badge = document.getElementById('playground-status-badge');
+
+    if (!code.trim() || code.trim().startsWith('# Generated solution will appear here')) {
+      window.showToast?.('No Python code available to execute!', 'warning');
+      return;
+    }
+
+    if (editorRunBtn) {
+      editorRunBtn.disabled = true;
+      editorRunBtn.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Running...</span>';
+    }
+    if (playgroundRunBtn) playgroundRunBtn.disabled = true;
+    if (window.lucide) lucide.createIcons();
+
+    if (errBox) errBox.classList.add('hidden');
+    if (stdoutBox) stdoutBox.classList.add('hidden');
+    if (visualBox) visualBox.classList.add('hidden');
+    if (visualCanvas) visualCanvas.innerHTML = '';
+
+    try {
+      const res = await ApiClient.runScript(code);
+
+      if (timeVal) timeVal.textContent = `${res.execution_time_ms} ms`;
+
+      if (res.success) {
+        if (res.svg) {
+          const renderedVisual = this.renderVisualOutput(res.svg);
+          if (renderedVisual) {
+            if (outVal) {
+              outVal.textContent = res.stdout ? res.stdout : 'Visual output rendered below';
+              outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center whitespace-pre-wrap';
+            }
+            if (badge) {
+              badge.textContent = 'Visual output rendered';
+              badge.className = 'text-[10px] font-mono text-emerald-400';
+            }
+            if (res.stdout && stdoutBox && stdoutVal) {
+              stdoutBox.classList.remove('hidden');
+              stdoutVal.textContent = res.stdout;
+            }
+          } else {
+            if (outVal) {
+              outVal.textContent = 'Visual Rendering Failed (Invalid SVG output)';
+              outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-error flex items-center whitespace-pre-wrap';
+            }
+            if (badge) {
+              badge.textContent = 'Render Error';
+              badge.className = 'text-[10px] font-mono text-theme-accent';
+            }
+            if (errBox && errVal) {
+              errBox.classList.remove('hidden');
+              errVal.textContent = 'The program produced graphical output, but the browser could not parse or render the SVG markup.';
+            }
+          }
+        } else if (res.stdout) {
+          if (outVal) {
+            outVal.textContent = res.stdout;
+            outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center whitespace-pre-wrap';
+          }
+          if (badge) {
+            badge.textContent = 'Executed successfully';
+            badge.className = 'text-[10px] font-mono text-emerald-400';
+          }
+        } else {
+          if (outVal) {
+            outVal.textContent = 'Program executed successfully with no output.';
+            outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center whitespace-pre-wrap';
+          }
+          if (badge) {
+            badge.textContent = 'Completed (no output)';
+            badge.className = 'text-[10px] font-mono text-slate-400';
+          }
+        }
+      } else {
+        const isUnsupported = res.output_type === 'unsupported_graphics';
+        const isTimeout = res.error === 'TimeoutError';
+        if (outVal) {
+          outVal.textContent = isUnsupported
+            ? 'Unsupported Graphical Library (See details below)'
+            : (isTimeout ? 'Execution Timed Out (See details below)' : 'Execution Failed (See error below)');
+          outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-error flex items-center whitespace-pre-wrap';
+        }
+        if (badge) {
+          badge.textContent = isUnsupported ? 'Unsupported Graphics' : (isTimeout ? 'Timeout' : 'Failed');
+          badge.className = 'text-[10px] font-mono text-theme-accent';
+        }
+        if ((res.stderr || res.error) && errBox && errVal) {
+          errBox.classList.remove('hidden');
+          errVal.textContent = res.stderr || res.error;
+        }
+      }
+
+      document.getElementById('custom-input-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      if (outVal) {
+        outVal.textContent = `Sandbox Error: ${err.message}`;
+        outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-error flex items-center whitespace-pre-wrap';
+      }
+      if (errBox && errVal) {
+        errBox.classList.remove('hidden');
+        errVal.textContent = err.message;
+      }
+    } finally {
+      if (editorRunBtn) {
+        editorRunBtn.disabled = false;
+        editorRunBtn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i><span>Run Code</span>';
+      }
+      if (playgroundRunBtn) playgroundRunBtn.disabled = false;
+      if (window.lucide) lucide.createIcons();
+    }
   },
 
   copyCodeToClipboard() {

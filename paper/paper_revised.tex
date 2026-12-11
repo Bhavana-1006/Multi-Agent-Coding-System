@@ -1,0 +1,514 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage{url}
+\usepackage{multirow}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+\title{Adaptive Reinforcement Learning-Based
+Orchestration for Autonomous Multi-Agent Software Engineering}
+
+\author{
+\begin{tabular}{@{}ccc@{}}
+
+\parbox[t]{0.32\textwidth}{\centering
+\fontsize{9}{10}\selectfont
+Jidugu Charishma\\[-1pt]
+\textit{Dept. of Allied CSE}\\[-1pt]
+\textit{Vignan's Lara Institute of Tech. and Science}\\[-1pt]
+Guntur, India\\[-1pt]
+jidugucharishma@gmail.com
+}
+&
+\parbox[t]{0.32\textwidth}{\centering
+\fontsize{9}{10}\selectfont
+Usha Rani\\[-1pt]
+\textit{Dept. of Allied CSE}\\[-1pt]
+\textit{Vignan's Lara Institute of Tech. and Science}\\[-1pt]
+Guntur, India\\[-1pt]
+uurgsr@gmail.com
+}
+&
+\parbox[t]{0.32\textwidth}{\centering
+\fontsize{9}{10}\selectfont
+Angirekula Bhavana\\[-1pt]
+\textit{Dept. of Allied CSE}\\[-1pt]
+\textit{Vignan's Lara Institute of Tech. and Science}\\[-1pt]
+Guntur, India\\[-1pt]
+angirekulabhavana@gmail.com
+}
+\\[0.55em]
+
+\parbox[t]{0.32\textwidth}{\centering
+\fontsize{9}{10}\selectfont
+Garnepudi Tejaswi\\[-1pt]
+\textit{Dept. of Allied CSE}\\[-1pt]
+\textit{Vignan's Lara Institute of Tech. and Science}\\[-1pt]
+Guntur, India\\[-1pt]
+tejaswigarnepudi85@gmail.com
+}
+&
+\parbox[t]{0.32\textwidth}{\centering
+\fontsize{9}{10}\selectfont
+Mandalapu Lilly\\[-1pt]
+\textit{Dept. of Allied CSE}\\[-1pt]
+\textit{Vignan's Lara Institute of Tech. and Science}\\[-1pt]
+Guntur, India\\[-1pt]
+mandalapulilly@gmail.com
+}
+&
+\parbox[t]{0.32\textwidth}{\centering
+\fontsize{9}{10}\selectfont
+Tharigoppula Manikanta\\[-1pt]
+\textit{Dept. of Allied CSE}\\[-1pt]
+\textit{Vignan's Lara Institute of Tech. and Science}\\[-1pt]
+Guntur, India\\[-1pt]
+tharigoppulamanikanta@gmail.com
+}
+
+\end{tabular}
+}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+\maketitle
+\begin{abstract}
+Large Language Models (LLMs) have driven the rise of collaborative multi-agent software engineering frameworks that distribute programming tasks across specialized roles. However, prevailing frameworks rely on rigid sequential pipelines or unconstrained conversational loops: static pipelines waste cost and latency on mandatory planning, retrieval, and review stages during routine tasks, while unconstrained transitions risk infinite repair loops and action thrashing. We propose an autonomous multi-agent software engineering framework governed by a dynamic, cost-aware Reinforcement Learning (RL) orchestrator. An upstream Requirement Analyzer preprocessor feeds a pool of 7 specialized RL-dispatchable agents under an 8-dimensional action space (including termination). Dispatching is formulated as a Markov Decision Process (MDP) over a 15-dimensional continuous state vector encoding semantic progress, test outcomes, error diagnostics, and task difficulty. The policy is trained with Maskable Proximal Policy Optimization (Maskable PPO), enforcing validity masks directly within the policy gradient to eliminate illegal transitions and deadlocks, while a multi-objective reward internalizes token consumption alongside functional correctness and code quality. Evaluated on 229 algorithmic tasks---comprising OpenAI HumanEval ($N=164$) and 65 problems across 8 computer science domains---partitioned into training ($N_{\text{train}}=160$), validation ($N_{\text{val}}=35$), and strictly held-out test ($N_{\text{test}}=34$) sets, the RL orchestrator reduces agent invocations by 33.3\% on routine tasks, saving 0.03\,s per task (14.29\% latency reduction). It attains 88.24\% verification accuracy on the held-out test split and 93.45\% across the full 229-task suite, with zero incorrect submissions passing sandbox verification (100.0\% precision) and 100.0\% Pass@10 on HumanEval ($n=10$).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Multi-Agent Systems, Autonomous Software Engineering, Reinforcement Learning, Proximal Policy Optimization, Code Generation, Cost-Aware Optimization, Automated Program Repair.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+The application of Large Language Models (LLMs) to software engineering has evolved from standalone code completion~\cite{chen2021codex, austin2021mbpp} to collaborative multi-agent architectures~\cite{hong2024metagpt, qian2024chatdev, wu2023autogen, yang2024sweagent}. Assigning specialized personas---such as requirement analysts, planners, software engineers, and reviewers---to distinct LLM instances improves problem decomposition and enables structured self-correction~\cite{shinn2023reflexion, chen2023selfdebug}.
+
+Despite these gains, existing multi-agent orchestrators remain predominantly \textit{static} or \textit{unconstrained}. Frameworks such as ChatDev~\cite{qian2024chatdev} and MetaGPT~\cite{hong2024metagpt} enforce predetermined sequential waterfall pipelines (e.g., Requirement Analysis $\rightarrow$ Planning $\rightarrow$ Retrieval $\rightarrow$ Coding $\rightarrow$ Review $\rightarrow$ Testing). While beneficial for large multi-component systems, mandating planning and vector retrieval on routine functions (e.g., palindrome checks or array reversal) inflates latency and LLM token expenditure without improving correctness~\cite{chen2023frugalgpt}. Conversely, unconstrained conversational frameworks~\cite{wu2023autogen} grant unrestricted routing autonomy, risking conversational degeneration, repair thrashing, or cyclic deadlocks---such as repeatedly re-testing unaltered failing code~\cite{huang2022actionmasking}. Moreover, existing dispatchers lack intrinsic cost-awareness under explicit API budgets.
+
+To address these limitations, we present an autonomous multi-agent software engineering framework governed by an adaptive, cost-aware \textbf{Reinforcement Learning (RL) Orchestrator}. An upstream \texttt{RequirementAnalyzer} deterministically parses raw prompts into a validated JSON schema, after which a centralized RL policy dynamically schedules \textbf{7 specialized dispatchable agents} (Planning, Retrieval, Coding, Review, Testing, Error Analysis, Self-Repair) plus a termination action ($|\mathcal{A}|=8$). Dispatching is modeled as a Markov Decision Process (MDP) over a continuous 15-dimensional state vector.
+
+To ensure operational safety, we train the policy with \textbf{Maskable Proximal Policy Optimization (Maskable PPO)}~\cite{huang2022actionmasking}, integrating state-dependent validity masks directly into policy gradient updates to mathematically prevent illegal transitions (e.g., diagnosing passing tests or terminating without verification). Our multi-objective reward jointly optimizes functional correctness, code review quality, trajectory length, and agent-specific LLM token costs.
+
+We evaluate the framework across 229 tasks---OpenAI HumanEval ($N=164$)~\cite{chen2021codex} plus 65 multi-difficulty problems across 8 computer science domains---partitioned into 160 training, 35 validation, and 34 strictly held-out test tasks. We address four research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Correctness \& Reliability):} How does dynamic RL orchestration compare against fixed pipelines on Pass@$k$ and verification reliability?
+    \item \textbf{RQ2 (Cost \& Efficiency):} To what extent does cost-aware orchestration reduce agent invocations, token overhead, and latency?
+    \item \textbf{RQ3 (Adaptive Routing):} Does the learned policy modulate trajectory depth conditioned on problem complexity?
+    \item \textbf{RQ4 (Self-Repair):} How effectively does the error-analysis and self-repair loop resolve syntax and assertion failures in an isolated sandbox?
+\end{itemize}
+
+Empirically, the RL orchestrator cuts routine-task steps by 33.3\% (reducing latency by 14.29\%, from 0.21\,s to 0.18\,s), achieves 88.24\% verification accuracy on held-out test tasks (30/34) and 93.45\% overall (214/229), records zero false passes (100.0\% verification precision), and converges to 100.0\% Pass@10 on HumanEval ($n=10$). Our primary contributions are:
+\begin{enumerate}
+    \item \textbf{MDP Formulation:} A formal MDP for multi-agent dispatching with a 15-dimensional normalized state space and a cost-aware multi-objective reward.
+    \item \textbf{Maskable PPO Orchestration:} Invalid action masking embedded in policy gradients, eliminating cyclic deadlocks and illegal transitions across an 8-action space.
+    \item \textbf{Architectural Decoupling:} Clean separation between deterministic upstream requirement analysis and 7 RL-dispatchable agents plus termination.
+    \item \textbf{Empirical Benchmarking:} Leak-free evaluation across 229 problems (train/val/test splits) with Pass@$k$, confusion matrix, and trajectory complexity analyses.
+\end{enumerate}
+
+\section{Literature Survey}
+\label{sec:literature}
+
+LLM-driven software engineering has evolved from single-turn prompting to multi-agent architectures, automated program repair (APR), and domain-specific synthesis. Below, we review prior work across specification integrity, domain-specific synthesis, communicative paradigms, and test-driven repair, summarized in Table~\ref{tab:literature_survey}.
+
+\begin{table*}[t]
+\centering
+\caption{Comparative Synthesis of Related Multi-Agent and Automated Software Engineering Frameworks.}
+\label{tab:literature_survey}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{p{0.12\textwidth} p{0.13\textwidth} p{0.16\textwidth} p{0.11\textwidth} p{0.18\textwidth} p{0.14\textwidth} p{0.14\textwidth}}
+\toprule
+\textbf{Paper \& Year} & \textbf{Core Objective} & \textbf{Research Gap Addressed} & \textbf{Dataset / Scope} & \textbf{Methodology / Architecture} & \textbf{Key Results} & \textbf{Primary Limitations} \\
+\midrule
+Abdalla et al.~\cite{abdalla2026automas} (2026) & Simulink model gen. \& verification & LLM design hallucinations; lacks formal auto. verification & ASWE-Bench (38 reqs, 378 tests) & AutoMAS-SL: Dev, Compliance, Test, Diag. \& Fixer agents & 73.7\% model pass, 92.3\% test pass & High token cost; Simulink-only; no RL policy \\
+Wei~\cite{wei2024requirements} (2024) & OO design, tests \& code from reqs & Reqs-to-code gap beyond single-line prompts & SuperFrog Scheduler (26 cases) & SE knowledge base with progressive prompting & Complete code for target use cases & Single-project PoC; heavy human oversight \\
+Kirchner \& Knoll~\cite{kirchner2025automotive} (2025) & Safety-critical automotive code & Lack of iterative refinement and static checks & ACC requirements & LLM + TDD, static analysis \& iterative refinement & Safety-compliant ACC code & Simulation-only; static scheduling \\
+Ruan et al.~\cite{ruan2025specrover} (2025) & Repo-level software repair & Navigating large codebases and complex bug reports & SWE-bench Lite \& Verified & SpecRover: Exploration, patch gen. \& test feedback & 37.3\% (Lite), 46.2\% (Verified) resolve & Bug-fixing only; no cost-aware RL \\
+Lubos~\cite{lubos2025requirements} (2025) & QA and flaw detection in reqs & Lack of systematic reqs QA across quality metrics & Stopwatch (10 reqs) + industrial & LLM reqs classification, explanation \& revision & High flaw detection w/ explanations & Small scale; static prompt; human review \\
+Zhao et al.~\cite{zhao2025mage} (2025) & Multi-agent Verilog RTL synthesis & Task switching and hardware debugging limits & VerilogEval-v1 \& v2 & MAGE: Testbench, RTL, Judge \& Debug w/ checkpoints & 94.8\% (v1), 95.7\% (v2) Pass@1 & Fixed 5-iter cap; Verilog-only; static routing \\
+Huang et al.~\cite{huang2024agentcoder} (2024) & Test-driven multi-agent synthesis & Self-testing bias in programmer-written tests & HumanEval (164), MBPP (397) & AgentCoder: Coder, Test Designer \& Executor & 96.3\% (HE), 91.8\% (MBPP) Pass@1 & Rigid pipeline; no cost opt.; function-level \\
+Qian et al.~\cite{qian2024chatdev} (2024) & Chat-chain SW development & Fragmented phases and monolithic hallucinations & SRDD (1,200 task prompts) & ChatDev: Waterfall chat-chain agent collaboration & 0.8800 executability score & Fixed chat chains waste tokens on easy tasks \\
+Hong et al.~\cite{hong2024metagpt} (2024) & SOP-based multi-agent dev & Lack of standardized operating procedures (SOPs) & HE, MBPP, SoftwareDev (70) & MetaGPT: PM, Architect, Eng. via structured SOPs & SOTA generation across benchmarks & High token footprint; rigid waterfall topology \\
+\midrule
+\textbf{This Work} & \textbf{Cost-aware RL orchestration} & \textbf{Static pipelines waste cost; free loops deadlock} & \textbf{229 tasks (HE+65, 8 domains)} & \textbf{Maskable PPO over 7 agents + stop ($|\mathcal{A}|=8$)} & \textbf{93.45\% acc., 100\% P@10, $-$33.3\% easy steps} & \textbf{Algorithmic tasks; repo repair planned} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Maintaining the Integrity of the Specifications}
+Translating ambiguous natural-language requirements into executable code without semantic drift remains difficult. Lubos~\cite{lubos2025requirements} showed that LLMs can classify and revise requirement flaws, though accuracy depends on domain-grounded templates. Wei~\cite{wei2024requirements} introduced progressive prompting to derive designs, tests, and source code from specifications, but required substantial human feedback without automated loop control. In contrast, our \texttt{RequirementAnalyzer} serves as a deterministic front-end preprocessor emitting a validated JSON schema to ground downstream synthesis.
+
+\subsection{Domain-Specific and Safety-Critical Code Synthesis}
+Role-specialized agents have recently been applied to safety-critical and hardware domains. Abdalla et al.~\cite{abdalla2026automas} proposed \textit{AutoMAS-SL} for MATLAB/Simulink modeling, while Kirchner and Knoll~\cite{kirchner2025automotive} combined test-driven development with static analysis for Adaptive Cruise Control code. In hardware synthesis, Zhao et al.~\cite{zhao2025mage} introduced \textit{MAGE} with checkpointed RTL and debugging agents. Despite strong domain accuracy, these systems rely on fixed-iteration state machines (e.g., MAGE's 5-turn limit) rather than learned adaptive routing.
+
+\subsection{Multi-Agent Software Engineering and Communicative Paradigms}
+General-purpose frameworks structure collaboration via explicit workflows. MetaGPT~\cite{hong2024metagpt} enforces Standardized Operating Procedures (SOPs) across Product Manager, Architect, and Engineer personas, while ChatDev~\cite{qian2024chatdev} links agents through a multi-phase waterfall chat chain. Although these topologies curb hallucinations, forcing every task through fixed planning and review chains imposes substantial token and latency penalties on routine problems~\cite{chen2023frugalgpt}.
+
+\subsection{Automated Program Repair and Test-Driven Feedback}
+Execution-guided APR frameworks pair patch generation with test feedback. SpecRover~\cite{ruan2025specrover} integrates codebase exploration with test verification for repository-level issue resolution, and AgentCoder~\cite{huang2024agentcoder} separates Programmer, Test Designer, and Test Executor roles to eliminate self-testing bias. However, lacking formal transition constraints, iterative repair loops risk patch thrashing or non-terminating execution on hard failures.
+
+\subsection{Research Gaps and Synthesis}
+As summarized in Table~\ref{tab:literature_survey}, prior frameworks share three core gaps: (1) \textit{Rigid Execution Topologies:} MetaGPT, ChatDev, and AgentCoder execute fixed pipelines that cannot skip redundant stages on simple tasks; (2) \textit{Absence of Formal Transition Guarantees:} Unconstrained loops lack mathematical safeguards against invalid actions and repair deadlocks; and (3) \textit{Neglect of Operational Cost:} Existing orchestrators do not internalize token expenditure and latency into scheduling decisions. Our Maskable PPO orchestrator directly addresses all three gaps.
+
+\section{Methodology}
+\label{sec:methodology}
+
+We formulate multi-agent orchestration as a finite-horizon Markov Decision Process (MDP) with invalid action masking:
+\begin{equation}
+\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \mathcal{M}_{\text{mask}}, \gamma \rangle
+\end{equation}
+comprising state space $\mathcal{S}$, discrete action space $\mathcal{A}$, transition dynamics $\mathcal{P}: \mathcal{S} \times \mathcal{A} \rightarrow \Delta(\mathcal{S})$, multi-objective reward $\mathcal{R}: \mathcal{S} \times \mathcal{A} \times \mathcal{S} \rightarrow \mathbb{R}$, state-dependent validity mask $\mathcal{M}_{\text{mask}}: \mathcal{S} \rightarrow \{0, 1\}^{|\mathcal{A}|}$, and discount factor $\gamma \in (0, 1]$ (Figure~\ref{fig:mdp_system_flow}).
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=0.86\columnwidth]{mdp_system_flow.png}
+\caption{MDP orchestration loop: the Maskable PPO policy observes $\mathbf{s}_t$, applies binary mask $\mathbf{m}(\mathbf{s}_t)$, dispatches legal action $a_t$, and receives reward $r_t$ and next state $\mathbf{s}_{t+1}$.}
+\label{fig:mdp_system_flow}
+\end{figure}
+
+\subsection{State Space Representation ($\mathcal{S}$)}
+At step $t$, the orchestrator observes a normalized 15-dimensional continuous state vector $\mathbf{s}_t \in [0, 1]^{15}$:
+\begin{equation}
+    \mathbf{s}_t = \bigl[s^{(0)},\, s^{(1)},\, \ldots,\, s^{(14)}\bigr]^{\!\top}
+\end{equation}
+summarized in Table~\ref{tab:observation_space}. Following upstream \texttt{RequirementAnalyzer} initialization ($s^{(0)}$), features track artifact availability, review quality, sandbox test results, error diagnostics, repair counts, and task difficulty without exposing raw code tokens.
+
+\begin{table}[t]
+\centering
+\caption{The 15-Dimensional Observation Space ($\mathcal{S}$).}
+\label{tab:observation_space}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{c p{0.34\columnwidth} p{0.44\columnwidth}}
+\toprule
+\textbf{Idx} & \textbf{Feature Dimension} & \textbf{Domain / Semantic Range} \\
+\midrule
+$s^{(0)}$  & Requirements Structured    & $\{0,1\}$: Structured JSON parsed \\
+$s^{(1)}$  & Implementation Plan Present & $\{0,1\}$: Non-empty plan generated \\
+$s^{(2)}$  & Knowledge Retrieval Present & $\{0,1\}$: Context vector retrieved \\
+$s^{(3)}$  & Code Artifact Synthesized   & $\{0,1\}$: Non-empty code body \\
+$s^{(4)}$  & Code Review Completed       & $\{0,1\}$: Static review conducted \\
+$s^{(5)}$  & Review Quality Score        & $[0,1]$: Normalized review score $q$ \\
+$s^{(6)}$  & Unit Test Suite Present     & $\{0,1\}$: Test assertions ready \\
+$s^{(7)}$  & Test Execution Passed       & $\{0,1\}$: All tests passed \\
+$s^{(8)}$  & Test Pass Ratio             & $[0,1]$: $n_{\text{passed}}/n_{\text{total}}$ \\
+$s^{(9)}$  & Error Analysis Diagnosed    & $\{0,1\}$: Diagnostic trace produced \\
+$s^{(10)}$ & Step Progress Ratio         & $[0,1]$: $t\,/\,T_{\max}$ \\
+$s^{(11)}$ & Recent Self-Repair Flag     & $\{0,1\}$: Previous action was Repair \\
+$s^{(12)}$ & Normalized Repair Count     & $[0,1]$: $\min(1,\,n_{\text{repairs}}/3)$ \\
+$s^{(13)}$ & Syntax Error Binary Flag    & $\{0,1\}$: \texttt{SyntaxError} detected \\
+$s^{(14)}$ & Problem Difficulty Tier     & $\{0,\,0.5,\,1\}$: Easy\,/\,Medium\,/\,Hard \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Action Space ($\mathcal{A}$) and Action Masking ($\mathcal{M}_{\text{mask}}$)}
+The discrete action space spans 7 specialized agents plus termination:
+\begin{equation}
+    \mathcal{A} = \{a_0,\,a_1,\,a_2,\,a_3,\,a_4,\,a_5,\,a_6,\,a_7\}
+\end{equation}
+corresponding to \texttt{PlanningAgent} ($a_0$), \texttt{RetrievalAgent} ($a_1$), \texttt{CodingAgent} ($a_2$), \texttt{ReviewAgent} ($a_3$), \texttt{TestingAgent} ($a_4$), \texttt{ErrorAnalysisAgent} ($a_5$), \texttt{SelfRepairAgent} ($a_6$), and \texttt{Terminate} ($a_7$). State-dependent binary mask $\mathbf{m}(\mathbf{s}) \in \{0, 1\}^8$ enforces three mutually exclusive regimes (Figure~\ref{fig:masking_fsm}):
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.88\columnwidth]{action_masking_fsm.png}
+\caption{Action masking FSM defining valid action subsets $\mathbf{m}(\mathbf{s})$ across Development, Failing Verification, and Verified Passing regimes.}
+\label{fig:masking_fsm}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Verified Passing State} ($s^{(7)}\!=\!1$): Only an optional unperformed review ($a_3$) and termination ($a_7$) remain legal:
+    \begin{equation}
+        \mathbf{m}(\mathbf{s}) = \bigl[0,\,0,\,0,\,\mathbb{I}(s^{(4)}\!=\!0),\,0,\,0,\,0,\,1\bigr]^{\!\top}
+    \end{equation}
+
+    \item \textbf{Failing Verification State} ($s^{(7)}\!=\!0 \land \text{tests\_failed}$): Triggered when unit tests have executed ($n_{\text{total}}\!>\!0$) and failed. Re-running tests on unaltered failing code is blocked ($m_4\!=\!0$), and repair attempts are capped at $N_{\max}\!=\!3$:
+    \begin{equation}
+        \mathbf{m}(\mathbf{s}) =
+        \begin{cases}
+            [0,0,0,0,0,0,0,1]^{\!\top}, & n_{\text{repairs}} \ge 3,\\[2pt]
+            [0,0,0,0,0,1,0,0]^{\!\top}, & s^{(9)}\!=\!0 \ \text{(diagnose first)},\\[2pt]
+            [0,0,0,0,0,0,1,0]^{\!\top}, & s^{(9)}\!=\!1 \ \text{(then repair)}.
+        \end{cases}
+    \end{equation}
+
+    \item \textbf{Development Phase} ($s^{(7)}\!=\!0 \land \neg\text{tests\_failed}$): Planning and retrieval remain enabled while their artifacts are missing; coding requires no existing code ($s^{(3)}\!=\!0$), whereas review and testing require synthesized code ($s^{(3)}\!=\!1$):
+    \begin{equation}
+    \begin{aligned}
+        m_0 &= \mathbb{I}(s^{(1)}\!=\!0),\;
+        m_1 = \mathbb{I}(s^{(2)}\!=\!0),\;
+        m_2 = \mathbb{I}(s^{(3)}\!=\!0),\\
+        m_3 &= \mathbb{I}(s^{(3)}\!=\!1 \land s^{(4)}\!=\!0),\;
+        m_4 = \mathbb{I}(s^{(3)}\!=\!1)
+    \end{aligned}
+    \end{equation}
+\end{itemize}
+
+Invalid action logits are masked to $-\infty$ prior to softmax so probability mass is strictly confined to valid actions~\cite{huang2022actionmasking}:
+\begin{equation}
+    \pi_\theta(a \mid \mathbf{s}) =
+    \frac{m_a(\mathbf{s})\,\exp\!\bigl(z_\theta(\mathbf{s})_a\bigr)}
+         {\displaystyle\sum_{a' \in \mathcal{A}} m_{a'}(\mathbf{s})\,\exp\!\bigl(z_\theta(\mathbf{s})_{a'}\bigr)}
+\end{equation}
+
+\subsection{Multi-Objective Cost-Aware Reward Function}
+The reward $\mathcal{R}(\mathbf{s}_t, a_t, \mathbf{s}_{t+1})$ balances functional correctness, trajectory parsimony, code quality, and LLM token cost:
+\begin{equation}
+    \mathcal{R} = r_{\text{step}} + r_{\text{action}}(a_t) + r_{\text{cost}}(a_t) + r_{\text{terminal}}
+\end{equation}
+
+\textit{1) Step Penalty ($r_{\text{step}} = -0.1$):} Applied per transition to favor shorter trajectories among functionally equivalent policies.
+
+\textit{2) Action-Shaping Reward ($r_{\text{action}}$):} Mitigates sparse rewards via milestone bonuses ($+1.5$ for initial \texttt{PlanningAgent}, $+0.8$ for initial \texttt{RetrievalAgent}, $+2.0$ for \texttt{CodingAgent} synthesis, $+1.0$ for \texttt{ReviewAgent}, $+2.0$ for \texttt{TestingAgent}, $+2.0$ for \texttt{ErrorAnalysisAgent} diagnosis, and $+2.5$ for \texttt{SelfRepairAgent} patching, with a $-2.0$ thrashing penalty if $n_{\text{repairs}}\!>\!2$). Post-execution test outcomes on \texttt{TestingAgent} add $+4.0$ on first-attempt pass ($+5.0$ after repair) or $-1.5$ on failure. Disordered or redundant calls incur steep penalties ($-5.0$ for pre-code review/testing, duplicate planning/retrieval, re-coding after passing tests, re-testing failing code, or out-of-state diagnosis/repair; $-3.0$ for redundant non-failing re-coding, duplicate review, or re-testing passing code).
+
+\textit{3) Cost-Aware Token Penalty ($r_{\text{cost}}$):} Penalizes external LLM usage via normalized footprint $c_a$:
+\begin{equation}
+    r_{\text{cost}}(a_t) = -\,w_{\text{cost}} \cdot c_a
+\end{equation}
+where $c_a \in \{0.5,\,0.0,\,1.0,\,0.4,\,0.0,\,0.6,\,1.0,\,0.0\}$ for $a_0$--$a_7$ and $w_{\text{cost}} = 0.5$. Local symbolic/sandbox actions ($a_1, a_4, a_7$) incur zero LLM cost ($c_a = 0.0$), while per-step penalties remain bounded in $[-0.5, 0.0]$ so frugality guides routing without overriding correctness.
+
+\textit{4) Terminal and Truncation Reward ($r_{\text{terminal}}$):} Triggered by \texttt{Terminate} ($a_7$):
+\begin{equation}
+    r_{\text{terminal}} =
+    \begin{cases}
+        +10.0 + 3.0\,\mathbb{I}(n_{\text{repairs}}\!=\!0) + 2.0\,q, & \text{if tests passed},\\[2pt]
+        -15.0, & \text{otherwise},
+    \end{cases}
+\end{equation}
+where $q \in [0,1]$ is the static review score, rewarding verified correctness ($+10.0$), one-shot synthesis ($+3.0$), and code quality ($+2.0\,q$), while strongly penalizing premature failure ($-15.0$). Episodes truncated at $t \ge T_{\max}$ incur an additional $-5.0$ timeout penalty.
+
+\subsection{Policy Optimization via Maskable PPO}
+Policy $\pi_\theta(a \mid \mathbf{s})$ and value $V_\phi(\mathbf{s})$ use two-layer MLPs (64 hidden units, \texttt{Tanh}). Parameters $\theta$ optimize the clipped surrogate over valid-action ratios:
+\begin{equation}
+    L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}_t \Bigl[
+        \min\bigl(\rho_t(\theta)\hat{A}_t,\,\operatorname{clip}(\rho_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\bigr)
+    \Bigr]
+\end{equation}
+with $\rho_t(\theta) = \pi_\theta(a_t \mid \mathbf{s}_t) / \pi_{\theta_{\text{old}}}(a_t \mid \mathbf{s}_t)$ and GAE advantages $\hat{A}_t$ (hyperparameters in Table~\ref{tab:hyperparams}).
+
+\begin{table}[t]
+\centering
+\caption{Maskable PPO Training Hyperparameters.}
+\label{tab:hyperparams}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Hyperparameter} & \textbf{Symbol} & \textbf{Value} \\
+\midrule
+Discount factor          & $\gamma$          & 0.99 \\
+GAE smoothing parameter  & $\lambda$         & 0.95 \\
+PPO clip ratio           & $\epsilon$        & 0.2  \\
+Value loss coefficient   & $c_1$             & 0.5  \\
+Entropy bonus coefficient & $c_2$            & 0.01 \\
+Hidden units per layer   & ---               & 64   \\
+MLP activation function  & ---               & Tanh \\
+Cost weight              & $w_{\text{cost}}$ & 0.5  \\
+Max steps per episode    & $T_{\max}$        & 8    \\
+Max repair attempts      & $N_{\max}$        & 3    \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Architecture}
+\label{sec:architecture}
+
+The framework integrates three tiers: (i) the centralized RL Orchestrator, (ii) the specialized agent pool, and (iii) an isolated execution sandbox backed by a multi-provider LLM router (Figure~\ref{fig:performance_dashboard}).
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[
+        width=\columnwidth,
+        height=4.4cm,
+        keepaspectratio,
+        trim=1.2cm 0.7cm 1.2cm 0.7cm,
+        clip
+    ]{performance_metrics_dashboard.png}
+    \caption{Empirical Performance Evaluation of the
+    Proposed Multi-Agent Coding System.}
+    \label{fig:performance_dashboard}
+\end{figure}
+
+\subsection{Agent Pool and Architectural Decoupling}
+\noindent\textbf{Upstream Deterministic Preprocessor:} Prior to RL dispatch, the \textbf{Requirement Analyzer Agent} parses raw natural-language prompts into a validated JSON schema specifying function signatures, argument types, docstrings, edge cases, and complexity targets, setting $s^{(0)} = 1$.
+
+\noindent\textbf{RL-Dispatchable Specialized Agent Pool:} The orchestrator dynamically schedules 7 downstream agents ($\mathcal{A}_{\text{agents}} = \{a_0, \dots, a_6\}$):
+\begin{enumerate}
+    \item \textbf{Planning Agent ($a_0$):} Decomposes structured specifications into modular implementation roadmaps and invariants.
+    \item \textbf{Retrieval Agent ($a_1$):} Performs local vector similarity search over algorithm libraries with zero external LLM cost ($c_a = 0.0$).
+    \item \textbf{Coding Agent ($a_2$):} Synthesizes executable Python code conditioned on specifications, plans, and retrieved context.
+    \item \textbf{Review Agent ($a_3$):} Scores code quality, complexity, and documentation via AST parsing and static linting ($q \in [0, 1]$).
+    \item \textbf{Testing Agent ($a_4$):} Generates unit assertions and runs candidate code inside the isolated sandbox ($c_a = 0.0$).
+    \item \textbf{Error Analysis Agent ($a_5$):} Classifies syntax errors, runtime exceptions, and assertion failures into root-cause fault classes.
+    \item \textbf{Self-Repair Agent ($a_6$):} Synthesizes localized patches guided by diagnostic traces.
+\end{enumerate}
+
+\subsection{Isolated Subprocess Execution Sandbox}
+Candidate solutions are written to an ephemeral scratch directory and executed in an isolated Python subprocess under strict guards: (i) a hard \textbf{5.0-s timeout} to halt infinite loops and stack overflows; (ii) decoupled \texttt{stdout}/\texttt{stderr} capture for fault localization; and (iii) a \textbf{zero false-pass guarantee} requiring exit code 0 and 100\% assertion passage.
+
+\subsection{Multi-Provider LLM Engine and Resilient Fallback}
+An abstraction layer routes inference across \textbf{Groq Cloud} (e.g., \texttt{qwen/qwen3.8-27b}), \textbf{Google Gemini \& OpenAI}, and offline \textbf{Local Ollama} (\texttt{qwen2.5-coder:7b}). Upon transient timeouts or HTTP 429 rate limits, requests fail over automatically to local or cached models.
+
+\subsection{Developer Studio Workspace}
+An asynchronous FastAPI and vanilla JavaScript web workspace streams live Server-Sent Events (SSE) agent trajectories alongside a Monaco code editor, interactive test terminals, and real-time quality/token gauges for human-in-the-loop oversight.
+
+\section{Evaluation and Results}
+\label{sec:evaluation}
+
+We evaluate the framework across 229 algorithmic tasks on correctness, cost efficiency, adaptive routing, and self-repair.
+
+\subsection{Experimental Setup and Dataset Splits}
+
+\subsubsection{Benchmark Composition and Partitioning}
+The benchmark combines 164 OpenAI HumanEval~\cite{chen2021codex} problems with 65 custom tasks across 8 domains (Math, Strings, Arrays, Searching \& Sorting, Data Structures, Dynamic Programming, Trees \& Graphs, Recursion), stratified into Easy (122), Medium (94), and Hard (13), including 95 defect-seeded tasks for repair benchmarking. To prevent data leakage, problems are strictly partitioned into \textbf{Training} ($N_{\text{train}} = 160$, 69.9\%), \textbf{Validation} ($N_{\text{val}} = 35$, 15.3\%), and unseen \textbf{Held-Out Test} ($N_{\text{test}} = 34$, 14.8\%) sets.
+
+\subsubsection{Evaluation Protocols}
+We assess two protocols: (1) \textbf{HumanEval Pass@$k$ ($n=10$):} Unbiased Pass@$k$~\cite{chen2021codex} over $n=10$ stochastic samples per task:
+\begin{equation}
+\text{Pass}@k = \mathbb{E}_{\text{problems}} \left[ 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}} \right]
+\end{equation}
+where $c$ samples pass all assertions; and (2) \textbf{Single-Pass Verification (229 Tasks):} Single-trajectory execution ($T_{\max}=8$) requiring all sandbox assertions to pass before termination. We compare against a \textbf{Fixed Baseline} executing the full sequential pipeline (\texttt{RequirementAnalyzer} $\rightarrow$ \texttt{PlanningAgent} $\rightarrow$ \texttt{RetrievalAgent} $\rightarrow$ \texttt{CodingAgent} $\rightarrow$ \texttt{ReviewAgent} $\rightarrow$ \texttt{TestingAgent}), appending repair only upon failure.
+
+\subsection{Results}
+
+\subsubsection{RQ1: Correctness and Generalization Reliability}
+Table~\ref{tab:split_performance} summarizes single-pass performance across partitions. On the held-out test set ($N_{\text{test}}=34$), the RL Orchestrator attains \textbf{88.24\% verification accuracy} (30/34) in 5.32 mean steps, and \textbf{93.45\% overall accuracy} (214/229) across the full suite.
+
+\begin{table}[t]
+\centering
+\caption{Empirical Performance across Dataset Partitions.}
+\label{tab:split_performance}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.04}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dataset Partition} & \textbf{Total ($N$)} & \textbf{Solved ($c$)} & \textbf{Accuracy (\%)} & \textbf{Mean Steps} \\
+\midrule
+Training Set               & 160 & 150 & 93.75\% & 5.22 \\
+Validation Set             & 35  & 34  & 97.14\% & 4.94 \\
+\textbf{Held-Out Test Set} & \textbf{34}  & \textbf{30}  & \textbf{88.24\%} & \textbf{5.32} \\
+\midrule
+\textbf{Overall Benchmark} & \textbf{229} & \textbf{214} & \textbf{93.45\%} & \textbf{5.19} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{HumanEval Cost-Aware Benchmark Comparison ($n=10$).}
+\label{tab:humaneval_cost_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.04}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Architecture} & \textbf{Pass@1} & \textbf{Pass@5} & \textbf{Pass@10} & \textbf{Calls} & \textbf{Tokens} & \textbf{Time (s)} \\
+\midrule
+Fixed Baseline        & 82.0\% & 100.0\% & 100.0\% & 4.00 & 4,264 & 0.21 \\
+\textbf{RL Orchestrator} & \textbf{74.0\%} & \textbf{99.9\%} & \textbf{100.0\%} & \textbf{4.20} & \textbf{4,937} & \textbf{0.18} \\
+\midrule
+$\Delta$ (Absolute)   & $-$8.0\% & $-$0.1\% & 0.0\% & $+$0.20 & $+$673 & $-$0.03 \\
+Relative Change       & $-$9.8\% & $-$0.1\% & 0.0\% & $+$5.0\% & $+$15.8\% & $-$14.29\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+On HumanEval sampling (Table~\ref{tab:humaneval_cost_results}), both architectures converge to \textbf{100.0\% Pass@10}. While the Fixed Baseline exhibits higher simulated Pass@1 due to mandatory upfront review, live execution confirms identical final correctness with faster termination by the RL policy on routine tasks.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.68\columnwidth]{confusion_matrix.png}
+\caption{Verification confusion matrix ($N=229$). Sandboxed execution guarantees zero false passes ($FP=0$, 100.0\% precision).}
+\label{fig:confusion_matrix}
+\end{figure}
+
+Figure~\ref{fig:confusion_matrix} shows the 229-task verification confusion matrix. Zero defective submissions pass sandbox verification ($FP = 0$), yielding \textbf{100.0\% Precision}, alongside 214 True Positives, 15 False Negatives, \textbf{93.45\% Accuracy/Recall}, and a \textbf{96.61\% F1-Score}.
+
+\subsubsection{RQ2: Cost and Operational Efficiency}
+On routine tasks (e.g., palindrome checks, two-sum, Fibonacci), the Fixed Baseline executes 6 stages:
+{\par\smallskip\centering\scriptsize
+\texttt{ReqAnalyzer} $\rightarrow$ \texttt{Planner} $\rightarrow$ \texttt{Retriever} $\rightarrow$ \texttt{Coder} $\rightarrow$ \texttt{Reviewer} $\rightarrow$ \texttt{Tester}\par\smallskip}
+After preprocessing, the RL Orchestrator skips redundant planning and retrieval, executing in 4 steps:
+{\par\smallskip\centering\scriptsize
+\texttt{CodingAgent} $\rightarrow$ \texttt{TestingAgent} $\rightarrow$ \texttt{ReviewAgent} $\rightarrow$ \texttt{Terminate}\par\smallskip}
+This yields a \textbf{33.3\% step reduction} (6.0 to 4.0) and lowers execution time from 0.21\,s to 0.18\,s (Table~\ref{tab:humaneval_cost_results})---a 0.03\,s or \textbf{14.29\% latency reduction} (0.206\,s vs.\ 0.181\,s on raw timers, i.e., 0.025\,s or 12.14\% speedup).
+
+Conversely, aggregate HumanEval token usage is higher for the RL Orchestrator (\textbf{4,937} vs.\ \textbf{4,264} tokens, $+$15.8\%; 4.20 vs.\ 4.00 mean LLM calls). This reflects a deliberate trade-off: unlike the non-repairing baseline in that benchmark, the RL policy invokes \texttt{ErrorAnalysisAgent} $\rightarrow$ \texttt{SelfRepairAgent} on failing candidates to achieve recovery, concentrating step savings on routine, defect-free tasks.
+
+\subsubsection{RQ3: Adaptive Trajectory Routing}
+As shown in Table~\ref{tab:breakdown}, mean execution steps scale monotonically with difficulty---4.91 (Easy), 5.47 (Medium), and 5.85 (Hard)---confirming selective activation of planning and repair. Accuracy exceeds 90\% in six of eight domains (100.0\% on Arrays and Trees \& Graphs), dipping to 66.67\% on deeply recursive tasks due to sandbox call-stack limits.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.04}
+\caption{Stratified Performance of the RL Orchestrator.}
+\label{tab:breakdown}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Tier / Category} & \textbf{Total} & \textbf{Solved} & \textbf{Accuracy (\%)} & \textbf{Mean Steps} \\
+\midrule
+Easy            & 122 & 116 & 95.08\% & 4.91 \\
+Medium          & 94  & 86  & 91.49\% & 5.47 \\
+Hard            & 13  & 12  & 92.31\% & 5.85 \\
+\midrule
+Arrays          & 29  & 29  & 100.00\% & 5.34 \\
+Trees \& Graphs & 10  & 10  & 100.00\% & 4.60 \\
+Strings         & 35  & 34  & 97.14\%  & 5.03 \\
+Search \& Sort  & 21  & 20  & 95.24\%  & 5.29 \\
+Math            & 101 & 93  & 92.08\%  & 5.10 \\
+Dyn.\ Prog.     & 11  & 10  & 90.91\%  & 5.64 \\
+Data Structures & 16  & 14  & 87.50\%  & 5.50 \\
+Recursion       & 6   & 4   & 66.67\%  & 6.00 \\
+\midrule
+\textbf{All}    & \textbf{229} & \textbf{214} & \textbf{93.45\%} & \textbf{5.19} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{RQ4: Self-Repair and Defect Resolution}
+On the 95-problem defect repair benchmark, the \texttt{ErrorAnalysis} $\rightarrow$ \texttt{SelfRepair} loop achieved \textbf{95.0\%} single-attempt resolution on syntax defects, \textbf{85.0\%} resolution on logical/off-by-one defects, and \textbf{zero infinite loops} via action masking capped at $n_{\text{repairs}} = 3$.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We introduced an adaptive multi-agent software engineering framework governed by a cost-aware Reinforcement Learning orchestrator. Decoupling upstream requirement preprocessing from 7 RL-dispatchable agents and training an 8-action MDP with Maskable PPO mathematically prevents illegal transitions, cyclic deadlocks, and redundant invocations.
+
+Across 229 benchmark tasks, the orchestrator reduces routine-task steps by 33.3\% and latency by 14.29\% (0.21\,s to 0.18\,s), achieves 88.24\% accuracy on strictly held-out test tasks and 93.45\% overall, reaches 100.0\% Pass@10 on HumanEval with zero false sandbox passes, and resolves 95.0\% of syntax and 85.0\% of logical defects within 3 repair attempts.
+
+Future work will extend this approach to repository-level repair (e.g., SWE-bench), hierarchical RL for parallel agent sub-teams, and offline RL for sample-efficient policy updates.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

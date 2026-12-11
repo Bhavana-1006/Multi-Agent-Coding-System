@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-09T14:25:58Z",
+    "total_problems": 1,
+    "n_samples": 1,
+    "k_values": [
+      1
+    ],
+    "mode": "live",
+    "model_path": "training/models/ppo_orchestrator.zip"
+  },
+  "summary": {
+    "metadata": {
+      "timestamp": "2026-12-09T14:25:58Z",
+      "total_problems": 1,
+      "n_samples": 1,
+      "k_values": [
+        1
+      ],
+      "mode": "live",
+      "model_path": "training/models/ppo_orchestrator.zip"
+    },
+    "baseline": {
+      "pass_at_k": {
+        "pass@1": 100.0
+      },
+      "pass_at_k_stderr": {
+        "pass@1_stderr": 0.0
+      },
+      "mean_steps": 6.0,
+      "mean_exec_time_sec": 0.159,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4078.0,
+      "mean_cost_usd": 0.0,
+      "total_problems": 1,
+      "difficulty_breakdown": {
+        "Medium": {
+          "count": 1,
+          "pass@1": 100.0,
+          "mean_steps": 6.0
+        }
+      },
+      "category_breakdown": {
+        "Math": {
+          "count": 1,
+          "pass@1": 100.0
+        }
+      },
+      "error_distribution": {}
+    },
+    "rl": {
+      "pass_at_k": {
+        "pass@1": 100.0
+      },
+      "pass_at_k_stderr": {
+        "pass@1_stderr": 0.0
+      },
+      "mean_steps": 6.0,
+      "mean_exec_time_sec": 0.137,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4203.0,
+      "mean_cost_usd": 0.0,
+      "total_problems": 1,
+      "difficulty_breakdown": {
+        "Medium": {
+          "count": 1,
+          "pass@1": 100.0,
+          "mean_steps": 6.0
+        }
+      },
+      "category_breakdown": {
+        "Math": {
+          "count": 1,
+          "pass@1": 100.0
+        }
+      },
+      "error_distribution": {}
+    }
+  },
+  "baseline_per_problem": [
+    {
+      "task_id": "HumanEval/0",
+      "difficulty": "Medium",
+      "category": "Math",
+      "n_samples": 1,
+      "correct_count": 1,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.159,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4078.0,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.159,
+          "total_time": 9.585,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "TestingAgent",
+            "ReviewAgent"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4078,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ],
+  "rl_per_problem": [
+    {
+      "task_id": "HumanEval/0",
+      "difficulty": "Medium",
+      "category": "Math",
+      "n_samples": 1,
+      "correct_count": 1,
+      "mean_steps": 6.0,
+      "mean_exec_time": 0.1369,
+      "mean_repairs": 0.0,
+      "mean_llm_calls": 4.0,
+      "mean_tokens": 4203.0,
+      "mean_cost_usd": 0.0,
+      "pass_at_k": {
+        "pass@1": 100.0
+      },
+      "samples": [
+        {
+          "sample_idx": 1,
+          "passed": true,
+          "execution_time": 0.1369,
+          "total_time": 31.0411,
+          "error_type": null,
+          "error_message": null,
+          "steps": 6,
+          "action_history": [
+            "RequirementAnalyzer",
+            "PlanningAgent",
+            "RetrievalAgent",
+            "CodingAgent",
+            "ReviewAgent",
+            "Terminate"
+          ],
+          "repair_attempts": 0,
+          "llm_calls": 4,
+          "total_tokens": 4203,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

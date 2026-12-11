@@ -1,0 +1,11 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\subsection{Construct Validity}
+A primary threat to construct validity is whether test-suite pass rates accurately reflect software correctness. To minimize this threat, we utilize the official unbiased Pass@$k$ estimator~\cite{chen2021codex} and execute code inside an isolated subprocess sandbox that strictly executes unit test assertions with timeout bounds. Furthermore, quality evaluation is supplemented by the \texttt{ReviewAgent}, which evaluates modularity, edge-case coverage, and asymptotic complexity beyond pass/fail assertions.
+
+\subsection{Internal Validity}
+Threats to internal validity involve potential data contamination and stochastic LLM outputs. Given that OpenAI HumanEval has been publicly available since 2021, modern LLMs may have encountered portions of its test suite during pre-training. To mitigate this threat, our evaluation incorporates 65 novel custom algorithmic problems authored with distinct problem formulations and unseen test cases. Consistent performance across both HumanEval and custom problems indicates that our orchestrator's efficiency gains are not artifacts of memorization. Additionally, random seeds were fixed across benchmark trials to ensure reproducible comparisons.
+
+\subsection{External Validity}
+A threat to external validity concerns the generalizability of our findings to multi-file software repositories and enterprise-scale development. Our current benchmark focuses on algorithmic functions, data structures, and mathematical computations. While these tasks encompass core programming competencies, industrial software engineering entails complex build systems, database migrations, and distributed services. However, the modular nature of our MDP formulation readily accommodates additional specialized agents (e.g., \texttt{DependencyManagerAgent}, \texttt{GitVersionAgent}) and expanded observation features without altering the fundamental Maskable PPO orchestration architecture.

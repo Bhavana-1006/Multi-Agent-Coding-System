@@ -28,6 +28,7 @@ from execution.pytest_runner import run_tests_in_sandbox
 from training.humaneval_bugs import HUMANEVAL_CURATED_BUGS
 from training.dataset_builder import determine_humaneval_category, determine_humaneval_difficulty
 from utils.cost_tracker import cost_tracker, COST_PER_1K_TOKENS
+from llm.client import client as llm_client, RateLimitQuotaError
 
 # Import Live Agents for Live Evaluation Mode
 from Agents.requirement_analyzer import RequirementAnalyzerAgent
@@ -292,6 +293,7 @@ def run_baseline_trial(
         generated_code = synthesize_simulated_code(problem, has_bug)
     else:
         # Live multi-agent pipeline execution
+        cost_tracker.reset_episode()
         state = ProjectState(
             raw_requirement=problem["prompt"],
             test_code=problem["test"],
@@ -320,14 +322,21 @@ def run_baseline_trial(
 
     # Track token usage and LLM calls
     llm_actions = {"RequirementAnalyzer", "PlanningAgent", "CodingAgent", "ReviewAgent"}
-    baseline_llm_calls = sum(1 for a in action_history if a in llm_actions)
-    baseline_tokens = 0
-    baseline_cost = 0.0
-    for a in action_history:
-        if a in llm_actions:
-            rec = cost_tracker.simulate_agent_call(a)
-            baseline_tokens += rec.total_tokens
-            baseline_cost += rec.cost_usd
+    if simulated:
+        baseline_llm_calls = sum(1 for a in action_history if a in llm_actions)
+        baseline_tokens = 0
+        baseline_cost = 0.0
+        for a in action_history:
+            if a in llm_actions:
+                rec = cost_tracker.simulate_agent_call(a)
+                baseline_tokens += rec.total_tokens
+                baseline_cost += rec.cost_usd
+    else:
+        ep_summary = cost_tracker.get_episode_summary()
+        baseline_llm_calls = ep_summary.get("llm_calls_count", 0)
+        baseline_tokens = ep_summary.get("total_tokens", 0)
+        baseline_cost = ep_summary.get("costs_by_provider", {}).get("groq", 0.0)
+        baseline_models = sorted({c.get("model") for c in ep_summary.get("call_history", []) if c.get("model")})
 
     # Step 4: Execute in sandbox against official HumanEval test suite
     sandbox_res = evaluate_code_in_sandbox(
@@ -352,6 +361,7 @@ def run_baseline_trial(
         "llm_calls": baseline_llm_calls,
         "total_tokens": baseline_tokens,
         "cost_usd": round(baseline_cost, 6),
+        "models_used": baseline_models if not simulated else ["simulated"],
     }
 
 
@@ -369,6 +379,8 @@ def run_rl_trial(
     Supports dynamic error diagnosis and iterative self-repair.
     """
     t_start = time.time()
+    if not simulated:
+        cost_tracker.reset_episode()
     env = MultiAgentCodingEnv(
         problems=[problem],
         max_steps=max_steps,
@@ -453,14 +465,21 @@ def run_rl_trial(
 
     # Track token usage and LLM calls
     llm_actions = {"RequirementAnalyzer", "PlanningAgent", "CodingAgent", "ReviewAgent", "ErrorAnalysisAgent", "SelfRepairAgent"}
-    rl_llm_calls = sum(1 for a in action_history if a in llm_actions)
-    rl_tokens = 0
-    rl_cost = 0.0
-    for a in action_history:
-        if a in llm_actions:
-            rec = cost_tracker.simulate_agent_call(a)
-            rl_tokens += rec.total_tokens
-            rl_cost += rec.cost_usd
+    if simulated:
+        rl_llm_calls = sum(1 for a in action_history if a in llm_actions)
+        rl_tokens = 0
+        rl_cost = 0.0
+        for a in action_history:
+            if a in llm_actions:
+                rec = cost_tracker.simulate_agent_call(a)
+                rl_tokens += rec.total_tokens
+                rl_cost += rec.cost_usd
+    else:
+        ep_summary = cost_tracker.get_episode_summary()
+        rl_llm_calls = ep_summary.get("llm_calls_count", 0)
+        rl_tokens = ep_summary.get("total_tokens", 0)
+        rl_cost = ep_summary.get("costs_by_provider", {}).get("groq", 0.0)
+        rl_models = sorted({c.get("model") for c in ep_summary.get("call_history", []) if c.get("model")})
 
     # Step 4: Execute in sandbox against official HumanEval test suite
     sandbox_res = evaluate_code_in_sandbox(
@@ -485,6 +504,7 @@ def run_rl_trial(
         "llm_calls": rl_llm_calls,
         "total_tokens": rl_tokens,
         "cost_usd": round(rl_cost, 6),
+        "models_used": rl_models if not simulated else ["simulated"],
     }
 
 
@@ -723,7 +743,8 @@ class HumanEvalBenchmark:
         simulated: bool = True,
         deterministic_rl: bool = False,
         timeout: float = 5.0,
-        workers: int = 4
+        workers: int = 4,
+        locked_model: Optional[str] = "openai/gpt-oss-120b"
     ):
         self.n_samples = n_samples
         self.k_values = k_values or [1, 5, 10]
@@ -734,6 +755,7 @@ class HumanEvalBenchmark:
         self.deterministic_rl = deterministic_rl
         self.timeout = timeout
         self.workers = workers
+        self.locked_model = locked_model if not simulated else None
 
         os.makedirs(self.output_dir, exist_ok=True)
 
@@ -859,73 +881,129 @@ class HumanEvalBenchmark:
         baseline_records = []
         rl_records = []
 
+        ckpt_filename = (
+            f"humaneval_controlled_{self.locked_model.replace('/', '_').replace('-', '')}_checkpoint.json"
+            if self.locked_model
+            else "humaneval_live_checkpoint.json"
+        )
+        ckpt_path = os.path.join(self.output_dir, ckpt_filename) if not self.simulated else None
+        if ckpt_path and os.path.exists(ckpt_path):
+            try:
+                with open(ckpt_path, "r", encoding="utf-8") as cf:
+                    ckpt_data = json.load(cf)
+                if ckpt_data.get("n_samples") == self.n_samples:
+                    baseline_records = ckpt_data.get("baseline_records", [])
+                    rl_records = ckpt_data.get("rl_records", [])
+                    console.print(f"[dim][Checkpoint] Resuming with {len(baseline_records)} baseline and {len(rl_records)} RL problems from {ckpt_path}[/dim]")
+            except Exception as e:
+                console.print(f"[yellow][Checkpoint Warning] Could not load {ckpt_path}: {e}[/yellow]")
+
+        def _save_ckpt():
+            if not ckpt_path:
+                return
+            os.makedirs(self.output_dir, exist_ok=True)
+            tmp_path = ckpt_path + ".tmp"
+            with open(tmp_path, "w", encoding="utf-8") as cf:
+                json.dump({
+                    "n_samples": self.n_samples,
+                    "baseline_records": baseline_records,
+                    "rl_records": rl_records
+                }, cf)
+            os.replace(tmp_path, ckpt_path)
+
         run_baseline = pipeline in ("all", "baseline")
         run_rl = pipeline in ("all", "rl")
 
-        # 1. Run Baseline Evaluation
-        if run_baseline:
-            console.print("\n[bold yellow]> Evaluating Baseline Pipeline (Fixed Sequential)...[/bold yellow]")
-            with Progress(
-                SpinnerColumn(),
-                TextColumn("[progress.description]{task.description}"),
-                BarColumn(),
-                TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
-                TimeElapsedColumn(),
-                TimeRemainingColumn(),
-                console=console
-            ) as progress:
-                task = progress.add_task("[yellow]Baseline Progress", total=len(problems))
-                if self.workers > 1:
-                    with ThreadPoolExecutor(max_workers=self.workers) as executor:
-                        future_to_prob = {
-                            executor.submit(self.evaluate_problem_samples, p, "baseline"): p
-                            for p in problems
-                        }
-                        for future in as_completed(future_to_prob):
-                            res = future.result()
+        prev_allow_synthetic = getattr(llm_client, "allow_synthetic_fallback", True)
+        prev_locked_model = getattr(llm_client, "locked_model", None)
+        prev_log_calls = getattr(llm_client, "log_model_calls", False)
+        if not self.simulated:
+            llm_client.allow_synthetic_fallback = False
+            llm_client.lock_model(self.locked_model, log_calls=True)
+
+        try:
+            # 1. Run Baseline Evaluation
+            if run_baseline:
+                done_b_ids = {r["task_id"] for r in baseline_records}
+                pending_b = [p for p in problems if p["task_id"] not in done_b_ids]
+                console.print(f"\n[bold yellow]> Evaluating Baseline Pipeline (Fixed Sequential)... ({len(done_b_ids)} cached, {len(pending_b)} remaining)[/bold yellow]")
+                with Progress(
+                    SpinnerColumn(),
+                    TextColumn("[progress.description]{task.description}"),
+                    BarColumn(),
+                    TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
+                    TimeElapsedColumn(),
+                    TimeRemainingColumn(),
+                    console=console
+                ) as progress:
+                    task = progress.add_task("[yellow]Baseline Progress", total=len(problems), completed=len(done_b_ids))
+                    if self.workers > 1:
+                        with ThreadPoolExecutor(max_workers=self.workers) as executor:
+                            future_to_prob = {
+                                executor.submit(self.evaluate_problem_samples, p, "baseline"): p
+                                for p in pending_b
+                            }
+                            for future in as_completed(future_to_prob):
+                                res = future.result()
+                                baseline_records.append(res)
+                                _save_ckpt()
+                                progress.update(task, advance=1)
+                    else:
+                        for p in pending_b:
+                            res = self.evaluate_problem_samples(p, "baseline")
                             baseline_records.append(res)
+                            _save_ckpt()
                             progress.update(task, advance=1)
-                else:
-                    for p in problems:
-                        res = self.evaluate_problem_samples(p, "baseline")
-                        baseline_records.append(res)
-                        progress.update(task, advance=1)
 
-            # Sort records back to problem order
-            order_map = {p["task_id"]: i for i, p in enumerate(problems)}
-            baseline_records.sort(key=lambda r: order_map.get(r["task_id"], 0))
+                # Sort records back to problem order
+                order_map = {p["task_id"]: i for i, p in enumerate(problems)}
+                baseline_records.sort(key=lambda r: order_map.get(r["task_id"], 0))
 
-        # 2. Run RL Pipeline Evaluation
-        if run_rl:
-            console.print("\n[bold cyan]> Evaluating RL Orchestrator Pipeline (MaskablePPO)...[/bold cyan]")
-            with Progress(
-                SpinnerColumn(),
-                TextColumn("[progress.description]{task.description}"),
-                BarColumn(),
-                TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
-                TimeElapsedColumn(),
-                TimeRemainingColumn(),
-                console=console
-            ) as progress:
-                task = progress.add_task("[cyan]RL Progress", total=len(problems))
-                if self.workers > 1:
-                    with ThreadPoolExecutor(max_workers=self.workers) as executor:
-                        future_to_prob = {
-                            executor.submit(self.evaluate_problem_samples, p, "rl"): p
-                            for p in problems
-                        }
-                        for future in as_completed(future_to_prob):
-                            res = future.result()
+            # 2. Run RL Pipeline Evaluation
+            if run_rl:
+                done_r_ids = {r["task_id"] for r in rl_records}
+                pending_r = [p for p in problems if p["task_id"] not in done_r_ids]
+                console.print(f"\n[bold cyan]> Evaluating RL Orchestrator Pipeline (MaskablePPO)... ({len(done_r_ids)} cached, {len(pending_r)} remaining)[/bold cyan]")
+                with Progress(
+                    SpinnerColumn(),
+                    TextColumn("[progress.description]{task.description}"),
+                    BarColumn(),
+                    TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
+                    TimeElapsedColumn(),
+                    TimeRemainingColumn(),
+                    console=console
+                ) as progress:
+                    task = progress.add_task("[cyan]RL Progress", total=len(problems), completed=len(done_r_ids))
+                    if self.workers > 1:
+                        with ThreadPoolExecutor(max_workers=self.workers) as executor:
+                            future_to_prob = {
+                                executor.submit(self.evaluate_problem_samples, p, "rl"): p
+                                for p in pending_r
+                            }
+                            for future in as_completed(future_to_prob):
+                                res = future.result()
+                                rl_records.append(res)
+                                _save_ckpt()
+                                progress.update(task, advance=1)
+                    else:
+                        for p in pending_r:
+                            res = self.evaluate_problem_samples(p, "rl")
                             rl_records.append(res)
+                            _save_ckpt()
                             progress.update(task, advance=1)
-                else:
-                    for p in problems:
-                        res = self.evaluate_problem_samples(p, "rl")
-                        rl_records.append(res)
-                        progress.update(task, advance=1)
 
-            order_map = {p["task_id"]: i for i, p in enumerate(problems)}
-            rl_records.sort(key=lambda r: order_map.get(r["task_id"], 0))
+                order_map = {p["task_id"]: i for i, p in enumerate(problems)}
+                rl_records.sort(key=lambda r: order_map.get(r["task_id"], 0))
+        except RateLimitQuotaError as e:
+            console.print(
+                f"\n[bold red][Paused on Quota/Rate-Limit][/bold red] {e}\n"
+                f"[green][Checkpoint Preserved][/green] {len(baseline_records)} baseline and {len(rl_records)} RL records saved in {ckpt_path}.\n"
+                "Incomplete task was NOT written. Re-run after quota reset to resume cleanly."
+            )
+            raise
+        finally:
+            llm_client.allow_synthetic_fallback = prev_allow_synthetic
+            llm_client.lock_model(prev_locked_model, log_calls=prev_log_calls)
 
         # Compute benchmark summary statistics
         baseline_summary = (
@@ -1261,6 +1339,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Use deterministic action selection for RL policy (default is stochastic when n > 1)"
     )
+    parser.add_argument(
+        "--locked-model",
+        type=str,
+        default="openai/gpt-oss-120b",
+        help="Strict single Groq model to lock during live evaluation"
+    )
     return parser
 
 
@@ -1285,10 +1369,14 @@ def main():
         simulated=(args.mode == "simulated"),
         deterministic_rl=args.deterministic_rl,
         timeout=args.timeout,
-        workers=args.workers
+        workers=args.workers,
+        locked_model=args.locked_model
     )
 
-    results = benchmark.run_benchmark(problems, pipeline=args.pipeline)
+    try:
+        results = benchmark.run_benchmark(problems, pipeline=args.pipeline)
+    except RateLimitQuotaError:
+        sys.exit(2)
     return results
 
 
