@@ -341,7 +341,11 @@ class LLMClient:
                     last_retry_after = exhausted_info.get(chosen_model, {}).get("retry_after_seconds")
 
             if not skip_groq:
-                for attempt in range(max(max_retries + 1, 5)):
+                attempt = 0
+                max_generic_attempts = max(max_retries + 1, 5)
+                rate_limit_attempts = 0
+                max_rate_limit_attempts = 10
+                while attempt < max_generic_attempts and rate_limit_attempts < max_rate_limit_attempts:
                     if self.is_model_tpd_exhausted(chosen_model):
                         quota_exhausted = True
                         break
@@ -386,6 +390,7 @@ class LLMClient:
                                     model=chosen_model
                                 )
                             return clean_res
+                        attempt += 1
                     except Exception as e:
                         req_dur = time.monotonic() - req_start
                         err_raw = str(e)
@@ -421,6 +426,7 @@ class LLMClient:
                                 raise RuntimeError(f"Locked model '{locked_model}' is decommissioned: {e}") from e
                             chosen_model = "qwen/qwen3.8-27b"
                             time.sleep(min(2 ** attempt, 8))
+                            attempt += 1
                             continue
 
                         if _is_tpd_exhausted_error(err_str):
@@ -441,6 +447,7 @@ class LLMClient:
 
                         if _is_rate_limit_error(err_str):
                             # Short-window RPM / TPM / OTPM rate limit
+                            rate_limit_attempts += 1
                             quota_exhausted = True
                             last_quota_error = err_raw
                             retry_after = _parse_retry_after_seconds(err_raw)
@@ -448,11 +455,16 @@ class LLMClient:
                             if not locked_model and ("otpm" in err_str or "limit 1000" in err_str) and not self.is_model_tpd_exhausted(fallback_groq_model):
                                 chosen_model = fallback_groq_model
                                 safe_tokens = min(safe_tokens, 1024)
-                            wait_s = min(retry_after + 1.0, 30.0) if retry_after is not None else min(2 ** (attempt + 1), 20)
+                            wait_s = min(retry_after + 2.0, 65.0) if retry_after is not None else min(2 ** (rate_limit_attempts + 1), 30.0)
+                            print(
+                                f"[Groq TPM Wait {rate_limit_attempts}/{max_rate_limit_attempts} | "
+                                f"model={chosen_model} | sleeping={wait_s:.1f}s]"
+                            )
                             time.sleep(wait_s)
                             continue
 
                         time.sleep(min(2 ** attempt, 8))
+                        attempt += 1
 
         # 2. Try Gemini (disabled when strictly locked to a single model)
         if not locked_model and self.gemini_client:
