@@ -1,0 +1,1656 @@
+{
+  "experiment_config": {
+    "locked_model": "openai/gpt-oss-120b",
+    "synthetic_fallback_enabled": false,
+    "dataset_size": 34
+  },
+  "baseline_records": [
+    {
+      "id": "CUSTOM_061",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 73.7569968700409,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.97,
+      "llm_calls": 4,
+      "total_tokens": 4495,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 474,
+          "completion_tokens": 433,
+          "total_tokens": 907
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 355,
+          "completion_tokens": 470,
+          "total_tokens": 825
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 993,
+          "completion_tokens": 589,
+          "total_tokens": 1582
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 817,
+          "completion_tokens": 364,
+          "total_tokens": 1181
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_063",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 6.539698123931885,
+      "passed_assertions": 5,
+      "total_assertions": 5,
+      "quality_score": 0.97,
+      "llm_calls": 4,
+      "total_tokens": 4839,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 473,
+          "completion_tokens": 407,
+          "total_tokens": 880
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 350,
+          "completion_tokens": 377,
+          "total_tokens": 727
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1010,
+          "completion_tokens": 652,
+          "total_tokens": 1662
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 921,
+          "completion_tokens": 649,
+          "total_tokens": 1570
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_064",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 38.723024129867554,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.9186,
+      "llm_calls": 4,
+      "total_tokens": 6116,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 479,
+          "completion_tokens": 465,
+          "total_tokens": 944
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 373,
+          "completion_tokens": 469,
+          "total_tokens": 842
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 985,
+          "completion_tokens": 1222,
+          "total_tokens": 2207
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1486,
+          "completion_tokens": 637,
+          "total_tokens": 2123
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_065",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 39.16145372390747,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.97,
+      "llm_calls": 4,
+      "total_tokens": 4900,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 469,
+          "completion_tokens": 421,
+          "total_tokens": 890
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 340,
+          "completion_tokens": 420,
+          "total_tokens": 760
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 961,
+          "completion_tokens": 753,
+          "total_tokens": 1714
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1018,
+          "completion_tokens": 518,
+          "total_tokens": 1536
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_054",
+      "difficulty": "Hard",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 91.50689458847046,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.91,
+      "llm_calls": 4,
+      "total_tokens": 7562,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 481,
+          "completion_tokens": 442,
+          "total_tokens": 923
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 390,
+          "completion_tokens": 682,
+          "total_tokens": 1072
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1042,
+          "completion_tokens": 1850,
+          "total_tokens": 2892
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1796,
+          "completion_tokens": 879,
+          "total_tokens": 2675
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_052",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 40.25059390068054,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.919,
+      "llm_calls": 4,
+      "total_tokens": 6906,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 484,
+          "completion_tokens": 513,
+          "total_tokens": 997
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 431,
+          "completion_tokens": 450,
+          "total_tokens": 881
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1074,
+          "completion_tokens": 1383,
+          "total_tokens": 2457
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1708,
+          "completion_tokens": 863,
+          "total_tokens": 2571
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_053",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 43.52602553367615,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.9175,
+      "llm_calls": 4,
+      "total_tokens": 6191,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 480,
+          "completion_tokens": 282,
+          "total_tokens": 762
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 375,
+          "completion_tokens": 475,
+          "total_tokens": 850
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1112,
+          "completion_tokens": 1185,
+          "total_tokens": 2297
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1414,
+          "completion_tokens": 868,
+          "total_tokens": 2282
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_055",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 48.55617070198059,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.9055,
+      "llm_calls": 4,
+      "total_tokens": 6408,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 480,
+          "completion_tokens": 536,
+          "total_tokens": 1016
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 515,
+          "completion_tokens": 438,
+          "total_tokens": 953
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1072,
+          "completion_tokens": 1142,
+          "total_tokens": 2214
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1543,
+          "completion_tokens": 682,
+          "total_tokens": 2225
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_056",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 48.32304811477661,
+      "passed_assertions": 1,
+      "total_assertions": 1,
+      "quality_score": 0.8275,
+      "llm_calls": 4,
+      "total_tokens": 6985,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 479,
+          "completion_tokens": 486,
+          "total_tokens": 965
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 464,
+          "completion_tokens": 470,
+          "total_tokens": 934
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1043,
+          "completion_tokens": 1516,
+          "total_tokens": 2559
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1811,
+          "completion_tokens": 716,
+          "total_tokens": 2527
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "CUSTOM_062",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 42.88037610054016,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.886,
+      "llm_calls": 4,
+      "total_tokens": 6430,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 488,
+          "completion_tokens": 554,
+          "total_tokens": 1042
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 434,
+          "completion_tokens": 443,
+          "total_tokens": 877
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 989,
+          "completion_tokens": 1015,
+          "total_tokens": 2004
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1315,
+          "completion_tokens": 1192,
+          "total_tokens": 2507
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_135",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 41.88424110412598,
+      "passed_assertions": 5,
+      "total_assertions": 5,
+      "quality_score": 0.922,
+      "llm_calls": 4,
+      "total_tokens": 5221,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 499,
+          "completion_tokens": 470,
+          "total_tokens": 969
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 474,
+          "completion_tokens": 397,
+          "total_tokens": 871
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1029,
+          "completion_tokens": 725,
+          "total_tokens": 1754
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1147,
+          "completion_tokens": 480,
+          "total_tokens": 1627
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_136",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 44.00264549255371,
+      "passed_assertions": 11,
+      "total_assertions": 11,
+      "quality_score": 0.915,
+      "llm_calls": 4,
+      "total_tokens": 5900,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 509,
+          "completion_tokens": 523,
+          "total_tokens": 1032
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 456,
+          "completion_tokens": 410,
+          "total_tokens": 866
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1027,
+          "completion_tokens": 1166,
+          "total_tokens": 2193
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1366,
+          "completion_tokens": 443,
+          "total_tokens": 1809
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_137",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 53.47694182395935,
+      "passed_assertions": 8,
+      "total_assertions": 8,
+      "quality_score": 0.776,
+      "llm_calls": 4,
+      "total_tokens": 8060,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 508,
+          "completion_tokens": 592,
+          "total_tokens": 1100
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 553,
+          "completion_tokens": 556,
+          "total_tokens": 1109
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1164,
+          "completion_tokens": 1808,
+          "total_tokens": 2972
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1925,
+          "completion_tokens": 954,
+          "total_tokens": 2879
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_138",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 43.55484962463379,
+      "passed_assertions": 8,
+      "total_assertions": 8,
+      "quality_score": 0.918,
+      "llm_calls": 4,
+      "total_tokens": 5780,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 498,
+          "completion_tokens": 388,
+          "total_tokens": 886
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 383,
+          "completion_tokens": 398,
+          "total_tokens": 781
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 956,
+          "completion_tokens": 1054,
+          "total_tokens": 2010
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1398,
+          "completion_tokens": 705,
+          "total_tokens": 2103
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_139",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 53.88934850692749,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.828,
+      "llm_calls": 4,
+      "total_tokens": 7078,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 497,
+          "completion_tokens": 434,
+          "total_tokens": 931
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 447,
+          "completion_tokens": 507,
+          "total_tokens": 954
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1054,
+          "completion_tokens": 1383,
+          "total_tokens": 2437
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1590,
+          "completion_tokens": 1166,
+          "total_tokens": 2756
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_144",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 51.050347566604614,
+      "passed_assertions": 13,
+      "total_assertions": 13,
+      "quality_score": 0.902,
+      "llm_calls": 4,
+      "total_tokens": 7763,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 522,
+          "completion_tokens": 517,
+          "total_tokens": 1039
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 515,
+          "completion_tokens": 597,
+          "total_tokens": 1112
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1118,
+          "completion_tokens": 1674,
+          "total_tokens": 2792
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1829,
+          "completion_tokens": 991,
+          "total_tokens": 2820
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_149",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 9,
+      "time_seconds": 124.30373167991638,
+      "passed_assertions": 7,
+      "total_assertions": 7,
+      "quality_score": 0.916,
+      "llm_calls": 6,
+      "total_tokens": 11431,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 503,
+          "completion_tokens": 452,
+          "total_tokens": 955
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 426,
+          "completion_tokens": 397,
+          "total_tokens": 823
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1027,
+          "completion_tokens": 1179,
+          "total_tokens": 2206
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1554,
+          "completion_tokens": 553,
+          "total_tokens": 2107
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1447,
+          "completion_tokens": 974,
+          "total_tokens": 2421
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1730,
+          "completion_tokens": 1189,
+          "total_tokens": 2919
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_151",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 9,
+      "time_seconds": 69.44322848320007,
+      "passed_assertions": 7,
+      "total_assertions": 7,
+      "quality_score": 0.9186,
+      "llm_calls": 6,
+      "total_tokens": 9888,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 531,
+          "completion_tokens": 431,
+          "total_tokens": 962
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 420,
+          "completion_tokens": 458,
+          "total_tokens": 878
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 990,
+          "completion_tokens": 885,
+          "total_tokens": 1875
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1177,
+          "completion_tokens": 792,
+          "total_tokens": 1969
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1128,
+          "completion_tokens": 611,
+          "total_tokens": 1739
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1300,
+          "completion_tokens": 1165,
+          "total_tokens": 2465
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_152",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 15,
+      "time_seconds": 156.61736416816711,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.7067,
+      "llm_calls": 11,
+      "total_tokens": 25594,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 507,
+          "completion_tokens": 429,
+          "total_tokens": 936
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 425,
+          "completion_tokens": 436,
+          "total_tokens": 861
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1036,
+          "completion_tokens": 831,
+          "total_tokens": 1867
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1227,
+          "completion_tokens": 600,
+          "total_tokens": 1827
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1154,
+          "completion_tokens": 1377,
+          "total_tokens": 2531
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1836,
+          "completion_tokens": 2048,
+          "total_tokens": 3884
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1836,
+          "completion_tokens": 1081,
+          "total_tokens": 2917
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1181,
+          "completion_tokens": 1283,
+          "total_tokens": 2464
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1822,
+          "completion_tokens": 2048,
+          "total_tokens": 3870
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1038,
+          "completion_tokens": 984,
+          "total_tokens": 2022
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1640,
+          "completion_tokens": 775,
+          "total_tokens": 2415
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_157",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 42.266103982925415,
+      "passed_assertions": 11,
+      "total_assertions": 11,
+      "quality_score": 0.8789,
+      "llm_calls": 4,
+      "total_tokens": 7306,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 502,
+          "completion_tokens": 483,
+          "total_tokens": 985
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 407,
+          "completion_tokens": 340,
+          "total_tokens": 747
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1046,
+          "completion_tokens": 1581,
+          "total_tokens": 2627
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1706,
+          "completion_tokens": 1241,
+          "total_tokens": 2947
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_158",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 16.771714448928833,
+      "passed_assertions": 10,
+      "total_assertions": 10,
+      "quality_score": 0.8987,
+      "llm_calls": 4,
+      "total_tokens": 6054,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 502,
+          "completion_tokens": 478,
+          "total_tokens": 980
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 442,
+          "completion_tokens": 355,
+          "total_tokens": 797
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 949,
+          "completion_tokens": 1202,
+          "total_tokens": 2151
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1397,
+          "completion_tokens": 729,
+          "total_tokens": 2126
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_159",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 71.57773685455322,
+      "passed_assertions": 6,
+      "total_assertions": 6,
+      "quality_score": 0.922,
+      "llm_calls": 4,
+      "total_tokens": 6300,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 508,
+          "completion_tokens": 941,
+          "total_tokens": 1449
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 455,
+          "completion_tokens": 335,
+          "total_tokens": 790
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 980,
+          "completion_tokens": 1171,
+          "total_tokens": 2151
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1453,
+          "completion_tokens": 457,
+          "total_tokens": 1910
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_160",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 12,
+      "time_seconds": 219.61495113372803,
+      "passed_assertions": 3,
+      "total_assertions": 3,
+      "quality_score": 0.8598,
+      "llm_calls": 10,
+      "total_tokens": 32938,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 507,
+          "completion_tokens": 745,
+          "total_tokens": 1252
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 499,
+          "completion_tokens": 650,
+          "total_tokens": 1149
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1281,
+          "completion_tokens": 2048,
+          "total_tokens": 3329
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1281,
+          "completion_tokens": 1906,
+          "total_tokens": 3187
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2271,
+          "completion_tokens": 1022,
+          "total_tokens": 3293
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2075,
+          "completion_tokens": 949,
+          "total_tokens": 3024
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2603,
+          "completion_tokens": 2048,
+          "total_tokens": 4651
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2603,
+          "completion_tokens": 1959,
+          "total_tokens": 4562
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2214,
+          "completion_tokens": 1474,
+          "total_tokens": 3688
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2903,
+          "completion_tokens": 1900,
+          "total_tokens": 4803
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_162",
+      "difficulty": "Easy",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 51.60890603065491,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.988,
+      "llm_calls": 4,
+      "total_tokens": 6040,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 482,
+          "completion_tokens": 472,
+          "total_tokens": 954
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 374,
+          "completion_tokens": 668,
+          "total_tokens": 1042
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 912,
+          "completion_tokens": 1295,
+          "total_tokens": 2207
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1312,
+          "completion_tokens": 525,
+          "total_tokens": 1837
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_163",
+      "difficulty": "Easy",
+      "passed": false,
+      "steps": 15,
+      "time_seconds": 295.8976881504059,
+      "passed_assertions": 1,
+      "total_assertions": 4,
+      "quality_score": 0.916,
+      "llm_calls": 12,
+      "total_tokens": 35912,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 503,
+          "completion_tokens": 469,
+          "total_tokens": 972
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 402,
+          "completion_tokens": 363,
+          "total_tokens": 765
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1054,
+          "completion_tokens": 1210,
+          "total_tokens": 2264
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1569,
+          "completion_tokens": 730,
+          "total_tokens": 2299
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1404,
+          "completion_tokens": 1786,
+          "total_tokens": 3190
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2284,
+          "completion_tokens": 1966,
+          "total_tokens": 4250
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1418,
+          "completion_tokens": 2048,
+          "total_tokens": 3466
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1657,
+          "completion_tokens": 2048,
+          "total_tokens": 3705
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1657,
+          "completion_tokens": 2048,
+          "total_tokens": 3705
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1657,
+          "completion_tokens": 2048,
+          "total_tokens": 3705
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1552,
+          "completion_tokens": 1595,
+          "total_tokens": 3147
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2396,
+          "completion_tokens": 2048,
+          "total_tokens": 4444
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_140",
+      "difficulty": "Hard",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 51.504862785339355,
+      "passed_assertions": 5,
+      "total_assertions": 5,
+      "quality_score": 0.916,
+      "llm_calls": 4,
+      "total_tokens": 6154,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 495,
+          "completion_tokens": 451,
+          "total_tokens": 946
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 428,
+          "completion_tokens": 497,
+          "total_tokens": 925
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 998,
+          "completion_tokens": 1191,
+          "total_tokens": 2189
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1495,
+          "completion_tokens": 599,
+          "total_tokens": 2094
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_147",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 54.06331706047058,
+      "passed_assertions": 4,
+      "total_assertions": 4,
+      "quality_score": 0.81,
+      "llm_calls": 4,
+      "total_tokens": 7824,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 545,
+          "completion_tokens": 475,
+          "total_tokens": 1020
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 478,
+          "completion_tokens": 507,
+          "total_tokens": 985
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1009,
+          "completion_tokens": 1648,
+          "total_tokens": 2657
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1592,
+          "completion_tokens": 1570,
+          "total_tokens": 3162
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_148",
+      "difficulty": "Medium",
+      "passed": false,
+      "steps": 15,
+      "time_seconds": 181.04427981376648,
+      "passed_assertions": 5,
+      "total_assertions": 7,
+      "quality_score": 0.9167,
+      "llm_calls": 10,
+      "total_tokens": 27363,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 507,
+          "completion_tokens": 500,
+          "total_tokens": 1007
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 459,
+          "completion_tokens": 409,
+          "total_tokens": 868
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1169,
+          "completion_tokens": 968,
+          "total_tokens": 2137
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1392,
+          "completion_tokens": 841,
+          "total_tokens": 2233
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1322,
+          "completion_tokens": 2048,
+          "total_tokens": 3370
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 2652,
+          "completion_tokens": 1245,
+          "total_tokens": 3897
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1508,
+          "completion_tokens": 2048,
+          "total_tokens": 3556
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1709,
+          "completion_tokens": 2048,
+          "total_tokens": 3757
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 831,
+          "completion_tokens": 2048,
+          "total_tokens": 2879
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1726,
+          "completion_tokens": 1933,
+          "total_tokens": 3659
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent",
+        "ErrorAnalysisAgent",
+        "SelfRepairAgent",
+        "TestingAgent"
+      ]
+    },
+    {
+      "id": "HumanEval_150",
+      "difficulty": "Medium",
+      "passed": true,
+      "steps": 6,
+      "time_seconds": 47.82044219970703,
+      "passed_assertions": 10,
+      "total_assertions": 10,
+      "quality_score": 0.9092,
+      "llm_calls": 4,
+      "total_tokens": 6381,
+      "models_used": [
+        "openai/gpt-oss-120b"
+      ],
+      "call_models": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 499,
+          "completion_tokens": 481,
+          "total_tokens": 980
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 459,
+          "completion_tokens": 501,
+          "total_tokens": 960
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 993,
+          "completion_tokens": 1200,
+          "total_tokens": 2193
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "prompt_tokens": 1520,
+          "completion_tokens": 728,
+          "total_tokens": 2248
+        }
+      ],
+      "actions": [
+        "RequirementAnalyzer",
+        "PlanningAgent",
+        "RetrievalAgent",
+        "CodingAgent",
+        "ReviewAgent",
+        "TestingAgent"
+      ]
+    }
+  ],
+  "rl_records": []
+}

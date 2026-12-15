@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rangoli Dataset Metadata Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "filename",
+      "category",
+      "pattern_description",
+      "symmetry_type",
+      "dot_grid",
+      "source_url",
+      "license"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "filename": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "dot_based_muggu",
+          "floral_rangoli",
+          "sikku_kambi_kolam",
+          "geometric_symmetrical"
+        ]
+      },
+      "pattern_description": {
+        "type": "string",
+        "minLength": 15
+      },
+      "symmetry_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "dot_grid": {
+        "type": "object",
+        "required": ["applicable"],
+        "properties": {
+          "applicable": { "type": "boolean" },
+          "layout": {
+            "type": ["string", "null"],
+            "enum": ["rectangular", "square", "diamond", "circular", "hexagonal", null]
+          },
+          "dimensions": { "type": ["string", "null"] }
+        }
+      },
+      "motifs": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "suggested_renderer": {
+        "type": "string",
+        "enum": ["matplotlib", "turtle"]
+      },
+      "palette": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "construction_steps": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "source_url": {
+        "type": "string",
+        "minLength": 1
+      },
+      "license": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

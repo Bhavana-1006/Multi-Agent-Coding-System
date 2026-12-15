@@ -1,0 +1,2627 @@
+[
+  {
+    "id": "rangoli_001",
+    "filename": "real_001_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Mandala Rangoli created during Diwali",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mandala_Rangoli.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_002",
+    "filename": "real_002_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "A Beautiful Rangoli - Captured By Sreeram Kalyanasundaram (சிறீராம் கல்யாணசுந்தரம்) At Karur Marriage - This is a featured picture on the Tamil language Wikipedia (இன்றைய சிறப்புப் படம்) and is considered one of the finest images.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Beautiful_Rangoli.jpg",
+    "license": "CC0"
+  },
+  {
+    "id": "rangoli_003",
+    "filename": "real_003_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Rangoli is a mandala art, made using colors in India during the festival of Diwali. Rangoli represents lotus flower, which is symbol of prosperity and wealth. Indians make Rangoli to welcome Laxmi, goddess of wealth. Diwali is the last day",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rangoli_and_Diya.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_004",
+    "filename": "real_004_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Rangoli is a vibrant and intricate art form originating from India, where patterns are created on the ground using materials like colored rice, flower petals, and sand. This traditional practice is not only a means of artistic expression bu",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rangoli_decoration.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_005",
+    "filename": "real_005_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Unconventional, Creative Rangoli Pookalam\nFruit, Leaves, Food and Flowers Mandala\nFloor art with bangles, banana, food, and mehndi cones. Rangoli are used to mark/celebrate festive occasions\n\nTamil Nadu, India December 2013",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fruit_Rangoli_Pookalam_Floor_Art_Tamil_Nadu_India_December_2013.jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "id": "rangoli_006",
+    "filename": "real_006_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "கோலம். சேலம், மாவட்டம், தமிழ் நாடு, இந்திய ஒன்றியம்.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:%22Salem_Kolam%22.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "rangoli_007",
+    "filename": "real_007_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "கோலம். சேலம், மாவட்டம், தமிழ் நாடு, இந்திய ஒன்றியம்.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:%22Salem_Kolam1%22.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "rangoli_008",
+    "filename": "real_008_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real photographed traditional dot based muggu design: kolam.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:%22kolam.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_009",
+    "filename": "real_009_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "A Pongal (Folk festival of Tamil's) Kolam",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:%27Pongal_Kolam%27.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_010",
+    "filename": "real_010_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Taken at around Deepavali.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:1_Utama_2019_Kolam_1.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_011",
+    "filename": "real_011_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Taken at around Deepavali.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:1_Utama_2019_Kolam_2.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_012",
+    "filename": "real_012_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Pongal festival is celebrated in South India, particularly by the Tamil community around mid January every year.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:2019_kolam_decoration_for_Pongal_festival,_South_India.jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "id": "rangoli_013",
+    "filename": "real_013_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "This media file was uploaded as a part of the TamilWiki Media Contest.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Cow_in_Pongal_Kolam.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "rangoli_014",
+    "filename": "real_014_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "This media file was uploaded as a part of the TamilWiki Media Contest.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_depiction_of_marble_Kolam_1.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "rangoli_015",
+    "filename": "real_015_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "A floral line (Kolam) of Tamil Nadu, India.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_floral_line(Kolam).jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "rangoli_016",
+    "filename": "real_016_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Deepavali rangoli at the Concorde Hotel, Kuala Lumpur.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:2012-11-10_Kuala_Lumpur_01.JPG",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_017",
+    "filename": "real_017_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Deepavali rangoli at Berjaya Times Square, Kuala Lumpur.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:2012-11-11_Kuala_Lumpur_42.JPG",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_018",
+    "filename": "real_018_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real photographed traditional geometric symmetrical design: 2018 Dipawali in Biratnagar.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:2018_Dipawali_in_Biratnagar.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_019",
+    "filename": "real_019_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real photographed traditional dot based muggu design: 32 Dots Rangoli.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:32_Dots_Rangoli.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_020",
+    "filename": "real_020_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "A vibrant rangoli celebrating the Pongal festival, featuring traditional motifs like the overflowing pot, bullocks, sugarcane, and the sun.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Harvest_of_Colors.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_021",
+    "filename": "real_021_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "(C) Subharnab Majumdar 2008",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_chat_by_the_Rangoli_and_Lights_(2982980467).jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "id": "rangoli_022",
+    "filename": "real_022_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real photographed traditional geometric symmetrical design: A picture of Diwali rangoli.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_picture_of_Diwali_rangoli.jpg",
+    "license": "CC0"
+  },
+  {
+    "id": "rangoli_023",
+    "filename": "real_023_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "This art of Nepalese Women",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Art_of_Nepal.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_024",
+    "filename": "real_024_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "This media has been taken in the country: India",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Art_that_signifies_happiness,_a_Rangoli.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_025",
+    "filename": "real_025_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real photographed traditional geometric symmetrical design: Beautiful Rangoli.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beautiful_Rangoli.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_026",
+    "filename": "real_026_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "beautiful rangoli decoration for diwali 2023 in tezpur university",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beautiful_rangoli_decoration_in_tezpur_university.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_027",
+    "filename": "real_027_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "So beautiful rangoli and it remains for only one day",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beautiful_rangoli_with_white_border.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_028",
+    "filename": "real_028_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real photographed traditional geometric symmetrical design: Beautiful rangoli.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beautiful_rangoli.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "rangoli_029",
+    "filename": "real_029_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real photographed traditional geometric symmetrical design: Chalk (5580950173).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "traditional"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chalk_(5580950173).jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "id": "rangoli_030",
+    "filename": "real_030_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (10).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2810%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_031",
+    "filename": "real_031_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (101).jpg, 736x769).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28101%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_032",
+    "filename": "real_032_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (104).jpg, 736x683).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28104%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_033",
+    "filename": "real_033_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (106).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28106%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_034",
+    "filename": "real_034_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (107).jpg, 728x632).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28107%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_035",
+    "filename": "real_035_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (109).jpg, 728x771).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28109%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_036",
+    "filename": "real_036_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (11).jpg, 632x640).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2811%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_037",
+    "filename": "real_037_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (111).jpg, 736x583).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28111%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_038",
+    "filename": "real_038_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (114).jpg, 696x757).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28114%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_039",
+    "filename": "real_039_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (115).jpg, 736x981).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%28115%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_040",
+    "filename": "real_040_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (12).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2812%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_041",
+    "filename": "real_041_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (15).jpg, 564x544).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2815%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_042",
+    "filename": "real_042_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (17).jpg, 608x608).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2817%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_043",
+    "filename": "real_043_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (18).jpg, 728x971).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2818%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_044",
+    "filename": "real_044_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (20).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2820%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_045",
+    "filename": "real_045_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (22).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2822%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_046",
+    "filename": "real_046_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (23).jpg, 712x655).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2823%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_047",
+    "filename": "real_047_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (25).jpg, 623x800).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2825%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_048",
+    "filename": "real_048_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (26).jpg, 736x835).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2826%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_049",
+    "filename": "real_049_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (27).jpg, 736x917).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2827%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_050",
+    "filename": "real_050_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (28).jpg, 735x576).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2828%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_051",
+    "filename": "real_051_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (29).jpg, 736x912).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2829%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_052",
+    "filename": "real_052_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (30).jpg, 736x792).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2830%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_053",
+    "filename": "real_053_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (32).jpg, 724x726).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2832%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_054",
+    "filename": "real_054_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (33).jpg, 736x981).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2833%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_055",
+    "filename": "real_055_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (34).jpg, 736x981).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2834%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_056",
+    "filename": "real_056_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (35).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2835%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_057",
+    "filename": "real_057_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (37).jpg, 540x960).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2837%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_058",
+    "filename": "real_058_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (38).jpg, 736x717).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2838%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_059",
+    "filename": "real_059_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (39).jpg, 720x1188).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2839%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_060",
+    "filename": "real_060_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (40).jpg, 720x1280).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2840%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_061",
+    "filename": "real_061_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (41).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2841%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_062",
+    "filename": "real_062_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (43).jpg, 736x758).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2843%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_063",
+    "filename": "real_063_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (44).jpg, 736x981).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2844%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_064",
+    "filename": "real_064_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (45).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2845%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_065",
+    "filename": "real_065_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (46).jpg, 736x727).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2846%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_066",
+    "filename": "real_066_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (47).jpg, 736x1039).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2847%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_067",
+    "filename": "real_067_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (48).jpg, 736x712).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2848%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_068",
+    "filename": "real_068_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (49).jpg, 720x908).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2849%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_069",
+    "filename": "real_069_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (50).jpg, 540x960).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2850%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_070",
+    "filename": "real_070_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (51).jpg, 720x746).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2851%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_071",
+    "filename": "real_071_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (52).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2852%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_072",
+    "filename": "real_072_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (53).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2853%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_073",
+    "filename": "real_073_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (54).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2854%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_074",
+    "filename": "real_074_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (55).jpg, 600x765).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2855%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_075",
+    "filename": "real_075_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (56).jpg, 736x920).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2856%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_076",
+    "filename": "real_076_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (57).jpg, 735x689).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2857%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_077",
+    "filename": "real_077_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (59).jpg, 540x960).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2859%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_078",
+    "filename": "real_078_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (61).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2861%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_079",
+    "filename": "real_079_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (64).jpg, 736x731).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2864%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_080",
+    "filename": "real_080_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (65).jpg, 736x787).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2865%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_081",
+    "filename": "real_081_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (68).jpg, 736x584).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2868%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_082",
+    "filename": "real_082_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (69).jpg, 736x1646).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2869%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_083",
+    "filename": "real_083_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (70).jpg, 612x630).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2870%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_084",
+    "filename": "real_084_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (71).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2871%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_085",
+    "filename": "real_085_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (72).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2872%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_086",
+    "filename": "real_086_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (73).jpg, 736x981).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2873%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_087",
+    "filename": "real_087_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (74).jpg, 736x821).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2874%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_088",
+    "filename": "real_088_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (75).jpg, 736x736).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2875%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_089",
+    "filename": "real_089_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (76).jpg, 726x748).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2876%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_090",
+    "filename": "real_090_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (77).jpg, 736x720).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2877%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_091",
+    "filename": "real_091_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (81).jpg, 736x981).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2881%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_092",
+    "filename": "real_092_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (82).jpg, 736x822).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2882%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_093",
+    "filename": "real_093_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (83).jpg, 736x981).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2883%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_094",
+    "filename": "real_094_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (84).jpg, 736x981).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2884%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_095",
+    "filename": "real_095_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (85).jpg, 736x568).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2885%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_096",
+    "filename": "real_096_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (86).jpg, 736x981).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2886%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_097",
+    "filename": "real_097_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (87).jpg, 736x705).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2887%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_098",
+    "filename": "real_098_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (88).jpg, 736x837).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2888%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_099",
+    "filename": "real_099_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (89).jpg, 707x716).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2889%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_100",
+    "filename": "real_100_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (90).jpg, 546x585).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2890%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_101",
+    "filename": "real_101_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (91).jpg, 736x736).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2891%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_102",
+    "filename": "real_102_floral.jpg",
+    "category": "floral_rangoli",
+    "pattern_description": "Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (92).jpg, 736x712).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "floral",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2892%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_103",
+    "filename": "real_103_sikku.jpg",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (94).jpg, 736x526).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "sikku",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2894%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_104",
+    "filename": "real_104_geometric.jpg",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (97).jpg, 532x610).",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": null,
+      "dimensions": null
+    },
+    "motifs": [
+      "geometric",
+      "rangoli"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2897%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  },
+  {
+    "id": "rangoli_105",
+    "filename": "real_105_dot.jpg",
+    "category": "dot_based_muggu",
+    "pattern_description": "Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (98).jpg, 736x1308).",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "custom"
+    },
+    "motifs": [
+      "dot",
+      "rangoli"
+    ],
+    "suggested_renderer": "turtle",
+    "palette": [
+      "white",
+      "maroon",
+      "blue",
+      "yellow"
+    ],
+    "source_url": "https://raw.githubusercontent.com/thynash/Rangify/main/data/Rangoli%20%2898%29.jpg",
+    "license": "Unspecified (thynash/Rangify - verify before publication)"
+  }
+]

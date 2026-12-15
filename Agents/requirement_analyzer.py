@@ -3,6 +3,10 @@ import re
 from typing import Any, Dict, List, Optional
 
 from Agents.base_agent import BaseAgent
+from execution.rangoli_generator import (
+    is_rangoli_requirement,
+    parse_rangoli_constraints,
+)
 from llm.client import generate_json
 from schemas.state import ProjectState, RequirementSpec
 
@@ -186,6 +190,83 @@ class RequirementAnalyzerAgent(BaseAgent):
         spec = parse_structured_requirement(state.raw_requirement)
         if spec is not None:
             self.log("Deterministically parsed structured requirement via AST/regex.")
+        elif is_rangoli_requirement(state.raw_requirement):
+            rc = parse_rangoli_constraints(state.raw_requirement)
+            state.rangoli_design = rc
+            rows, cols = rc["rows"], rc["cols"]
+            category = rc["category"] or "dot_based_muggu"
+            motif = rc.get("primary_motif") or category
+            category_labels = {
+                "dot_based_muggu": f"dot-based Indian Muggu (pulli kolam) around an exact {rows}x{cols} dot grid",
+                "floral_rangoli": f"radial multi-ring floral Rangoli featuring {motif} motifs",
+                "sikku_kambi_kolam": f"continuous interlaced Sikku/Kambi Kolam weaving rounded loops around a {rows}x{cols} pulli lattice",
+                "geometric_symmetrical": "precision sacred-geometry symmetrical Rangoli with nested polygons and star facets",
+            }
+            inputs = [
+                f"category: str = '{category}'",
+                f"primary_motif: str = '{motif}'",
+                f"shape: str = '{rc.get('shape', 'circle')}'",
+                f"layers: int = {rc.get('layers', 3)}",
+                f"rows: int = {rows}",
+                f"cols: int = {cols}",
+            ]
+            if rc.get("is_chukkala_muggu"):
+                inputs.extend([
+                    f"dot_arrangement: str = '{rc.get('dot_arrangement')}'",
+                    f"dot_row_counts: list[int] = {rc.get('dot_row_counts')}",
+                    f"muggu_pattern: str = '{rc.get('muggu_pattern')}'",
+                    f"line_style: str = '{rc.get('line_style')}'",
+                    f"continuous_loop: bool = {bool(rc.get('continuous_loop'))}",
+                ])
+            if rc["petal_count"] is not None:
+                inputs.append(f"petal_count: int = {rc['petal_count']}")
+            if rc.get("distinct_petal_colors"):
+                inputs.append("distinct_petal_colors: bool = True")
+            if rc["symmetry_label"]:
+                inputs.append(f"symmetry: str = '{rc['symmetry_label']}'")
+            if rc["layout"]:
+                inputs.append(f"layout: str = '{rc['layout']}'")
+            if rc["colors"]:
+                inputs.append(f"colors: list[str] = {rc['colors']}")
+            if rc.get("decorations"):
+                inputs.append(f"decorations: list[str] = {rc['decorations']}")
+
+            constraints = [
+                f"Match requested Rangoli motif '{motif}' (category: {category}, shape: {rc.get('shape', 'circle')}).",
+                "Ensure clean symmetry and vibrant colors honoring any user-specified palette, petal count, or distinct multicolor request.",
+                "Render actual visual graphics with Matplotlib/NumPy/Turtle and save as PNG; do NOT merely print dots in the terminal.",
+            ]
+            if rc.get("is_chukkala_muggu"):
+                constraints.insert(
+                    0,
+                    f"Use authentic Chukkala Muggu dot arrangement '{rc.get('dot_arrangement')}' "
+                    f"with exact row counts {rc.get('dot_row_counts')} and pattern '{rc.get('muggu_pattern')}'.",
+                )
+            if category == "dot_based_muggu":
+                constraints.insert(0, f"Use the exact {rows} rows x {cols} columns dot grid as reference points.")
+            elif category == "sikku_kambi_kolam":
+                constraints.insert(0, "Weave smooth rounded loops and crossovers around the pulli dot lattice.")
+            if rc.get("distinct_petal_colors"):
+                constraints.append("Each petal must have a distinctly different visible color.")
+
+            self.log(f"Detected rangoli request: motif={motif}, category={category}, grid={rows}x{cols}.")
+            spec = RequirementSpec(
+                summary=(
+                    f"Render a symmetrical, colorful {category_labels[category]} ({rc.get('display_title', motif)}) using Matplotlib."
+                ),
+                inputs=inputs,
+                outputs=[
+                    "visual_png: Rendered high-resolution PNG Rangoli image",
+                    "visual_svg: Rendered vector SVG Rangoli preview",
+                ],
+                constraints=constraints,
+                edge_cases=[
+                    "Rectangular (rows != cols) as well as square dot grids must remain symmetrically centered.",
+                    "Avoid desktop GUI windows or blocked system imports; end with plt.show() or turtle.done().",
+                    "Image must not be blank and must satisfy visual validation checks.",
+                ],
+                target_language="python",
+            )
         else:
             prompt = f"""Analyze the following software requirement and extract structured technical specifications:
 Requirement:

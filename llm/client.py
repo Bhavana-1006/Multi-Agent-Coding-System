@@ -345,6 +345,7 @@ class LLMClient:
                 max_generic_attempts = max(max_retries + 1, 5)
                 rate_limit_attempts = 0
                 max_rate_limit_attempts = 10
+                retry_reasoning_effort = None
                 while attempt < max_generic_attempts and rate_limit_attempts < max_rate_limit_attempts:
                     if self.is_model_tpd_exhausted(chosen_model):
                         quota_exhausted = True
@@ -355,14 +356,18 @@ class LLMClient:
                         if system_prompt:
                             messages.append({"role": "system", "content": system_prompt})
                         messages.append({"role": "user", "content": prompt})
-                        
-                        resp = self.groq_client.chat.completions.create(
+
+                        create_kwargs = dict(
                             model=chosen_model,
                             messages=messages,
                             temperature=temperature,
                             max_tokens=safe_tokens,
                             timeout=groq_timeout,
                         )
+                        if retry_reasoning_effort and "gpt-oss" in chosen_model.lower():
+                            create_kwargs["reasoning_effort"] = retry_reasoning_effort
+
+                        resp = self.groq_client.chat.completions.create(**create_kwargs)
                         req_dur = time.monotonic() - req_start
                         content = resp.choices[0].message.content or ""
                         clean_res = self._clean_output(content)
@@ -390,6 +395,14 @@ class LLMClient:
                                     model=chosen_model
                                 )
                             return clean_res
+                        finish_reason = getattr(resp.choices[0], "finish_reason", None)
+                        print(
+                            f"[Groq Empty Response attempt {attempt+1}/{max_generic_attempts} | "
+                            f"model={chosen_model} | finish_reason={finish_reason} | "
+                            f"prompt_tokens={p_toks} | completion_tokens={c_toks} | safe_tokens={safe_tokens}]"
+                        )
+                        if finish_reason == "length" and "gpt-oss" in chosen_model.lower():
+                            retry_reasoning_effort = "low"
                         attempt += 1
                     except Exception as e:
                         req_dur = time.monotonic() - req_start

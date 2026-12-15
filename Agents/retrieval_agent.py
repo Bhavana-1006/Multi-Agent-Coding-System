@@ -1,5 +1,14 @@
 from typing import Optional
 from Agents.base_agent import BaseAgent
+from execution.rangoli_generator import (
+    is_rangoli_requirement,
+    parse_rangoli_constraints,
+)
+from retrieval.rangoli_store import (
+    RangoliVectorStore,
+    format_blueprints_for_prompt,
+    rangoli_store,
+)
 from schemas.state import ProjectState
 from retrieval.vector_store import VectorStore, vector_store
 
@@ -11,18 +20,24 @@ class RetrievalAgent(BaseAgent):
     with zero external LLM cost.
     """
 
-    def __init__(self, store: Optional[VectorStore] = None):
+    def __init__(
+        self,
+        store: Optional[VectorStore] = None,
+        rangoli_vector_store: Optional[RangoliVectorStore] = None,
+    ):
         """
         Initialize the RetrievalAgent.
 
         Args:
             store: Optional VectorStore instance. Defaults to the global vector_store.
+            rangoli_vector_store: Optional RangoliVectorStore instance for Rangoli prompts.
         """
         super().__init__(
             name="RetrievalAgent",
             description="Retrieves relevant documentation, library specs, algorithms, and coding patterns."
         )
         self.vector_store = store if store is not None else vector_store
+        self.rangoli_store = rangoli_vector_store if rangoli_vector_store is not None else rangoli_store
 
     def run(self, state: ProjectState) -> ProjectState:
         """
@@ -43,6 +58,36 @@ class RetrievalAgent(BaseAgent):
         query = state.raw_requirement.strip()
         if state.structured_requirement and state.structured_requirement.summary:
             query = f"{query} {state.structured_requirement.summary.strip()}"
+
+        # Route Rangoli prompts to the dedicated Rangoli FAISS blueprint store (0 LLM cost)
+        if is_rangoli_requirement(state.raw_requirement):
+            rc = parse_rangoli_constraints(state.raw_requirement)
+            category = rc["category"]
+            layout = rc["layout"]
+            offset = rc["variant"] % 10
+            blueprints = self.rangoli_store.search(
+                query=query,
+                top_k=3,
+                category=category,
+                layout=layout,
+                diversity_offset=offset,
+            )
+            if not blueprints and layout:
+                blueprints = self.rangoli_store.search(
+                    query=query,
+                    top_k=3,
+                    category=category,
+                    diversity_offset=offset,
+                )
+            if blueprints:
+                state.retrieved_context = format_blueprints_for_prompt(blueprints)
+                state.action_history.append(self.name)
+                state.step_count += 1
+                self.log(
+                    f"Retrieved {len(blueprints)} Rangoli reference blueprints "
+                    f"(category={category}) via local FAISS search."
+                )
+                return state
 
         # Retrieve matching documents from vector store
         retrieved_docs = self.vector_store.search(query, top_k=3)

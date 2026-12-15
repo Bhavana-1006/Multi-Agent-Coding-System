@@ -44,6 +44,10 @@ class ProjectState(BaseModel):
     review_feedback: Optional[ReviewResult] = None
     test_code: Optional[str] = None
     test_result: Optional[TestExecutionResult] = None
+    visual_svg: Optional[str] = None
+    visual_png_path: Optional[str] = None
+    visual_validation: Optional[Dict[str, Any]] = None
+    rangoli_design: Optional[Dict[str, Any]] = None
     error_analysis: Optional[str] = None
     difficulty: str = "Medium"
     repair_attempt_count: int = 0

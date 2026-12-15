@@ -2,6 +2,10 @@ import json
 import re
 from typing import List
 from Agents.base_agent import BaseAgent
+from execution.rangoli_generator import (
+    is_rangoli_requirement,
+    parse_rangoli_constraints,
+)
 from execution.visual_sandbox import is_visual_or_standalone_requirement
 from schemas.state import ProjectState
 from llm.client import generate
@@ -25,7 +29,46 @@ class PlanningAgent(BaseAgent):
             req_context += f"\nEdge Cases: {state.structured_requirement.edge_cases}"
             
         visual_note = ""
-        if is_visual_or_standalone_requirement(state.raw_requirement):
+        if is_rangoli_requirement(state.raw_requirement):
+            rc = state.rangoli_design or parse_rangoli_constraints(state.raw_requirement)
+            state.rangoli_design = rc
+            rows, cols = rc["rows"], rc["cols"]
+            category = rc["category"] or "dot_based_muggu"
+            motif = rc.get("primary_motif") or category
+            decor = ", ".join(rc.get("decorations") or []) or "traditional border accents"
+            color_note = (
+                "distinct multicolor palette for every petal"
+                if rc.get("distinct_petal_colors")
+                else (", ".join(rc.get("color_names") or []) or "vibrant traditional colors")
+            )
+            motif_plans = {
+                "chukkala_muggu": (
+                    f"compute exact centered dot coordinates for {rc.get('dot_arrangement')} arrangement "
+                    f"(row counts={rc.get('dot_row_counts')}), generate authentic '{rc.get('muggu_pattern')}' "
+                    f"connecting paths using {rc.get('line_style')} geometry "
+                    f"({'continuous closed kambi loops' if rc.get('continuous_loop') else 'symmetrical dot-anchored lines/curves'}), "
+                    "overlay crisp pulli reference dots, and validate path connectivity and non-blank PNG output"
+                ),
+                "peacock": f"compose an ornate peacock body, crested neck/head, beak, eye, and detailed fanned tail feathers with ocelli eye-spots, framed by a floral mandala base and {decor}",
+                "butterfly": f"draw symmetrical layered forewings and hindwings with {color_note}, wing veins, jewel spots, segmented body, curled antennae, and {decor}",
+                "heart": f"construct a smooth parametric heart frame with concentric inner heart layers, beaded scalloped border along the heart contour, interior floral rosettes, and {decor}",
+                "diwali": f"layer an outer marigold garland, concentric flower/lotus petals, {rc.get('diya_count', 8)} glowing terracotta diyas with multi-layered flames and radial glow halos, and sparkling stars",
+                "lotus": f"draw an outer scalloped bead rim, green outer sepals, and {rc.get('layers', 3)} concentric rings of {rc.get('petal_count', 12)} pointed symmetrical lotus petals with shaded veins and glowing core",
+                "flower": f"layer {rc.get('layers', 3)} concentric rings of {rc.get('petal_count', 8)} smooth petals using {color_note}, outer leaves, beaded border, and radiant center core",
+                "dot_grid_muggu": f"create the exact centered {rows}x{cols} pulli dot grid, draw symmetrical outer scalloped border and corner accents, weave diagonal/orthogonal connectors and cell diamonds",
+                "sikku_kolam": f"place the pulli dot lattice ({rows}x{cols} or diamond layout), draw smooth interlaced kambi/sikku figure-eight loops weaving around dots with crossover depth strokes",
+                "geometric": f"draw an outer enclosing ring with radial tick marks, construct nested rotated polygons and star polygons matching {rc.get('symmetry_label') or 'rotational symmetry'}, fill radial facets and vertex jewels",
+                "spiral": f"draw {rc.get('symmetry_folds') or 8} symmetrical radiating logarithmic spirals layered with nested floral mandala petals and decorative border",
+                "mandala": f"compose {rc.get('layers', 3)} concentric radial mandala rings combining spirals, petals, and {decor}",
+            }
+            plan_desc = motif_plans.get(motif, motif_plans["flower"])
+            visual_note = (
+                f"\nNote: This is an AI-based Rangoli visual drawing task "
+                f"(motif: `{motif}`, category: `{category}`, shape: `{rc.get('shape', 'circle')}`). "
+                f"Plan 4-6 concise steps to {plan_desc}, and render with Matplotlib `plt.show()` "
+                "(never print ASCII dots in the terminal)."
+            )
+        elif is_visual_or_standalone_requirement(state.raw_requirement):
             visual_note = (
                 "\nNote: This is a standalone/visual browser task. Keep the plan simple (3-5 steps): "
                 "implement the logic and print the output via `print(...)` (or `<svg>...</svg>` / `turtle.done()` / `plt.show()` for anything visual/graphical/simulated) "

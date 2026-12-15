@@ -1,0 +1,502 @@
+[
+  {
+    "title": "muggu_001",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_001\nCategory: dot_based_muggu\nDescription: Symmetrical 3x3 square dot-based Muggu featuring wave connectors, a scallop border, and a 4-petal center medallion.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=3x3\nMotifs: wave, scallop, 4_petal_medallion, pulli_dots\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 3x3 square pulli dot grid.\n- Draw the outer scallop border around the grid perimeter.\n- Fill interior cells using wave motifs and add a 4-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_002",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_002\nCategory: dot_based_muggu\nDescription: Symmetrical 3x5 rectangular dot-based Muggu featuring wave connectors, a frame border, and a 6-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=3x5\nMotifs: wave, frame, 6_petal_medallion, pulli_dots\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 3x5 rectangular pulli dot grid.\n- Draw the outer frame border around the grid perimeter.\n- Fill interior cells using wave motifs and add a 6-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_003",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_003\nCategory: dot_based_muggu\nDescription: Symmetrical 3x7 diamond dot-based Muggu featuring diamond cell connectors, a diamond fringe border, and a 8-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=diamond, dimensions=3x7\nMotifs: diamond_cell, diamond_fringe, 8_petal_medallion, pulli_dots\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 3x7 diamond pulli dot grid.\n- Draw the outer diamond fringe border around the grid perimeter.\n- Fill interior cells using diamond cell motifs and add a 8-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_004",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_004\nCategory: dot_based_muggu\nDescription: Symmetrical 4x4 square dot-based Muggu featuring diamond cell connectors, a beads border, and a 10-petal center medallion.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=4x4\nMotifs: diamond_cell, beads, 10_petal_medallion, pulli_dots\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 4x4 square pulli dot grid.\n- Draw the outer beads border around the grid perimeter.\n- Fill interior cells using diamond cell motifs and add a 10-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_005",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_005\nCategory: dot_based_muggu\nDescription: Symmetrical 4x6 rectangular dot-based Muggu featuring cross weave connectors, a petal rim border, and a 12-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=4x6\nMotifs: cross_weave, petal_rim, 12_petal_medallion, pulli_dots\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 4x6 rectangular pulli dot grid.\n- Draw the outer petal rim border around the grid perimeter.\n- Fill interior cells using cross weave motifs and add a 12-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_006",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_006\nCategory: dot_based_muggu\nDescription: Symmetrical 5x5 diamond dot-based Muggu featuring cross weave connectors, a scallop border, and a 4-petal center medallion.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=5x5\nMotifs: cross_weave, scallop, 4_petal_medallion, pulli_dots\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 5x5 diamond pulli dot grid.\n- Draw the outer scallop border around the grid perimeter.\n- Fill interior cells using cross weave motifs and add a 4-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_007",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_007\nCategory: dot_based_muggu\nDescription: Symmetrical 5x7 rectangular dot-based Muggu featuring double arc connectors, a frame border, and a 6-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=5x7\nMotifs: double_arc, frame, 6_petal_medallion, pulli_dots\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 5x7 rectangular pulli dot grid.\n- Draw the outer frame border around the grid perimeter.\n- Fill interior cells using double arc motifs and add a 6-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_008",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_008\nCategory: dot_based_muggu\nDescription: Symmetrical 5x9 rectangular dot-based Muggu featuring double arc connectors, a diamond fringe border, and a 8-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=5x9\nMotifs: double_arc, diamond_fringe, 8_petal_medallion, pulli_dots\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 5x9 rectangular pulli dot grid.\n- Draw the outer diamond fringe border around the grid perimeter.\n- Fill interior cells using double arc motifs and add a 8-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_009",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_009\nCategory: dot_based_muggu\nDescription: Symmetrical 6x6 diamond dot-based Muggu featuring star cell connectors, a beads border, and a 10-petal center medallion.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=6x6\nMotifs: star_cell, beads, 10_petal_medallion, pulli_dots\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 6x6 diamond pulli dot grid.\n- Draw the outer beads border around the grid perimeter.\n- Fill interior cells using star cell motifs and add a 10-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_010",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_010\nCategory: dot_based_muggu\nDescription: Symmetrical 6x8 rectangular dot-based Muggu featuring star cell connectors, a petal rim border, and a 12-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=6x8\nMotifs: star_cell, petal_rim, 12_petal_medallion, pulli_dots\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 6x8 rectangular pulli dot grid.\n- Draw the outer petal rim border around the grid perimeter.\n- Fill interior cells using star cell motifs and add a 12-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_011",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_011\nCategory: dot_based_muggu\nDescription: Symmetrical 7x7 rectangular dot-based Muggu featuring wave connectors, a scallop border, and a 4-petal center medallion.\nSymmetry: 4-fold_rotational\nDot Grid: layout=rectangular, dimensions=7x7\nMotifs: wave, scallop, 4_petal_medallion, pulli_dots\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 7x7 rectangular pulli dot grid.\n- Draw the outer scallop border around the grid perimeter.\n- Fill interior cells using wave motifs and add a 4-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_012",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_012\nCategory: dot_based_muggu\nDescription: Symmetrical 7x5 diamond dot-based Muggu featuring wave connectors, a frame border, and a 6-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=diamond, dimensions=7x5\nMotifs: wave, frame, 6_petal_medallion, pulli_dots\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 7x5 diamond pulli dot grid.\n- Draw the outer frame border around the grid perimeter.\n- Fill interior cells using wave motifs and add a 6-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_013",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_013\nCategory: dot_based_muggu\nDescription: Symmetrical 4x5 rectangular dot-based Muggu featuring diamond cell connectors, a diamond fringe border, and a 8-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=4x5\nMotifs: diamond_cell, diamond_fringe, 8_petal_medallion, pulli_dots\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 4x5 rectangular pulli dot grid.\n- Draw the outer diamond fringe border around the grid perimeter.\n- Fill interior cells using diamond cell motifs and add a 8-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_014",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_014\nCategory: dot_based_muggu\nDescription: Symmetrical 5x3 rectangular dot-based Muggu featuring diamond cell connectors, a beads border, and a 10-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=5x3\nMotifs: diamond_cell, beads, 10_petal_medallion, pulli_dots\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 5x3 rectangular pulli dot grid.\n- Draw the outer beads border around the grid perimeter.\n- Fill interior cells using diamond cell motifs and add a 10-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_015",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_015\nCategory: dot_based_muggu\nDescription: Symmetrical 6x4 diamond dot-based Muggu featuring cross weave connectors, a petal rim border, and a 12-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=diamond, dimensions=6x4\nMotifs: cross_weave, petal_rim, 12_petal_medallion, pulli_dots\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 6x4 diamond pulli dot grid.\n- Draw the outer petal rim border around the grid perimeter.\n- Fill interior cells using cross weave motifs and add a 12-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_016",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_016\nCategory: dot_based_muggu\nDescription: Symmetrical 8x8 square dot-based Muggu featuring cross weave connectors, a scallop border, and a 4-petal center medallion.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=8x8\nMotifs: cross_weave, scallop, 4_petal_medallion, pulli_dots\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 8x8 square pulli dot grid.\n- Draw the outer scallop border around the grid perimeter.\n- Fill interior cells using cross weave motifs and add a 4-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_017",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_017\nCategory: dot_based_muggu\nDescription: Symmetrical 7x9 rectangular dot-based Muggu featuring double arc connectors, a frame border, and a 6-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=7x9\nMotifs: double_arc, frame, 6_petal_medallion, pulli_dots\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 7x9 rectangular pulli dot grid.\n- Draw the outer frame border around the grid perimeter.\n- Fill interior cells using double arc motifs and add a 6-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_018",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_018\nCategory: dot_based_muggu\nDescription: Symmetrical 4x8 diamond dot-based Muggu featuring double arc connectors, a diamond fringe border, and a 8-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=diamond, dimensions=4x8\nMotifs: double_arc, diamond_fringe, 8_petal_medallion, pulli_dots\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 4x8 diamond pulli dot grid.\n- Draw the outer diamond fringe border around the grid perimeter.\n- Fill interior cells using double arc motifs and add a 8-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_019",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_019\nCategory: dot_based_muggu\nDescription: Symmetrical 5x6 rectangular dot-based Muggu featuring star cell connectors, a beads border, and a 10-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=5x6\nMotifs: star_cell, beads, 10_petal_medallion, pulli_dots\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 5x6 rectangular pulli dot grid.\n- Draw the outer beads border around the grid perimeter.\n- Fill interior cells using star cell motifs and add a 10-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_020",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_020\nCategory: dot_based_muggu\nDescription: Symmetrical 6x7 rectangular dot-based Muggu featuring star cell connectors, a petal rim border, and a 12-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=6x7\nMotifs: star_cell, petal_rim, 12_petal_medallion, pulli_dots\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 6x7 rectangular pulli dot grid.\n- Draw the outer petal rim border around the grid perimeter.\n- Fill interior cells using star cell motifs and add a 12-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_021",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_021\nCategory: dot_based_muggu\nDescription: Symmetrical 3x4 diamond dot-based Muggu featuring wave connectors, a scallop border, and a 4-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=diamond, dimensions=3x4\nMotifs: wave, scallop, 4_petal_medallion, pulli_dots\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 3x4 diamond pulli dot grid.\n- Draw the outer scallop border around the grid perimeter.\n- Fill interior cells using wave motifs and add a 4-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_022",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_022\nCategory: dot_based_muggu\nDescription: Symmetrical 7x3 rectangular dot-based Muggu featuring wave connectors, a frame border, and a 6-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=7x3\nMotifs: wave, frame, 6_petal_medallion, pulli_dots\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 7x3 rectangular pulli dot grid.\n- Draw the outer frame border around the grid perimeter.\n- Fill interior cells using wave motifs and add a 6-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_023",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_023\nCategory: dot_based_muggu\nDescription: Symmetrical 8x6 rectangular dot-based Muggu featuring diamond cell connectors, a diamond fringe border, and a 8-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=8x6\nMotifs: diamond_cell, diamond_fringe, 8_petal_medallion, pulli_dots\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 8x6 rectangular pulli dot grid.\n- Draw the outer diamond fringe border around the grid perimeter.\n- Fill interior cells using diamond cell motifs and add a 8-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_024",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_024\nCategory: dot_based_muggu\nDescription: Symmetrical 5x8 diamond dot-based Muggu featuring diamond cell connectors, a beads border, and a 10-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=diamond, dimensions=5x8\nMotifs: diamond_cell, beads, 10_petal_medallion, pulli_dots\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 5x8 diamond pulli dot grid.\n- Draw the outer beads border around the grid perimeter.\n- Fill interior cells using diamond cell motifs and add a 10-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "muggu_025",
+    "category": "dot_based_muggu",
+    "content": "ID: muggu_025\nCategory: dot_based_muggu\nDescription: Symmetrical 9x7 rectangular dot-based Muggu featuring cross weave connectors, a petal rim border, and a 12-petal center medallion.\nSymmetry: bilateral\nDot Grid: layout=rectangular, dimensions=9x7\nMotifs: cross_weave, petal_rim, 12_petal_medallion, pulli_dots\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Create a centered 9x7 rectangular pulli dot grid.\n- Draw the outer petal rim border around the grid perimeter.\n- Fill interior cells using cross weave motifs and add a 12-petal medallion.\n- Overlay crisp pulli dots with halo rings."
+  },
+  {
+    "title": "floral_001",
+    "category": "floral_rangoli",
+    "content": "ID: floral_001\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 6 lotus petals and a sunburst center medallion.\nSymmetry: 6-fold_radial\nMotifs: lotus_petals, 2_layer_mandala, sunburst\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #F4A261, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using lotus petals (6 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "floral_002",
+    "category": "floral_rangoli",
+    "content": "ID: floral_002\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 8 lotus petals and a rosette center medallion.\nSymmetry: 8-fold_radial\nMotifs: lotus_petals, 3_layer_mandala, rosette\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #F4A261, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using lotus petals (8 outer petals).\n- Finish with a rosette core."
+  },
+  {
+    "title": "floral_003",
+    "category": "floral_rangoli",
+    "content": "ID: floral_003\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 9 pointed petals and a jewel ring center medallion.\nSymmetry: 9-fold_radial\nMotifs: pointed_petals, 4_layer_mandala, jewel_ring\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #34D399, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using pointed petals (9 outer petals).\n- Finish with a jewel ring core."
+  },
+  {
+    "title": "floral_004",
+    "category": "floral_rangoli",
+    "content": "ID: floral_004\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 10 pointed petals and a star core center medallion.\nSymmetry: 10-fold_radial\nMotifs: pointed_petals, 2_layer_mandala, star_core\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using pointed petals (10 outer petals).\n- Finish with a star core core."
+  },
+  {
+    "title": "floral_005",
+    "category": "floral_rangoli",
+    "content": "ID: floral_005\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 12 rounded petals and a sunburst center medallion.\nSymmetry: 12-fold_radial\nMotifs: rounded_petals, 3_layer_mandala, sunburst\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #2A9D8F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using rounded petals (12 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "floral_006",
+    "category": "floral_rangoli",
+    "content": "ID: floral_006\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 14 rounded petals and a rosette center medallion.\nSymmetry: 14-fold_radial\nMotifs: rounded_petals, 4_layer_mandala, rosette\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #9B5DE5, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using rounded petals (14 outer petals).\n- Finish with a rosette core."
+  },
+  {
+    "title": "floral_007",
+    "category": "floral_rangoli",
+    "content": "ID: floral_007\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 15 tulip petals and a jewel ring center medallion.\nSymmetry: 15-fold_radial\nMotifs: tulip_petals, 2_layer_mandala, jewel_ring\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #00F5D4, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using tulip petals (15 outer petals).\n- Finish with a jewel ring core."
+  },
+  {
+    "title": "floral_008",
+    "category": "floral_rangoli",
+    "content": "ID: floral_008\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 16 tulip petals and a star core center medallion.\nSymmetry: 16-fold_radial\nMotifs: tulip_petals, 3_layer_mandala, star_core\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FF4D8D, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using tulip petals (16 outer petals).\n- Finish with a star core core."
+  },
+  {
+    "title": "floral_009",
+    "category": "floral_rangoli",
+    "content": "ID: floral_009\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 18 lotus petals and a sunburst center medallion.\nSymmetry: 18-fold_radial\nMotifs: lotus_petals, 4_layer_mandala, sunburst\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #FFE66D, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using lotus petals (18 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "floral_010",
+    "category": "floral_rangoli",
+    "content": "ID: floral_010\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 20 lotus petals and a rosette center medallion.\nSymmetry: 20-fold_radial\nMotifs: lotus_petals, 2_layer_mandala, rosette\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #118AB2, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using lotus petals (20 outer petals).\n- Finish with a rosette core."
+  },
+  {
+    "title": "floral_011",
+    "category": "floral_rangoli",
+    "content": "ID: floral_011\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 24 pointed petals and a jewel ring center medallion.\nSymmetry: 24-fold_radial\nMotifs: pointed_petals, 3_layer_mandala, jewel_ring\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #F4A261, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using pointed petals (24 outer petals).\n- Finish with a jewel ring core."
+  },
+  {
+    "title": "floral_012",
+    "category": "floral_rangoli",
+    "content": "ID: floral_012\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 6 pointed petals and a star core center medallion.\nSymmetry: 6-fold_radial\nMotifs: pointed_petals, 4_layer_mandala, star_core\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #F4A261, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using pointed petals (6 outer petals).\n- Finish with a star core core."
+  },
+  {
+    "title": "floral_013",
+    "category": "floral_rangoli",
+    "content": "ID: floral_013\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 8 rounded petals and a sunburst center medallion.\nSymmetry: 8-fold_radial\nMotifs: rounded_petals, 2_layer_mandala, sunburst\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #34D399, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using rounded petals (8 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "floral_014",
+    "category": "floral_rangoli",
+    "content": "ID: floral_014\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 9 rounded petals and a rosette center medallion.\nSymmetry: 9-fold_radial\nMotifs: rounded_petals, 3_layer_mandala, rosette\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using rounded petals (9 outer petals).\n- Finish with a rosette core."
+  },
+  {
+    "title": "floral_015",
+    "category": "floral_rangoli",
+    "content": "ID: floral_015\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 10 tulip petals and a jewel ring center medallion.\nSymmetry: 10-fold_radial\nMotifs: tulip_petals, 4_layer_mandala, jewel_ring\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #2A9D8F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using tulip petals (10 outer petals).\n- Finish with a jewel ring core."
+  },
+  {
+    "title": "floral_016",
+    "category": "floral_rangoli",
+    "content": "ID: floral_016\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 12 tulip petals and a star core center medallion.\nSymmetry: 12-fold_radial\nMotifs: tulip_petals, 2_layer_mandala, star_core\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #9B5DE5, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using tulip petals (12 outer petals).\n- Finish with a star core core."
+  },
+  {
+    "title": "floral_017",
+    "category": "floral_rangoli",
+    "content": "ID: floral_017\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 14 lotus petals and a sunburst center medallion.\nSymmetry: 14-fold_radial\nMotifs: lotus_petals, 3_layer_mandala, sunburst\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #00F5D4, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using lotus petals (14 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "floral_018",
+    "category": "floral_rangoli",
+    "content": "ID: floral_018\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 15 lotus petals and a rosette center medallion.\nSymmetry: 15-fold_radial\nMotifs: lotus_petals, 4_layer_mandala, rosette\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FF4D8D, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using lotus petals (15 outer petals).\n- Finish with a rosette core."
+  },
+  {
+    "title": "floral_019",
+    "category": "floral_rangoli",
+    "content": "ID: floral_019\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 16 pointed petals and a jewel ring center medallion.\nSymmetry: 16-fold_radial\nMotifs: pointed_petals, 2_layer_mandala, jewel_ring\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #FFE66D, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using pointed petals (16 outer petals).\n- Finish with a jewel ring core."
+  },
+  {
+    "title": "floral_020",
+    "category": "floral_rangoli",
+    "content": "ID: floral_020\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 18 pointed petals and a star core center medallion.\nSymmetry: 18-fold_radial\nMotifs: pointed_petals, 3_layer_mandala, star_core\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #118AB2, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using pointed petals (18 outer petals).\n- Finish with a star core core."
+  },
+  {
+    "title": "floral_021",
+    "category": "floral_rangoli",
+    "content": "ID: floral_021\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 20 rounded petals and a sunburst center medallion.\nSymmetry: 20-fold_radial\nMotifs: rounded_petals, 4_layer_mandala, sunburst\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #F4A261, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using rounded petals (20 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "floral_022",
+    "category": "floral_rangoli",
+    "content": "ID: floral_022\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 24 rounded petals and a rosette center medallion.\nSymmetry: 24-fold_radial\nMotifs: rounded_petals, 2_layer_mandala, rosette\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #F4A261, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using rounded petals (24 outer petals).\n- Finish with a rosette core."
+  },
+  {
+    "title": "floral_023",
+    "category": "floral_rangoli",
+    "content": "ID: floral_023\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 3 concentric rings of 6 tulip petals and a jewel ring center medallion.\nSymmetry: 6-fold_radial\nMotifs: tulip_petals, 3_layer_mandala, jewel_ring\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #34D399, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 3 concentric rings using tulip petals (6 outer petals).\n- Finish with a jewel ring core."
+  },
+  {
+    "title": "floral_024",
+    "category": "floral_rangoli",
+    "content": "ID: floral_024\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 4 concentric rings of 8 tulip petals and a star core center medallion.\nSymmetry: 8-fold_radial\nMotifs: tulip_petals, 4_layer_mandala, star_core\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 4 concentric rings using tulip petals (8 outer petals).\n- Finish with a star core core."
+  },
+  {
+    "title": "floral_025",
+    "category": "floral_rangoli",
+    "content": "ID: floral_025\nCategory: floral_rangoli\nDescription: Radial floral Rangoli with 2 concentric rings of 9 lotus petals and a sunburst center medallion.\nSymmetry: 9-fold_radial\nMotifs: lotus_petals, 2_layer_mandala, sunburst\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #2A9D8F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw circular base with serrated marigold or beaded rim.\n- Layer 2 concentric rings using lotus petals (9 outer petals).\n- Finish with a sunburst core."
+  },
+  {
+    "title": "sikku_001",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_001\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with figure eight loops and teardrop boundary arcs woven around a diamond-5 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-5\nMotifs: figure_eight, teardrop, interlaced_kambi, pulli_dots\nPalette: #5A1F18, #6E261E, #FFF8E7, #FFD166, #E76F51\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-5 diamond lattice.\n- Weave continuous figure eight strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_002",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_002\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with halo braid loops and teardrop boundary arcs woven around a 5x5 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=5x5\nMotifs: halo_braid, teardrop, interlaced_kambi, pulli_dots\nPalette: #1E293B, #0F172A, #38BDF8, #FBBF24, #F472B6\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 5x5 square lattice.\n- Weave continuous halo braid strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_003",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_003\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with diamond knot loops and dot bud boundary arcs woven around a diamond-7 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-7\nMotifs: diamond_knot, dot_bud, interlaced_kambi, pulli_dots\nPalette: #220C2B, #371546, #FFF8E7, #FEE440, #F15BB5\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-7 diamond lattice.\n- Weave continuous diamond knot strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_004",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_004\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with double loop loops and dot bud boundary arcs woven around a 4x4 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=4x4\nMotifs: double_loop, dot_bud, interlaced_kambi, pulli_dots\nPalette: #2F1B12, #402418, #FAF3DD, #FF9F1C, #E63946\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 4x4 square lattice.\n- Weave continuous double loop strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_005",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_005\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with cardioid weave loops and double arc boundary arcs woven around a 3x5 rectangular pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=rectangular, dimensions=3x5\nMotifs: cardioid_weave, double_arc, interlaced_kambi, pulli_dots\nPalette: #0D1B2A, #1B263B, #FFF8E7, #2A9D8F, #E76F51\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 3x5 rectangular lattice.\n- Weave continuous cardioid weave strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_006",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_006\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with figure eight loops and double arc boundary arcs woven around a diamond-9 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-9\nMotifs: figure_eight, double_arc, interlaced_kambi, pulli_dots\nPalette: #3A0CA3, #240046, #FFD60A, #FF5D8F, #00BBF9\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-9 diamond lattice.\n- Weave continuous figure eight strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_007",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_007\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with halo braid loops and teardrop boundary arcs woven around a 6x6 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=6x6\nMotifs: halo_braid, teardrop, interlaced_kambi, pulli_dots\nPalette: #1B0B2E, #2D124D, #FFF8E7, #FF9F1C, #E71D36\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 6x6 square lattice.\n- Weave continuous halo braid strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_008",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_008\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with diamond knot loops and teardrop boundary arcs woven around a 3x3 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=3x3\nMotifs: diamond_knot, teardrop, interlaced_kambi, pulli_dots\nPalette: #14213D, #1D3557, #FCA311, #FF6B6B, #4ECDC4\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 3x3 square lattice.\n- Weave continuous diamond knot strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_009",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_009\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with double loop loops and dot bud boundary arcs woven around a 5x7 rectangular pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=rectangular, dimensions=5x7\nMotifs: double_loop, dot_bud, interlaced_kambi, pulli_dots\nPalette: #2B0F1E, #4A1530, #FFF8E7, #06D6A0, #EF476F\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 5x7 rectangular lattice.\n- Weave continuous double loop strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_010",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_010\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with cardioid weave loops and dot bud boundary arcs woven around a diamond-5 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-5\nMotifs: cardioid_weave, dot_bud, interlaced_kambi, pulli_dots\nPalette: #102820, #1A3E32, #FFD166, #FF7F11, #FF5D8F\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-5 diamond lattice.\n- Weave continuous cardioid weave strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_011",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_011\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with figure eight loops and double arc boundary arcs woven around a 7x7 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=7x7\nMotifs: figure_eight, double_arc, interlaced_kambi, pulli_dots\nPalette: #5A1F18, #6E261E, #FFF8E7, #FFD166, #E76F51\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 7x7 square lattice.\n- Weave continuous figure eight strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_012",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_012\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with halo braid loops and double arc boundary arcs woven around a diamond-7 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-7\nMotifs: halo_braid, double_arc, interlaced_kambi, pulli_dots\nPalette: #1E293B, #0F172A, #38BDF8, #FBBF24, #F472B6\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-7 diamond lattice.\n- Weave continuous halo braid strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_013",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_013\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with diamond knot loops and teardrop boundary arcs woven around a 4x6 rectangular pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=rectangular, dimensions=4x6\nMotifs: diamond_knot, teardrop, interlaced_kambi, pulli_dots\nPalette: #220C2B, #371546, #FFF8E7, #FEE440, #F15BB5\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 4x6 rectangular lattice.\n- Weave continuous diamond knot strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_014",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_014\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with double loop loops and teardrop boundary arcs woven around a 5x5 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=5x5\nMotifs: double_loop, teardrop, interlaced_kambi, pulli_dots\nPalette: #2F1B12, #402418, #FAF3DD, #FF9F1C, #E63946\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 5x5 square lattice.\n- Weave continuous double loop strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_015",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_015\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with cardioid weave loops and dot bud boundary arcs woven around a diamond-9 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-9\nMotifs: cardioid_weave, dot_bud, interlaced_kambi, pulli_dots\nPalette: #0D1B2A, #1B263B, #FFF8E7, #2A9D8F, #E76F51\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-9 diamond lattice.\n- Weave continuous cardioid weave strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_016",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_016\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with figure eight loops and dot bud boundary arcs woven around a 6x6 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=6x6\nMotifs: figure_eight, dot_bud, interlaced_kambi, pulli_dots\nPalette: #3A0CA3, #240046, #FFD60A, #FF5D8F, #00BBF9\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 6x6 square lattice.\n- Weave continuous figure eight strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_017",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_017\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with halo braid loops and double arc boundary arcs woven around a diamond-5 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-5\nMotifs: halo_braid, double_arc, interlaced_kambi, pulli_dots\nPalette: #1B0B2E, #2D124D, #FFF8E7, #FF9F1C, #E71D36\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-5 diamond lattice.\n- Weave continuous halo braid strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_018",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_018\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with diamond knot loops and double arc boundary arcs woven around a 6x8 rectangular pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=rectangular, dimensions=6x8\nMotifs: diamond_knot, double_arc, interlaced_kambi, pulli_dots\nPalette: #14213D, #1D3557, #FCA311, #FF6B6B, #4ECDC4\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 6x8 rectangular lattice.\n- Weave continuous diamond knot strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_019",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_019\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with double loop loops and teardrop boundary arcs woven around a 4x4 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=4x4\nMotifs: double_loop, teardrop, interlaced_kambi, pulli_dots\nPalette: #2B0F1E, #4A1530, #FFF8E7, #06D6A0, #EF476F\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 4x4 square lattice.\n- Weave continuous double loop strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_020",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_020\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with cardioid weave loops and teardrop boundary arcs woven around a diamond-7 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-7\nMotifs: cardioid_weave, teardrop, interlaced_kambi, pulli_dots\nPalette: #102820, #1A3E32, #FFD166, #FF7F11, #FF5D8F\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-7 diamond lattice.\n- Weave continuous cardioid weave strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "sikku_021",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_021\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with figure eight loops and dot bud boundary arcs woven around a 8x8 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=8x8\nMotifs: figure_eight, dot_bud, interlaced_kambi, pulli_dots\nPalette: #5A1F18, #6E261E, #FFF8E7, #FFD166, #E76F51\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 8x8 square lattice.\n- Weave continuous figure eight strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_022",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_022\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with halo braid loops and dot bud boundary arcs woven around a diamond-5 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-5\nMotifs: halo_braid, dot_bud, interlaced_kambi, pulli_dots\nPalette: #1E293B, #0F172A, #38BDF8, #FBBF24, #F472B6\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-5 diamond lattice.\n- Weave continuous halo braid strokes around adjacent dots with depth underlays.\n- Close exposed edges with dot bud return arcs."
+  },
+  {
+    "title": "sikku_023",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_023\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with diamond knot loops and double arc boundary arcs woven around a 3x5 rectangular pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=rectangular, dimensions=3x5\nMotifs: diamond_knot, double_arc, interlaced_kambi, pulli_dots\nPalette: #220C2B, #371546, #FFF8E7, #FEE440, #F15BB5\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 3x5 rectangular lattice.\n- Weave continuous diamond knot strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_024",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_024\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with double loop loops and double arc boundary arcs woven around a 6x6 square pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=square, dimensions=6x6\nMotifs: double_loop, double_arc, interlaced_kambi, pulli_dots\nPalette: #2F1B12, #402418, #FAF3DD, #FF9F1C, #E63946\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a 6x6 square lattice.\n- Weave continuous double loop strokes around adjacent dots with depth underlays.\n- Close exposed edges with double arc return arcs."
+  },
+  {
+    "title": "sikku_025",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: sikku_025\nCategory: sikku_kambi_kolam\nDescription: Interlaced Sikku/Kambi Kolam with cardioid weave loops and teardrop boundary arcs woven around a diamond-9 diamond pulli lattice.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=diamond-9\nMotifs: cardioid_weave, teardrop, interlaced_kambi, pulli_dots\nPalette: #0D1B2A, #1B263B, #FFF8E7, #2A9D8F, #E76F51\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Place pulli dots in a diamond-9 diamond lattice.\n- Weave continuous cardioid weave strokes around adjacent dots with depth underlays.\n- Close exposed edges with teardrop return arcs."
+  },
+  {
+    "title": "geo_001",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_001\nCategory: geometric_symmetrical\nDescription: Precision 3-fold geometric symmetrical Rangoli built with nested polygons and a circle outer frame.\nSymmetry: 3-fold_rotational\nMotifs: nested_polygons, circle, 3_fold_star\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 3-fold nested polygons geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_002",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_002\nCategory: geometric_symmetrical\nDescription: Precision 4-fold geometric symmetrical Rangoli built with interlocking stars and a circle outer frame.\nSymmetry: 4-fold_rotational\nMotifs: interlocking_stars, circle, 4_fold_star\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #2A9D8F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 4-fold interlocking stars geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_003",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_003\nCategory: geometric_symmetrical\nDescription: Precision 5-fold geometric symmetrical Rangoli built with radial facets and a polygon outer frame.\nSymmetry: 5-fold_rotational\nMotifs: radial_facets, polygon, 5_fold_star\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #9B5DE5, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer polygon enclosing ring.\n- Construct 5-fold radial facets geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_004",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_004\nCategory: geometric_symmetrical\nDescription: Precision 6-fold geometric symmetrical Rangoli built with concentric spokes and a polygon outer frame.\nSymmetry: 6-fold_rotational\nMotifs: concentric_spokes, polygon, 6_fold_star\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #00F5D4, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer polygon enclosing ring.\n- Construct 6-fold concentric spokes geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_005",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_005\nCategory: geometric_symmetrical\nDescription: Precision 7-fold geometric symmetrical Rangoli built with layered hexagrams and a double ring outer frame.\nSymmetry: 7-fold_rotational\nMotifs: layered_hexagrams, double_ring, 7_fold_star\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FF4D8D, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer double ring enclosing ring.\n- Construct 7-fold layered hexagrams geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_006",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_006\nCategory: geometric_symmetrical\nDescription: Precision 8-fold geometric symmetrical Rangoli built with nested polygons and a double ring outer frame.\nSymmetry: 8-fold_rotational\nMotifs: nested_polygons, double_ring, 8_fold_star\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #FFE66D, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer double ring enclosing ring.\n- Construct 8-fold nested polygons geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_007",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_007\nCategory: geometric_symmetrical\nDescription: Precision 9-fold geometric symmetrical Rangoli built with interlocking stars and a tick compass outer frame.\nSymmetry: 9-fold_rotational\nMotifs: interlocking_stars, tick_compass, 9_fold_star\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #118AB2, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer tick compass enclosing ring.\n- Construct 9-fold interlocking stars geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_008",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_008\nCategory: geometric_symmetrical\nDescription: Precision 10-fold geometric symmetrical Rangoli built with radial facets and a tick compass outer frame.\nSymmetry: 10-fold_rotational\nMotifs: radial_facets, tick_compass, 10_fold_star\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #F4A261, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer tick compass enclosing ring.\n- Construct 10-fold radial facets geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_009",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_009\nCategory: geometric_symmetrical\nDescription: Precision 12-fold geometric symmetrical Rangoli built with concentric spokes and a circle outer frame.\nSymmetry: 12-fold_rotational\nMotifs: concentric_spokes, circle, 12_fold_star\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #F4A261, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 12-fold concentric spokes geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_010",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_010\nCategory: geometric_symmetrical\nDescription: Precision 14-fold geometric symmetrical Rangoli built with layered hexagrams and a circle outer frame.\nSymmetry: 14-fold_rotational\nMotifs: layered_hexagrams, circle, 14_fold_star\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #34D399, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 14-fold layered hexagrams geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_011",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_011\nCategory: geometric_symmetrical\nDescription: Precision 16-fold geometric symmetrical Rangoli built with nested polygons and a polygon outer frame.\nSymmetry: 16-fold_rotational\nMotifs: nested_polygons, polygon, 16_fold_star\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer polygon enclosing ring.\n- Construct 16-fold nested polygons geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_012",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_012\nCategory: geometric_symmetrical\nDescription: Precision 3-fold geometric symmetrical Rangoli built with interlocking stars and a polygon outer frame.\nSymmetry: 3-fold_rotational\nMotifs: interlocking_stars, polygon, 3_fold_star\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #2A9D8F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer polygon enclosing ring.\n- Construct 3-fold interlocking stars geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_013",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_013\nCategory: geometric_symmetrical\nDescription: Precision 4-fold geometric symmetrical Rangoli built with radial facets and a double ring outer frame.\nSymmetry: 4-fold_rotational\nMotifs: radial_facets, double_ring, 4_fold_star\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #9B5DE5, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer double ring enclosing ring.\n- Construct 4-fold radial facets geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_014",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_014\nCategory: geometric_symmetrical\nDescription: Precision 5-fold geometric symmetrical Rangoli built with concentric spokes and a double ring outer frame.\nSymmetry: 5-fold_rotational\nMotifs: concentric_spokes, double_ring, 5_fold_star\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #00F5D4, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer double ring enclosing ring.\n- Construct 5-fold concentric spokes geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_015",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_015\nCategory: geometric_symmetrical\nDescription: Precision 6-fold geometric symmetrical Rangoli built with layered hexagrams and a tick compass outer frame.\nSymmetry: 6-fold_rotational\nMotifs: layered_hexagrams, tick_compass, 6_fold_star\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FF4D8D, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer tick compass enclosing ring.\n- Construct 6-fold layered hexagrams geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_016",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_016\nCategory: geometric_symmetrical\nDescription: Precision 7-fold geometric symmetrical Rangoli built with nested polygons and a tick compass outer frame.\nSymmetry: 7-fold_rotational\nMotifs: nested_polygons, tick_compass, 7_fold_star\nPalette: #14213D, #FCA311, #FF6B6B, #4ECDC4, #FFE66D, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer tick compass enclosing ring.\n- Construct 7-fold nested polygons geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_017",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_017\nCategory: geometric_symmetrical\nDescription: Precision 8-fold geometric symmetrical Rangoli built with interlocking stars and a circle outer frame.\nSymmetry: 8-fold_rotational\nMotifs: interlocking_stars, circle, 8_fold_star\nPalette: #2B0F1E, #FFD166, #06D6A0, #EF476F, #118AB2, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 8-fold interlocking stars geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_018",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_018\nCategory: geometric_symmetrical\nDescription: Precision 9-fold geometric symmetrical Rangoli built with radial facets and a circle outer frame.\nSymmetry: 9-fold_rotational\nMotifs: radial_facets, circle, 9_fold_star\nPalette: #102820, #FFD166, #FF7F11, #FF5D8F, #F4A261, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 9-fold radial facets geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_019",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_019\nCategory: geometric_symmetrical\nDescription: Precision 10-fold geometric symmetrical Rangoli built with concentric spokes and a polygon outer frame.\nSymmetry: 10-fold_rotational\nMotifs: concentric_spokes, polygon, 10_fold_star\nPalette: #5A1F18, #FFF8E7, #FFD166, #E76F51, #F4A261, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer polygon enclosing ring.\n- Construct 10-fold concentric spokes geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_020",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_020\nCategory: geometric_symmetrical\nDescription: Precision 12-fold geometric symmetrical Rangoli built with layered hexagrams and a polygon outer frame.\nSymmetry: 12-fold_rotational\nMotifs: layered_hexagrams, polygon, 12_fold_star\nPalette: #1E293B, #38BDF8, #FBBF24, #F472B6, #34D399, #F8FAFC\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer polygon enclosing ring.\n- Construct 12-fold layered hexagrams geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_021",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_021\nCategory: geometric_symmetrical\nDescription: Precision 14-fold geometric symmetrical Rangoli built with nested polygons and a double ring outer frame.\nSymmetry: 14-fold_rotational\nMotifs: nested_polygons, double_ring, 14_fold_star\nPalette: #220C2B, #00F5D4, #FEE440, #F15BB5, #00BBF9, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer double ring enclosing ring.\n- Construct 14-fold nested polygons geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_022",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_022\nCategory: geometric_symmetrical\nDescription: Precision 16-fold geometric symmetrical Rangoli built with interlocking stars and a double ring outer frame.\nSymmetry: 16-fold_rotational\nMotifs: interlocking_stars, double_ring, 16_fold_star\nPalette: #2F1B12, #FAF3DD, #FF9F1C, #E63946, #2A9D8F, #FFFDF7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer double ring enclosing ring.\n- Construct 16-fold interlocking stars geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_023",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_023\nCategory: geometric_symmetrical\nDescription: Precision 3-fold geometric symmetrical Rangoli built with radial facets and a tick compass outer frame.\nSymmetry: 3-fold_rotational\nMotifs: radial_facets, tick_compass, 3_fold_star\nPalette: #0D1B2A, #E9C46A, #2A9D8F, #E76F51, #9B5DE5, #F8F9FA\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer tick compass enclosing ring.\n- Construct 3-fold radial facets geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_024",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_024\nCategory: geometric_symmetrical\nDescription: Precision 4-fold geometric symmetrical Rangoli built with concentric spokes and a tick compass outer frame.\nSymmetry: 4-fold_rotational\nMotifs: concentric_spokes, tick_compass, 4_fold_star\nPalette: #3A0CA3, #FFD60A, #FF5D8F, #00BBF9, #00F5D4, #FFFFFF\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer tick compass enclosing ring.\n- Construct 4-fold concentric spokes geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  },
+  {
+    "title": "geo_025",
+    "category": "geometric_symmetrical",
+    "content": "ID: geo_025\nCategory: geometric_symmetrical\nDescription: Precision 5-fold geometric symmetrical Rangoli built with layered hexagrams and a circle outer frame.\nSymmetry: 5-fold_rotational\nMotifs: layered_hexagrams, circle, 5_fold_star\nPalette: #1B0B2E, #FFD166, #FF9F1C, #E71D36, #FF4D8D, #FFF8E7\nSuggested Renderer: matplotlib\nConstruction Steps:\n- Draw the outer circle enclosing ring.\n- Construct 5-fold layered hexagrams geometry centered at the origin.\n- Accent with crisp outlines and central jewel core."
+  }
+]

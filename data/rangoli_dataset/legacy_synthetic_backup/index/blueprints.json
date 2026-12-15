@@ -1,0 +1,3327 @@
+[
+  {
+    "id": "muggu_001",
+    "filename": "muggu_001.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 3x3 square dot-based Muggu featuring wave connectors, a scallop border, and a 4-petal center medallion.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "3x3"
+    },
+    "motifs": [
+      "wave",
+      "scallop",
+      "4_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Create a centered 3x3 square pulli dot grid.",
+      "Draw the outer scallop border around the grid perimeter.",
+      "Fill interior cells using wave motifs and add a 4-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_002",
+    "filename": "muggu_002.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 3x5 rectangular dot-based Muggu featuring wave connectors, a frame border, and a 6-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "3x5"
+    },
+    "motifs": [
+      "wave",
+      "frame",
+      "6_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Create a centered 3x5 rectangular pulli dot grid.",
+      "Draw the outer frame border around the grid perimeter.",
+      "Fill interior cells using wave motifs and add a 6-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_003",
+    "filename": "muggu_003.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 3x7 diamond dot-based Muggu featuring diamond cell connectors, a diamond fringe border, and a 8-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "3x7"
+    },
+    "motifs": [
+      "diamond_cell",
+      "diamond_fringe",
+      "8_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Create a centered 3x7 diamond pulli dot grid.",
+      "Draw the outer diamond fringe border around the grid perimeter.",
+      "Fill interior cells using diamond cell motifs and add a 8-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_004",
+    "filename": "muggu_004.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 4x4 square dot-based Muggu featuring diamond cell connectors, a beads border, and a 10-petal center medallion.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "4x4"
+    },
+    "motifs": [
+      "diamond_cell",
+      "beads",
+      "10_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Create a centered 4x4 square pulli dot grid.",
+      "Draw the outer beads border around the grid perimeter.",
+      "Fill interior cells using diamond cell motifs and add a 10-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_005",
+    "filename": "muggu_005.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 4x6 rectangular dot-based Muggu featuring cross weave connectors, a petal rim border, and a 12-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "4x6"
+    },
+    "motifs": [
+      "cross_weave",
+      "petal_rim",
+      "12_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 4x6 rectangular pulli dot grid.",
+      "Draw the outer petal rim border around the grid perimeter.",
+      "Fill interior cells using cross weave motifs and add a 12-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_006",
+    "filename": "muggu_006.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 5x5 diamond dot-based Muggu featuring cross weave connectors, a scallop border, and a 4-petal center medallion.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "5x5"
+    },
+    "motifs": [
+      "cross_weave",
+      "scallop",
+      "4_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Create a centered 5x5 diamond pulli dot grid.",
+      "Draw the outer scallop border around the grid perimeter.",
+      "Fill interior cells using cross weave motifs and add a 4-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_007",
+    "filename": "muggu_007.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 5x7 rectangular dot-based Muggu featuring double arc connectors, a frame border, and a 6-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "5x7"
+    },
+    "motifs": [
+      "double_arc",
+      "frame",
+      "6_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 5x7 rectangular pulli dot grid.",
+      "Draw the outer frame border around the grid perimeter.",
+      "Fill interior cells using double arc motifs and add a 6-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_008",
+    "filename": "muggu_008.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 5x9 rectangular dot-based Muggu featuring double arc connectors, a diamond fringe border, and a 8-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "5x9"
+    },
+    "motifs": [
+      "double_arc",
+      "diamond_fringe",
+      "8_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Create a centered 5x9 rectangular pulli dot grid.",
+      "Draw the outer diamond fringe border around the grid perimeter.",
+      "Fill interior cells using double arc motifs and add a 8-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_009",
+    "filename": "muggu_009.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 6x6 diamond dot-based Muggu featuring star cell connectors, a beads border, and a 10-petal center medallion.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "6x6"
+    },
+    "motifs": [
+      "star_cell",
+      "beads",
+      "10_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Create a centered 6x6 diamond pulli dot grid.",
+      "Draw the outer beads border around the grid perimeter.",
+      "Fill interior cells using star cell motifs and add a 10-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_010",
+    "filename": "muggu_010.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 6x8 rectangular dot-based Muggu featuring star cell connectors, a petal rim border, and a 12-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "6x8"
+    },
+    "motifs": [
+      "star_cell",
+      "petal_rim",
+      "12_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 6x8 rectangular pulli dot grid.",
+      "Draw the outer petal rim border around the grid perimeter.",
+      "Fill interior cells using star cell motifs and add a 12-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_011",
+    "filename": "muggu_011.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 7x7 rectangular dot-based Muggu featuring wave connectors, a scallop border, and a 4-petal center medallion.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "7x7"
+    },
+    "motifs": [
+      "wave",
+      "scallop",
+      "4_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Create a centered 7x7 rectangular pulli dot grid.",
+      "Draw the outer scallop border around the grid perimeter.",
+      "Fill interior cells using wave motifs and add a 4-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_012",
+    "filename": "muggu_012.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 7x5 diamond dot-based Muggu featuring wave connectors, a frame border, and a 6-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "7x5"
+    },
+    "motifs": [
+      "wave",
+      "frame",
+      "6_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Create a centered 7x5 diamond pulli dot grid.",
+      "Draw the outer frame border around the grid perimeter.",
+      "Fill interior cells using wave motifs and add a 6-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_013",
+    "filename": "muggu_013.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 4x5 rectangular dot-based Muggu featuring diamond cell connectors, a diamond fringe border, and a 8-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "4x5"
+    },
+    "motifs": [
+      "diamond_cell",
+      "diamond_fringe",
+      "8_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Create a centered 4x5 rectangular pulli dot grid.",
+      "Draw the outer diamond fringe border around the grid perimeter.",
+      "Fill interior cells using diamond cell motifs and add a 8-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_014",
+    "filename": "muggu_014.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 5x3 rectangular dot-based Muggu featuring diamond cell connectors, a beads border, and a 10-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "5x3"
+    },
+    "motifs": [
+      "diamond_cell",
+      "beads",
+      "10_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Create a centered 5x3 rectangular pulli dot grid.",
+      "Draw the outer beads border around the grid perimeter.",
+      "Fill interior cells using diamond cell motifs and add a 10-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_015",
+    "filename": "muggu_015.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 6x4 diamond dot-based Muggu featuring cross weave connectors, a petal rim border, and a 12-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "6x4"
+    },
+    "motifs": [
+      "cross_weave",
+      "petal_rim",
+      "12_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 6x4 diamond pulli dot grid.",
+      "Draw the outer petal rim border around the grid perimeter.",
+      "Fill interior cells using cross weave motifs and add a 12-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_016",
+    "filename": "muggu_016.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 8x8 square dot-based Muggu featuring cross weave connectors, a scallop border, and a 4-petal center medallion.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "8x8"
+    },
+    "motifs": [
+      "cross_weave",
+      "scallop",
+      "4_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Create a centered 8x8 square pulli dot grid.",
+      "Draw the outer scallop border around the grid perimeter.",
+      "Fill interior cells using cross weave motifs and add a 4-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_017",
+    "filename": "muggu_017.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 7x9 rectangular dot-based Muggu featuring double arc connectors, a frame border, and a 6-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "7x9"
+    },
+    "motifs": [
+      "double_arc",
+      "frame",
+      "6_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 7x9 rectangular pulli dot grid.",
+      "Draw the outer frame border around the grid perimeter.",
+      "Fill interior cells using double arc motifs and add a 6-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_018",
+    "filename": "muggu_018.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 4x8 diamond dot-based Muggu featuring double arc connectors, a diamond fringe border, and a 8-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "4x8"
+    },
+    "motifs": [
+      "double_arc",
+      "diamond_fringe",
+      "8_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Create a centered 4x8 diamond pulli dot grid.",
+      "Draw the outer diamond fringe border around the grid perimeter.",
+      "Fill interior cells using double arc motifs and add a 8-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_019",
+    "filename": "muggu_019.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 5x6 rectangular dot-based Muggu featuring star cell connectors, a beads border, and a 10-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "5x6"
+    },
+    "motifs": [
+      "star_cell",
+      "beads",
+      "10_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Create a centered 5x6 rectangular pulli dot grid.",
+      "Draw the outer beads border around the grid perimeter.",
+      "Fill interior cells using star cell motifs and add a 10-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_020",
+    "filename": "muggu_020.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 6x7 rectangular dot-based Muggu featuring star cell connectors, a petal rim border, and a 12-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "6x7"
+    },
+    "motifs": [
+      "star_cell",
+      "petal_rim",
+      "12_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 6x7 rectangular pulli dot grid.",
+      "Draw the outer petal rim border around the grid perimeter.",
+      "Fill interior cells using star cell motifs and add a 12-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_021",
+    "filename": "muggu_021.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 3x4 diamond dot-based Muggu featuring wave connectors, a scallop border, and a 4-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "3x4"
+    },
+    "motifs": [
+      "wave",
+      "scallop",
+      "4_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Create a centered 3x4 diamond pulli dot grid.",
+      "Draw the outer scallop border around the grid perimeter.",
+      "Fill interior cells using wave motifs and add a 4-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_022",
+    "filename": "muggu_022.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 7x3 rectangular dot-based Muggu featuring wave connectors, a frame border, and a 6-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "7x3"
+    },
+    "motifs": [
+      "wave",
+      "frame",
+      "6_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Create a centered 7x3 rectangular pulli dot grid.",
+      "Draw the outer frame border around the grid perimeter.",
+      "Fill interior cells using wave motifs and add a 6-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_023",
+    "filename": "muggu_023.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 8x6 rectangular dot-based Muggu featuring diamond cell connectors, a diamond fringe border, and a 8-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "8x6"
+    },
+    "motifs": [
+      "diamond_cell",
+      "diamond_fringe",
+      "8_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Create a centered 8x6 rectangular pulli dot grid.",
+      "Draw the outer diamond fringe border around the grid perimeter.",
+      "Fill interior cells using diamond cell motifs and add a 8-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_024",
+    "filename": "muggu_024.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 5x8 diamond dot-based Muggu featuring diamond cell connectors, a beads border, and a 10-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "5x8"
+    },
+    "motifs": [
+      "diamond_cell",
+      "beads",
+      "10_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Create a centered 5x8 diamond pulli dot grid.",
+      "Draw the outer beads border around the grid perimeter.",
+      "Fill interior cells using diamond cell motifs and add a 10-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "muggu_025",
+    "filename": "muggu_025.png",
+    "category": "dot_based_muggu",
+    "pattern_description": "Symmetrical 9x7 rectangular dot-based Muggu featuring cross weave connectors, a petal rim border, and a 12-petal center medallion.",
+    "symmetry_type": "bilateral",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "9x7"
+    },
+    "motifs": [
+      "cross_weave",
+      "petal_rim",
+      "12_petal_medallion",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Create a centered 9x7 rectangular pulli dot grid.",
+      "Draw the outer petal rim border around the grid perimeter.",
+      "Fill interior cells using cross weave motifs and add a 12-petal medallion.",
+      "Overlay crisp pulli dots with halo rings."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_001",
+    "filename": "floral_001.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 6 lotus petals and a sunburst center medallion.",
+    "symmetry_type": "6-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "2_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#F4A261",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using lotus petals (6 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_002",
+    "filename": "floral_002.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 8 lotus petals and a rosette center medallion.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "3_layer_mandala",
+      "rosette"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#F4A261",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using lotus petals (8 outer petals).",
+      "Finish with a rosette core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_003",
+    "filename": "floral_003.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 9 pointed petals and a jewel ring center medallion.",
+    "symmetry_type": "9-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "pointed_petals",
+      "4_layer_mandala",
+      "jewel_ring"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#34D399",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using pointed petals (9 outer petals).",
+      "Finish with a jewel ring core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_004",
+    "filename": "floral_004.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 10 pointed petals and a star core center medallion.",
+    "symmetry_type": "10-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "pointed_petals",
+      "2_layer_mandala",
+      "star_core"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using pointed petals (10 outer petals).",
+      "Finish with a star core core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_005",
+    "filename": "floral_005.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 12 rounded petals and a sunburst center medallion.",
+    "symmetry_type": "12-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "rounded_petals",
+      "3_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#2A9D8F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using rounded petals (12 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_006",
+    "filename": "floral_006.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 14 rounded petals and a rosette center medallion.",
+    "symmetry_type": "14-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "rounded_petals",
+      "4_layer_mandala",
+      "rosette"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#9B5DE5",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using rounded petals (14 outer petals).",
+      "Finish with a rosette core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_007",
+    "filename": "floral_007.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 15 tulip petals and a jewel ring center medallion.",
+    "symmetry_type": "15-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "tulip_petals",
+      "2_layer_mandala",
+      "jewel_ring"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#00F5D4",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using tulip petals (15 outer petals).",
+      "Finish with a jewel ring core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_008",
+    "filename": "floral_008.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 16 tulip petals and a star core center medallion.",
+    "symmetry_type": "16-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "tulip_petals",
+      "3_layer_mandala",
+      "star_core"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FF4D8D",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using tulip petals (16 outer petals).",
+      "Finish with a star core core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_009",
+    "filename": "floral_009.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 18 lotus petals and a sunburst center medallion.",
+    "symmetry_type": "18-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "4_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#FFE66D",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using lotus petals (18 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_010",
+    "filename": "floral_010.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 20 lotus petals and a rosette center medallion.",
+    "symmetry_type": "20-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "2_layer_mandala",
+      "rosette"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#118AB2",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using lotus petals (20 outer petals).",
+      "Finish with a rosette core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_011",
+    "filename": "floral_011.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 24 pointed petals and a jewel ring center medallion.",
+    "symmetry_type": "24-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "pointed_petals",
+      "3_layer_mandala",
+      "jewel_ring"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#F4A261",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using pointed petals (24 outer petals).",
+      "Finish with a jewel ring core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_012",
+    "filename": "floral_012.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 6 pointed petals and a star core center medallion.",
+    "symmetry_type": "6-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "pointed_petals",
+      "4_layer_mandala",
+      "star_core"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#F4A261",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using pointed petals (6 outer petals).",
+      "Finish with a star core core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_013",
+    "filename": "floral_013.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 8 rounded petals and a sunburst center medallion.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "rounded_petals",
+      "2_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#34D399",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using rounded petals (8 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_014",
+    "filename": "floral_014.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 9 rounded petals and a rosette center medallion.",
+    "symmetry_type": "9-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "rounded_petals",
+      "3_layer_mandala",
+      "rosette"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using rounded petals (9 outer petals).",
+      "Finish with a rosette core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_015",
+    "filename": "floral_015.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 10 tulip petals and a jewel ring center medallion.",
+    "symmetry_type": "10-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "tulip_petals",
+      "4_layer_mandala",
+      "jewel_ring"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#2A9D8F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using tulip petals (10 outer petals).",
+      "Finish with a jewel ring core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_016",
+    "filename": "floral_016.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 12 tulip petals and a star core center medallion.",
+    "symmetry_type": "12-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "tulip_petals",
+      "2_layer_mandala",
+      "star_core"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#9B5DE5",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using tulip petals (12 outer petals).",
+      "Finish with a star core core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_017",
+    "filename": "floral_017.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 14 lotus petals and a sunburst center medallion.",
+    "symmetry_type": "14-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "3_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#00F5D4",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using lotus petals (14 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_018",
+    "filename": "floral_018.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 15 lotus petals and a rosette center medallion.",
+    "symmetry_type": "15-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "4_layer_mandala",
+      "rosette"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FF4D8D",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using lotus petals (15 outer petals).",
+      "Finish with a rosette core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_019",
+    "filename": "floral_019.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 16 pointed petals and a jewel ring center medallion.",
+    "symmetry_type": "16-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "pointed_petals",
+      "2_layer_mandala",
+      "jewel_ring"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#FFE66D",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using pointed petals (16 outer petals).",
+      "Finish with a jewel ring core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_020",
+    "filename": "floral_020.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 18 pointed petals and a star core center medallion.",
+    "symmetry_type": "18-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "pointed_petals",
+      "3_layer_mandala",
+      "star_core"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#118AB2",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using pointed petals (18 outer petals).",
+      "Finish with a star core core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_021",
+    "filename": "floral_021.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 20 rounded petals and a sunburst center medallion.",
+    "symmetry_type": "20-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "rounded_petals",
+      "4_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#F4A261",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using rounded petals (20 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_022",
+    "filename": "floral_022.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 24 rounded petals and a rosette center medallion.",
+    "symmetry_type": "24-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "rounded_petals",
+      "2_layer_mandala",
+      "rosette"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#F4A261",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using rounded petals (24 outer petals).",
+      "Finish with a rosette core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_023",
+    "filename": "floral_023.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 3 concentric rings of 6 tulip petals and a jewel ring center medallion.",
+    "symmetry_type": "6-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "tulip_petals",
+      "3_layer_mandala",
+      "jewel_ring"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#34D399",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 3 concentric rings using tulip petals (6 outer petals).",
+      "Finish with a jewel ring core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_024",
+    "filename": "floral_024.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 4 concentric rings of 8 tulip petals and a star core center medallion.",
+    "symmetry_type": "8-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "tulip_petals",
+      "4_layer_mandala",
+      "star_core"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 4 concentric rings using tulip petals (8 outer petals).",
+      "Finish with a star core core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "floral_025",
+    "filename": "floral_025.png",
+    "category": "floral_rangoli",
+    "pattern_description": "Radial floral Rangoli with 2 concentric rings of 9 lotus petals and a sunburst center medallion.",
+    "symmetry_type": "9-fold_radial",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "lotus_petals",
+      "2_layer_mandala",
+      "sunburst"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#2A9D8F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw circular base with serrated marigold or beaded rim.",
+      "Layer 2 concentric rings using lotus petals (9 outer petals).",
+      "Finish with a sunburst core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_001",
+    "filename": "sikku_001.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with figure eight loops and teardrop boundary arcs woven around a diamond-5 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-5"
+    },
+    "motifs": [
+      "figure_eight",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#6E261E",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-5 diamond lattice.",
+      "Weave continuous figure eight strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_002",
+    "filename": "sikku_002.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with halo braid loops and teardrop boundary arcs woven around a 5x5 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "5x5"
+    },
+    "motifs": [
+      "halo_braid",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#0F172A",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 5x5 square lattice.",
+      "Weave continuous halo braid strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_003",
+    "filename": "sikku_003.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with diamond knot loops and dot bud boundary arcs woven around a diamond-7 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-7"
+    },
+    "motifs": [
+      "diamond_knot",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#371546",
+      "#FFF8E7",
+      "#FEE440",
+      "#F15BB5"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-7 diamond lattice.",
+      "Weave continuous diamond knot strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_004",
+    "filename": "sikku_004.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with double loop loops and dot bud boundary arcs woven around a 4x4 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "4x4"
+    },
+    "motifs": [
+      "double_loop",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#402418",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 4x4 square lattice.",
+      "Weave continuous double loop strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_005",
+    "filename": "sikku_005.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with cardioid weave loops and double arc boundary arcs woven around a 3x5 rectangular pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "3x5"
+    },
+    "motifs": [
+      "cardioid_weave",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#1B263B",
+      "#FFF8E7",
+      "#2A9D8F",
+      "#E76F51"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 3x5 rectangular lattice.",
+      "Weave continuous cardioid weave strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_006",
+    "filename": "sikku_006.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with figure eight loops and double arc boundary arcs woven around a diamond-9 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-9"
+    },
+    "motifs": [
+      "figure_eight",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#240046",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-9 diamond lattice.",
+      "Weave continuous figure eight strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_007",
+    "filename": "sikku_007.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with halo braid loops and teardrop boundary arcs woven around a 6x6 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "6x6"
+    },
+    "motifs": [
+      "halo_braid",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#2D124D",
+      "#FFF8E7",
+      "#FF9F1C",
+      "#E71D36"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 6x6 square lattice.",
+      "Weave continuous halo braid strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_008",
+    "filename": "sikku_008.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with diamond knot loops and teardrop boundary arcs woven around a 3x3 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "3x3"
+    },
+    "motifs": [
+      "diamond_knot",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#1D3557",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 3x3 square lattice.",
+      "Weave continuous diamond knot strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_009",
+    "filename": "sikku_009.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with double loop loops and dot bud boundary arcs woven around a 5x7 rectangular pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "5x7"
+    },
+    "motifs": [
+      "double_loop",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#4A1530",
+      "#FFF8E7",
+      "#06D6A0",
+      "#EF476F"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 5x7 rectangular lattice.",
+      "Weave continuous double loop strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_010",
+    "filename": "sikku_010.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with cardioid weave loops and dot bud boundary arcs woven around a diamond-5 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-5"
+    },
+    "motifs": [
+      "cardioid_weave",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#1A3E32",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-5 diamond lattice.",
+      "Weave continuous cardioid weave strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_011",
+    "filename": "sikku_011.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with figure eight loops and double arc boundary arcs woven around a 7x7 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "7x7"
+    },
+    "motifs": [
+      "figure_eight",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#6E261E",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 7x7 square lattice.",
+      "Weave continuous figure eight strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_012",
+    "filename": "sikku_012.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with halo braid loops and double arc boundary arcs woven around a diamond-7 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-7"
+    },
+    "motifs": [
+      "halo_braid",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#0F172A",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-7 diamond lattice.",
+      "Weave continuous halo braid strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_013",
+    "filename": "sikku_013.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with diamond knot loops and teardrop boundary arcs woven around a 4x6 rectangular pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "4x6"
+    },
+    "motifs": [
+      "diamond_knot",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#371546",
+      "#FFF8E7",
+      "#FEE440",
+      "#F15BB5"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 4x6 rectangular lattice.",
+      "Weave continuous diamond knot strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_014",
+    "filename": "sikku_014.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with double loop loops and teardrop boundary arcs woven around a 5x5 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "5x5"
+    },
+    "motifs": [
+      "double_loop",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#402418",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 5x5 square lattice.",
+      "Weave continuous double loop strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_015",
+    "filename": "sikku_015.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with cardioid weave loops and dot bud boundary arcs woven around a diamond-9 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-9"
+    },
+    "motifs": [
+      "cardioid_weave",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#1B263B",
+      "#FFF8E7",
+      "#2A9D8F",
+      "#E76F51"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-9 diamond lattice.",
+      "Weave continuous cardioid weave strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_016",
+    "filename": "sikku_016.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with figure eight loops and dot bud boundary arcs woven around a 6x6 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "6x6"
+    },
+    "motifs": [
+      "figure_eight",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#240046",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 6x6 square lattice.",
+      "Weave continuous figure eight strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_017",
+    "filename": "sikku_017.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with halo braid loops and double arc boundary arcs woven around a diamond-5 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-5"
+    },
+    "motifs": [
+      "halo_braid",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#2D124D",
+      "#FFF8E7",
+      "#FF9F1C",
+      "#E71D36"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-5 diamond lattice.",
+      "Weave continuous halo braid strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_018",
+    "filename": "sikku_018.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with diamond knot loops and double arc boundary arcs woven around a 6x8 rectangular pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "6x8"
+    },
+    "motifs": [
+      "diamond_knot",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#1D3557",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 6x8 rectangular lattice.",
+      "Weave continuous diamond knot strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_019",
+    "filename": "sikku_019.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with double loop loops and teardrop boundary arcs woven around a 4x4 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "4x4"
+    },
+    "motifs": [
+      "double_loop",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#4A1530",
+      "#FFF8E7",
+      "#06D6A0",
+      "#EF476F"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 4x4 square lattice.",
+      "Weave continuous double loop strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_020",
+    "filename": "sikku_020.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with cardioid weave loops and teardrop boundary arcs woven around a diamond-7 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-7"
+    },
+    "motifs": [
+      "cardioid_weave",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#1A3E32",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-7 diamond lattice.",
+      "Weave continuous cardioid weave strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_021",
+    "filename": "sikku_021.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with figure eight loops and dot bud boundary arcs woven around a 8x8 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "8x8"
+    },
+    "motifs": [
+      "figure_eight",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#6E261E",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 8x8 square lattice.",
+      "Weave continuous figure eight strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_022",
+    "filename": "sikku_022.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with halo braid loops and dot bud boundary arcs woven around a diamond-5 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-5"
+    },
+    "motifs": [
+      "halo_braid",
+      "dot_bud",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#0F172A",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-5 diamond lattice.",
+      "Weave continuous halo braid strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with dot bud return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_023",
+    "filename": "sikku_023.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with diamond knot loops and double arc boundary arcs woven around a 3x5 rectangular pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "rectangular",
+      "dimensions": "3x5"
+    },
+    "motifs": [
+      "diamond_knot",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#371546",
+      "#FFF8E7",
+      "#FEE440",
+      "#F15BB5"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 3x5 rectangular lattice.",
+      "Weave continuous diamond knot strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_024",
+    "filename": "sikku_024.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with double loop loops and double arc boundary arcs woven around a 6x6 square pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "square",
+      "dimensions": "6x6"
+    },
+    "motifs": [
+      "double_loop",
+      "double_arc",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#402418",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a 6x6 square lattice.",
+      "Weave continuous double loop strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with double arc return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "sikku_025",
+    "filename": "sikku_025.png",
+    "category": "sikku_kambi_kolam",
+    "pattern_description": "Interlaced Sikku/Kambi Kolam with cardioid weave loops and teardrop boundary arcs woven around a diamond-9 diamond pulli lattice.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": true,
+      "layout": "diamond",
+      "dimensions": "diamond-9"
+    },
+    "motifs": [
+      "cardioid_weave",
+      "teardrop",
+      "interlaced_kambi",
+      "pulli_dots"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#1B263B",
+      "#FFF8E7",
+      "#2A9D8F",
+      "#E76F51"
+    ],
+    "construction_steps": [
+      "Place pulli dots in a diamond-9 diamond lattice.",
+      "Weave continuous cardioid weave strokes around adjacent dots with depth underlays.",
+      "Close exposed edges with teardrop return arcs."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_001",
+    "filename": "geo_001.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 3-fold geometric symmetrical Rangoli built with nested polygons and a circle outer frame.",
+    "symmetry_type": "3-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "nested_polygons",
+      "circle",
+      "3_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 3-fold nested polygons geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_002",
+    "filename": "geo_002.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 4-fold geometric symmetrical Rangoli built with interlocking stars and a circle outer frame.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "interlocking_stars",
+      "circle",
+      "4_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#2A9D8F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 4-fold interlocking stars geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_003",
+    "filename": "geo_003.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 5-fold geometric symmetrical Rangoli built with radial facets and a polygon outer frame.",
+    "symmetry_type": "5-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "radial_facets",
+      "polygon",
+      "5_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#9B5DE5",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw the outer polygon enclosing ring.",
+      "Construct 5-fold radial facets geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_004",
+    "filename": "geo_004.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 6-fold geometric symmetrical Rangoli built with concentric spokes and a polygon outer frame.",
+    "symmetry_type": "6-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "concentric_spokes",
+      "polygon",
+      "6_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#00F5D4",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer polygon enclosing ring.",
+      "Construct 6-fold concentric spokes geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_005",
+    "filename": "geo_005.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 7-fold geometric symmetrical Rangoli built with layered hexagrams and a double ring outer frame.",
+    "symmetry_type": "7-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "layered_hexagrams",
+      "double_ring",
+      "7_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FF4D8D",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw the outer double ring enclosing ring.",
+      "Construct 7-fold layered hexagrams geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_006",
+    "filename": "geo_006.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 8-fold geometric symmetrical Rangoli built with nested polygons and a double ring outer frame.",
+    "symmetry_type": "8-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "nested_polygons",
+      "double_ring",
+      "8_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#FFE66D",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw the outer double ring enclosing ring.",
+      "Construct 8-fold nested polygons geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_007",
+    "filename": "geo_007.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 9-fold geometric symmetrical Rangoli built with interlocking stars and a tick compass outer frame.",
+    "symmetry_type": "9-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "interlocking_stars",
+      "tick_compass",
+      "9_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#118AB2",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw the outer tick compass enclosing ring.",
+      "Construct 9-fold interlocking stars geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_008",
+    "filename": "geo_008.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 10-fold geometric symmetrical Rangoli built with radial facets and a tick compass outer frame.",
+    "symmetry_type": "10-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "radial_facets",
+      "tick_compass",
+      "10_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#F4A261",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw the outer tick compass enclosing ring.",
+      "Construct 10-fold radial facets geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_009",
+    "filename": "geo_009.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 12-fold geometric symmetrical Rangoli built with concentric spokes and a circle outer frame.",
+    "symmetry_type": "12-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "concentric_spokes",
+      "circle",
+      "12_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#F4A261",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 12-fold concentric spokes geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_010",
+    "filename": "geo_010.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 14-fold geometric symmetrical Rangoli built with layered hexagrams and a circle outer frame.",
+    "symmetry_type": "14-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "layered_hexagrams",
+      "circle",
+      "14_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#34D399",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 14-fold layered hexagrams geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_011",
+    "filename": "geo_011.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 16-fold geometric symmetrical Rangoli built with nested polygons and a polygon outer frame.",
+    "symmetry_type": "16-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "nested_polygons",
+      "polygon",
+      "16_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer polygon enclosing ring.",
+      "Construct 16-fold nested polygons geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_012",
+    "filename": "geo_012.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 3-fold geometric symmetrical Rangoli built with interlocking stars and a polygon outer frame.",
+    "symmetry_type": "3-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "interlocking_stars",
+      "polygon",
+      "3_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#2A9D8F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw the outer polygon enclosing ring.",
+      "Construct 3-fold interlocking stars geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_013",
+    "filename": "geo_013.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 4-fold geometric symmetrical Rangoli built with radial facets and a double ring outer frame.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "radial_facets",
+      "double_ring",
+      "4_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#9B5DE5",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw the outer double ring enclosing ring.",
+      "Construct 4-fold radial facets geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_014",
+    "filename": "geo_014.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 5-fold geometric symmetrical Rangoli built with concentric spokes and a double ring outer frame.",
+    "symmetry_type": "5-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "concentric_spokes",
+      "double_ring",
+      "5_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#00F5D4",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer double ring enclosing ring.",
+      "Construct 5-fold concentric spokes geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_015",
+    "filename": "geo_015.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 6-fold geometric symmetrical Rangoli built with layered hexagrams and a tick compass outer frame.",
+    "symmetry_type": "6-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "layered_hexagrams",
+      "tick_compass",
+      "6_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FF4D8D",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw the outer tick compass enclosing ring.",
+      "Construct 6-fold layered hexagrams geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_016",
+    "filename": "geo_016.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 7-fold geometric symmetrical Rangoli built with nested polygons and a tick compass outer frame.",
+    "symmetry_type": "7-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "nested_polygons",
+      "tick_compass",
+      "7_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#14213D",
+      "#FCA311",
+      "#FF6B6B",
+      "#4ECDC4",
+      "#FFE66D",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw the outer tick compass enclosing ring.",
+      "Construct 7-fold nested polygons geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_017",
+    "filename": "geo_017.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 8-fold geometric symmetrical Rangoli built with interlocking stars and a circle outer frame.",
+    "symmetry_type": "8-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "interlocking_stars",
+      "circle",
+      "8_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2B0F1E",
+      "#FFD166",
+      "#06D6A0",
+      "#EF476F",
+      "#118AB2",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 8-fold interlocking stars geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_018",
+    "filename": "geo_018.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 9-fold geometric symmetrical Rangoli built with radial facets and a circle outer frame.",
+    "symmetry_type": "9-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "radial_facets",
+      "circle",
+      "9_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#102820",
+      "#FFD166",
+      "#FF7F11",
+      "#FF5D8F",
+      "#F4A261",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 9-fold radial facets geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_019",
+    "filename": "geo_019.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 10-fold geometric symmetrical Rangoli built with concentric spokes and a polygon outer frame.",
+    "symmetry_type": "10-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "concentric_spokes",
+      "polygon",
+      "10_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#5A1F18",
+      "#FFF8E7",
+      "#FFD166",
+      "#E76F51",
+      "#F4A261",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer polygon enclosing ring.",
+      "Construct 10-fold concentric spokes geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_020",
+    "filename": "geo_020.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 12-fold geometric symmetrical Rangoli built with layered hexagrams and a polygon outer frame.",
+    "symmetry_type": "12-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "layered_hexagrams",
+      "polygon",
+      "12_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1E293B",
+      "#38BDF8",
+      "#FBBF24",
+      "#F472B6",
+      "#34D399",
+      "#F8FAFC"
+    ],
+    "construction_steps": [
+      "Draw the outer polygon enclosing ring.",
+      "Construct 12-fold layered hexagrams geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_021",
+    "filename": "geo_021.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 14-fold geometric symmetrical Rangoli built with nested polygons and a double ring outer frame.",
+    "symmetry_type": "14-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "nested_polygons",
+      "double_ring",
+      "14_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#220C2B",
+      "#00F5D4",
+      "#FEE440",
+      "#F15BB5",
+      "#00BBF9",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer double ring enclosing ring.",
+      "Construct 14-fold nested polygons geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_022",
+    "filename": "geo_022.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 16-fold geometric symmetrical Rangoli built with interlocking stars and a double ring outer frame.",
+    "symmetry_type": "16-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "interlocking_stars",
+      "double_ring",
+      "16_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#2F1B12",
+      "#FAF3DD",
+      "#FF9F1C",
+      "#E63946",
+      "#2A9D8F",
+      "#FFFDF7"
+    ],
+    "construction_steps": [
+      "Draw the outer double ring enclosing ring.",
+      "Construct 16-fold interlocking stars geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_023",
+    "filename": "geo_023.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 3-fold geometric symmetrical Rangoli built with radial facets and a tick compass outer frame.",
+    "symmetry_type": "3-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "radial_facets",
+      "tick_compass",
+      "3_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#0D1B2A",
+      "#E9C46A",
+      "#2A9D8F",
+      "#E76F51",
+      "#9B5DE5",
+      "#F8F9FA"
+    ],
+    "construction_steps": [
+      "Draw the outer tick compass enclosing ring.",
+      "Construct 3-fold radial facets geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_024",
+    "filename": "geo_024.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 4-fold geometric symmetrical Rangoli built with concentric spokes and a tick compass outer frame.",
+    "symmetry_type": "4-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "concentric_spokes",
+      "tick_compass",
+      "4_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#3A0CA3",
+      "#FFD60A",
+      "#FF5D8F",
+      "#00BBF9",
+      "#00F5D4",
+      "#FFFFFF"
+    ],
+    "construction_steps": [
+      "Draw the outer tick compass enclosing ring.",
+      "Construct 4-fold concentric spokes geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  },
+  {
+    "id": "geo_025",
+    "filename": "geo_025.png",
+    "category": "geometric_symmetrical",
+    "pattern_description": "Precision 5-fold geometric symmetrical Rangoli built with layered hexagrams and a circle outer frame.",
+    "symmetry_type": "5-fold_rotational",
+    "dot_grid": {
+      "applicable": false,
+      "layout": "circular",
+      "dimensions": null
+    },
+    "motifs": [
+      "layered_hexagrams",
+      "circle",
+      "5_fold_star"
+    ],
+    "suggested_renderer": "matplotlib",
+    "palette": [
+      "#1B0B2E",
+      "#FFD166",
+      "#FF9F1C",
+      "#E71D36",
+      "#FF4D8D",
+      "#FFF8E7"
+    ],
+    "construction_steps": [
+      "Draw the outer circle enclosing ring.",
+      "Construct 5-fold layered hexagrams geometry centered at the origin.",
+      "Accent with crisp outlines and central jewel core."
+    ],
+    "source_url": "generated_original_script",
+    "license": "Original-Project-Generated"
+  }
+]

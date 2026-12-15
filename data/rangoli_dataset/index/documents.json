@@ -1,0 +1,527 @@
+[
+  {
+    "title": "rangoli_001",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_001\nCategory: geometric_symmetrical\nDescription: Mandala Rangoli created during Diwali\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_002",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_002\nCategory: geometric_symmetrical\nDescription: A Beautiful Rangoli - Captured By Sreeram Kalyanasundaram (சிறீராம் கல்யாணசுந்தரம்) At Karur Marriage - This is a featured picture on the Tamil language Wikipedia (இன்றைய சிறப்புப் படம்) and is considered one of the finest images.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_003",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_003\nCategory: geometric_symmetrical\nDescription: Rangoli is a mandala art, made using colors in India during the festival of Diwali. Rangoli represents lotus flower, which is symbol of prosperity and wealth. Indians make Rangoli to welcome Laxmi, goddess of wealth. Diwali is the last day\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_004",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_004\nCategory: geometric_symmetrical\nDescription: Rangoli is a vibrant and intricate art form originating from India, where patterns are created on the ground using materials like colored rice, flower petals, and sand. This traditional practice is not only a means of artistic expression bu\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_005",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_005\nCategory: floral_rangoli\nDescription: Unconventional, Creative Rangoli Pookalam\nFruit, Leaves, Food and Flowers Mandala\nFloor art with bangles, banana, food, and mehndi cones. Rangoli are used to mark/celebrate festive occasions\n\nTamil Nadu, India December 2013\nSymmetry: 8-fold_radial\nMotifs: floral, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_006",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_006\nCategory: dot_based_muggu\nDescription: கோலம். சேலம், மாவட்டம், தமிழ் நாடு, இந்திய ஒன்றியம்.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_007",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_007\nCategory: dot_based_muggu\nDescription: கோலம். சேலம், மாவட்டம், தமிழ் நாடு, இந்திய ஒன்றியம்.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_008",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_008\nCategory: dot_based_muggu\nDescription: Real photographed traditional dot based muggu design: kolam.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_009",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_009\nCategory: dot_based_muggu\nDescription: A Pongal (Folk festival of Tamil's) Kolam\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_010",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_010\nCategory: dot_based_muggu\nDescription: Taken at around Deepavali.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_011",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_011\nCategory: dot_based_muggu\nDescription: Taken at around Deepavali.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_012",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_012\nCategory: dot_based_muggu\nDescription: Pongal festival is celebrated in South India, particularly by the Tamil community around mid January every year.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_013",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_013\nCategory: dot_based_muggu\nDescription: This media file was uploaded as a part of the TamilWiki Media Contest.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_014",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_014\nCategory: sikku_kambi_kolam\nDescription: This media file was uploaded as a part of the TamilWiki Media Contest.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_015",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_015\nCategory: floral_rangoli\nDescription: A floral line (Kolam) of Tamil Nadu, India.\nSymmetry: 8-fold_radial\nMotifs: floral, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_016",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_016\nCategory: geometric_symmetrical\nDescription: Deepavali rangoli at the Concorde Hotel, Kuala Lumpur.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_017",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_017\nCategory: geometric_symmetrical\nDescription: Deepavali rangoli at Berjaya Times Square, Kuala Lumpur.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_018",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_018\nCategory: geometric_symmetrical\nDescription: Real photographed traditional geometric symmetrical design: 2018 Dipawali in Biratnagar.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_019",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_019\nCategory: dot_based_muggu\nDescription: Real photographed traditional dot based muggu design: 32 Dots Rangoli.\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_020",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_020\nCategory: geometric_symmetrical\nDescription: A vibrant rangoli celebrating the Pongal festival, featuring traditional motifs like the overflowing pot, bullocks, sugarcane, and the sun.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_021",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_021\nCategory: geometric_symmetrical\nDescription: (C) Subharnab Majumdar 2008\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_022",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_022\nCategory: geometric_symmetrical\nDescription: Real photographed traditional geometric symmetrical design: A picture of Diwali rangoli.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_023",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_023\nCategory: geometric_symmetrical\nDescription: This art of Nepalese Women\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_024",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_024\nCategory: geometric_symmetrical\nDescription: This media has been taken in the country: India\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_025",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_025\nCategory: geometric_symmetrical\nDescription: Real photographed traditional geometric symmetrical design: Beautiful Rangoli.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_026",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_026\nCategory: geometric_symmetrical\nDescription: beautiful rangoli decoration for diwali 2023 in tezpur university\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_027",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_027\nCategory: geometric_symmetrical\nDescription: So beautiful rangoli and it remains for only one day\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_028",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_028\nCategory: geometric_symmetrical\nDescription: Real photographed traditional geometric symmetrical design: Beautiful rangoli.\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_029",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_029\nCategory: geometric_symmetrical\nDescription: Real photographed traditional geometric symmetrical design: Chalk (5580950173).\nSymmetry: 8-fold_radial\nMotifs: geometric, traditional\nPalette: white, red, yellow, green\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_030",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_030\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (10).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_031",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_031\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (101).jpg, 736x769).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_032",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_032\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (104).jpg, 736x683).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_033",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_033\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (106).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_034",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_034\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (107).jpg, 728x632).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_035",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_035\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (109).jpg, 728x771).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_036",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_036\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (11).jpg, 632x640).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_037",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_037\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (111).jpg, 736x583).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_038",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_038\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (114).jpg, 696x757).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_039",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_039\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (115).jpg, 736x981).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_040",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_040\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (12).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_041",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_041\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (15).jpg, 564x544).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_042",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_042\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (17).jpg, 608x608).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_043",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_043\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (18).jpg, 728x971).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_044",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_044\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (20).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_045",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_045\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (22).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_046",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_046\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (23).jpg, 712x655).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_047",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_047\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (25).jpg, 623x800).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_048",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_048\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (26).jpg, 736x835).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_049",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_049\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (27).jpg, 736x917).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_050",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_050\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (28).jpg, 735x576).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_051",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_051\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (29).jpg, 736x912).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_052",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_052\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (30).jpg, 736x792).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_053",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_053\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (32).jpg, 724x726).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_054",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_054\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (33).jpg, 736x981).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_055",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_055\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (34).jpg, 736x981).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_056",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_056\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (35).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_057",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_057\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (37).jpg, 540x960).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_058",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_058\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (38).jpg, 736x717).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_059",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_059\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (39).jpg, 720x1188).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_060",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_060\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (40).jpg, 720x1280).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_061",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_061\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (41).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_062",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_062\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (43).jpg, 736x758).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_063",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_063\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (44).jpg, 736x981).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_064",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_064\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (45).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_065",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_065\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (46).jpg, 736x727).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_066",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_066\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (47).jpg, 736x1039).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_067",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_067\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (48).jpg, 736x712).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_068",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_068\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (49).jpg, 720x908).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_069",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_069\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (50).jpg, 540x960).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_070",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_070\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (51).jpg, 720x746).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_071",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_071\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (52).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_072",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_072\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (53).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_073",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_073\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (54).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_074",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_074\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (55).jpg, 600x765).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_075",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_075\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (56).jpg, 736x920).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_076",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_076\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (57).jpg, 735x689).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_077",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_077\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (59).jpg, 540x960).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_078",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_078\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (61).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_079",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_079\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (64).jpg, 736x731).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_080",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_080\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (65).jpg, 736x787).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_081",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_081\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (68).jpg, 736x584).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_082",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_082\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (69).jpg, 736x1646).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_083",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_083\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (70).jpg, 612x630).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_084",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_084\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (71).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_085",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_085\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (72).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_086",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_086\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (73).jpg, 736x981).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_087",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_087\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (74).jpg, 736x821).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_088",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_088\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (75).jpg, 736x736).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_089",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_089\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (76).jpg, 726x748).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_090",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_090\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (77).jpg, 736x720).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_091",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_091\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (81).jpg, 736x981).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_092",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_092\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (82).jpg, 736x822).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_093",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_093\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (83).jpg, 736x981).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_094",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_094\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (84).jpg, 736x981).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_095",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_095\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (85).jpg, 736x568).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_096",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_096\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (86).jpg, 736x981).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_097",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_097\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (87).jpg, 736x705).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_098",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_098\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (88).jpg, 736x837).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_099",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_099\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (89).jpg, 707x716).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_100",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_100\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (90).jpg, 546x585).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_101",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_101\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (91).jpg, 736x736).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_102",
+    "category": "floral_rangoli",
+    "content": "ID: rangoli_102\nCategory: floral_rangoli\nDescription: Real floral rangoli reference image sourced from thynash/Rangify (Rangoli (92).jpg, 736x712).\nSymmetry: 8-fold_radial\nMotifs: floral, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_103",
+    "category": "sikku_kambi_kolam",
+    "content": "ID: rangoli_103\nCategory: sikku_kambi_kolam\nDescription: Real sikku kambi kolam reference image sourced from thynash/Rangify (Rangoli (94).jpg, 736x526).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: sikku, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  },
+  {
+    "title": "rangoli_104",
+    "category": "geometric_symmetrical",
+    "content": "ID: rangoli_104\nCategory: geometric_symmetrical\nDescription: Real geometric symmetrical reference image sourced from thynash/Rangify (Rangoli (97).jpg, 532x610).\nSymmetry: 8-fold_radial\nMotifs: geometric, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: matplotlib"
+  },
+  {
+    "title": "rangoli_105",
+    "category": "dot_based_muggu",
+    "content": "ID: rangoli_105\nCategory: dot_based_muggu\nDescription: Real dot based muggu reference image sourced from thynash/Rangify (Rangoli (98).jpg, 736x1308).\nSymmetry: 4-fold_rotational\nDot Grid: layout=diamond, dimensions=custom\nMotifs: dot, rangoli\nPalette: white, maroon, blue, yellow\nSuggested Renderer: turtle"
+  }
+]

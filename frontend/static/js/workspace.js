@@ -273,7 +273,42 @@ const WorkspaceManager = {
     // Setup initial test cases if empty
     this.setupDefaultTestCases();
 
-    window.showToast?.('Code synthesized and verified in sandbox!', 'success');
+    // Immediately render visual output if produced during the pipeline (e.g., rangoli/kolam, charts, turtle/SVG/PNG drawings)
+    if (data.visual_png_url || data.visual_svg) {
+      const rendered = this.renderVisualOutput(data.visual_svg, {
+        pngUrl: data.visual_png_url,
+        pngPath: data.visual_png_path,
+        prompt: data.requirement || this.currentRequirement,
+        status: data.test_passed ? 'Passed Visual Validation' : (data.error_type || 'Validation Warning'),
+        passed: Boolean(data.test_passed),
+        validation: data.visual_validation,
+        design: data.rangoli_design,
+      });
+      const outVal = document.getElementById('playground-output-val');
+      const badge = document.getElementById('playground-status-badge');
+      if (rendered) {
+        if (outVal) {
+          const valSummary = data.visual_validation?.summary || (data.test_stdout ? data.test_stdout : 'Visual output rendered below');
+          outVal.textContent = valSummary;
+          outVal.className = `output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text ${data.test_passed ? 'output-success' : 'output-error'} flex items-center whitespace-pre-wrap`;
+        }
+        if (badge) {
+          badge.textContent = data.test_passed ? 'Visual validated & rendered' : (data.error_type || 'Validation failed');
+          badge.className = data.test_passed ? 'text-[10px] font-mono text-emerald-400' : 'text-[10px] font-mono text-theme-accent';
+        }
+        document.getElementById('custom-input-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      window.showToast?.(data.test_passed ? 'Rangoli / visual image rendered!' : 'Visual validation reported issues', data.test_passed ? 'success' : 'warning');
+    } else if (
+      this.isStandaloneOrVisualCode(this.latestCode) &&
+      /\b(rangoli|kolam|muggu|alpona|draw|turtle|matplotlib|svg|mandala|chart|plot|flower|petal|butterfly|peacock|heart|diwali|house|tree|star|circle|square|triangle)\b/i.test(this.currentRequirement)
+    ) {
+      // Auto-execute visual scripts if SVG/PNG wasn't already returned from the pipeline
+      this.runScriptLive();
+      window.showToast?.('Rendering visual output...', 'success');
+    } else {
+      window.showToast?.('Code synthesized and verified in sandbox!', 'success');
+    }
 
     if (data.test_passed && window.confetti) {
       confetti({
@@ -364,19 +399,61 @@ const WorkspaceManager = {
     }
   },
 
-  renderVisualOutput(svgString) {
+  renderVisualOutput(svgString, meta = null) {
     const visualBox = document.getElementById('playground-visual-box');
     const visualCanvas = document.getElementById('playground-visual-canvas');
     if (!visualBox || !visualCanvas) return false;
 
-    const cleanSvg = this.sanitizeSvg(svgString);
-    if (!cleanSvg) {
+    const pngUrl = meta?.pngUrl || null;
+    const cleanSvg = svgString ? this.sanitizeSvg(svgString) : null;
+    if (!pngUrl && !cleanSvg) {
       visualBox.classList.add('hidden');
       visualCanvas.innerHTML = '';
       return false;
     }
 
-    visualCanvas.innerHTML = cleanSvg;
+    const esc = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    let mediaHtml = '';
+    if (pngUrl) {
+      mediaHtml = `<img src="${esc(pngUrl)}" alt="Generated Rangoli Design" class="max-w-full max-h-[480px] rounded-lg shadow-lg mx-auto block border border-white/10" />`;
+    } else {
+      mediaHtml = cleanSvg;
+    }
+
+    let metaHtml = '';
+    if (meta && (meta.prompt || meta.pngPath || meta.design)) {
+      const d = meta.design || {};
+      const details = [];
+      if (d.primary_motif) details.push(`Motif: ${d.primary_motif}`);
+      if (d.muggu_pattern) details.push(`Pattern: ${d.muggu_pattern}`);
+      if (d.dot_arrangement && d.is_chukkala_muggu) details.push(`Dots: ${d.dot_arrangement} [${(d.dot_row_counts || []).join('-')}]`);
+      if (d.line_style && d.is_chukkala_muggu) details.push(`Style: ${d.line_style}`);
+      if (d.shape) details.push(`Shape: ${d.shape}`);
+      const mg = meta.validation?.muggu_geometry;
+      if (mg) details.push(`Paths: ${mg.path_count}, Coords: ${mg.unique_coord_count}, Sig: ${mg.geometry_signature}`);
+      if (d.petal_count) details.push(`Petals: ${d.petal_count}${d.distinct_petal_colors ? ' (distinct colours)' : ''}`);
+      if (d.symmetry_label) details.push(`Symmetry: ${d.symmetry_label}`);
+      if (d.layers) details.push(`Layers: ${d.layers}`);
+      if (d.grid_explicit && d.rows && d.cols) details.push(`Grid: ${d.rows}×${d.cols}`);
+      if (d.color_names && d.color_names.length) details.push(`Colors: ${d.color_names.join(', ')}`);
+      if (d.decorations && d.decorations.length) details.push(`Decorations: ${d.decorations.join(', ')}`);
+      const statusBadgeColor = meta.passed === false ? 'text-rose-400' : 'text-emerald-400';
+      metaHtml = `
+        <div class="mt-3 w-full text-left rounded-lg bg-black/25 dark:bg-white/5 border border-theme-subtle p-3 space-y-1 text-[11px] font-mono text-slate-300">
+          ${meta.prompt ? `<div><span class="text-slate-400">Prompt:</span> ${esc(meta.prompt)}</div>` : ''}
+          ${meta.status ? `<div><span class="text-slate-400">Status:</span> <span class="${statusBadgeColor} font-semibold">${esc(meta.status)}</span></div>` : ''}
+          ${meta.pngPath ? `<div class="break-all"><span class="text-slate-400">Image Path:</span> ${esc(meta.pngPath)}</div>` : ''}
+          ${details.length ? `<div><span class="text-slate-400">Design:</span> ${esc(details.join(' • '))}</div>` : ''}
+        </div>
+      `;
+    }
+
+    visualCanvas.innerHTML = `<div class="w-full flex flex-col items-center">${mediaHtml}${metaHtml}</div>`;
     visualBox.classList.remove('hidden');
     return true;
   },
@@ -688,15 +765,21 @@ const WorkspaceManager = {
       if (timeVal) timeVal.textContent = `${res.execution_time_ms} ms`;
 
       if (res.success) {
-        if (res.svg) {
-          const renderedVisual = this.renderVisualOutput(res.svg);
+        if (res.png_url || res.svg) {
+          const renderedVisual = this.renderVisualOutput(res.svg, {
+            pngUrl: res.png_url,
+            pngPath: res.png_path,
+            prompt: this.currentRequirement,
+            status: 'Rendered successfully',
+            passed: true,
+          });
           if (renderedVisual) {
             if (outVal) {
-              outVal.textContent = res.stdout ? res.stdout : 'Visual output rendered below';
+              outVal.textContent = res.stdout ? res.stdout : (res.png_path ? `PNG saved: ${res.png_path}` : 'Visual output rendered below');
               outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center whitespace-pre-wrap';
             }
             if (badge) {
-              badge.textContent = 'Visual output rendered';
+              badge.textContent = res.png_url ? 'PNG image rendered' : 'Visual output rendered';
               badge.className = 'text-[10px] font-mono text-emerald-400';
             }
             if (res.stdout && stdoutBox && stdoutVal) {
@@ -705,7 +788,7 @@ const WorkspaceManager = {
             }
           } else {
             if (outVal) {
-              outVal.textContent = 'Visual Rendering Failed (Invalid SVG output)';
+              outVal.textContent = 'Visual Rendering Failed (Invalid SVG/PNG output)';
               outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-error flex items-center whitespace-pre-wrap';
             }
             if (badge) {
@@ -714,7 +797,7 @@ const WorkspaceManager = {
             }
             if (errBox && errVal) {
               errBox.classList.remove('hidden');
-              errVal.textContent = 'The program produced graphical output, but the browser could not parse or render the SVG markup.';
+              errVal.textContent = 'The program produced graphical output, but the browser could not parse or render the image.';
             }
           }
         } else if (res.stdout) {
@@ -727,13 +810,25 @@ const WorkspaceManager = {
             badge.className = 'text-[10px] font-mono text-emerald-400';
           }
         } else {
-          if (outVal) {
-            outVal.textContent = 'Program executed successfully with no output.';
-            outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center whitespace-pre-wrap';
-          }
-          if (badge) {
-            badge.textContent = 'Completed (no output)';
-            badge.className = 'text-[10px] font-mono text-slate-400';
+          const expectsVisual = /\b(rangoli|kolam|muggu|alpona|draw|turtle|matplotlib|svg|mandala|chart|plot|flower|petal|butterfly|peacock|heart|diwali)\b/i.test(this.currentRequirement || '');
+          if (expectsVisual) {
+            if (outVal) {
+              outVal.textContent = 'Validation Failed: Expected a visual Rangoli/drawing image, but no image output was produced.';
+              outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-error flex items-center whitespace-pre-wrap';
+            }
+            if (badge) {
+              badge.textContent = 'Missing Visual Output';
+              badge.className = 'text-[10px] font-mono text-theme-accent';
+            }
+          } else {
+            if (outVal) {
+              outVal.textContent = 'Program executed successfully with no output.';
+              outVal.className = 'output-display-box p-3.5 rounded-lg font-mono text-xs sm:text-sm select-text output-success flex items-center whitespace-pre-wrap';
+            }
+            if (badge) {
+              badge.textContent = 'Completed (no output)';
+              badge.className = 'text-[10px] font-mono text-slate-400';
+            }
           }
         }
       } else {

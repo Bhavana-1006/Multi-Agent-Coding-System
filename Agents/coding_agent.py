@@ -1,5 +1,10 @@
 import re
 from Agents.base_agent import BaseAgent
+from execution.rangoli_generator import (
+    build_rangoli_script,
+    is_rangoli_requirement,
+    parse_rangoli_constraints,
+)
 from execution.visual_sandbox import is_visual_or_standalone_requirement
 from schemas.state import ProjectState
 from llm.client import generate
@@ -25,12 +30,12 @@ class CodingAgent(BaseAgent):
         )
         self.n_candidates = n_candidates
 
-    def _generate_single_candidate(self, prompt: str, temperature: float = 0.2) -> str:
+    def _generate_single_candidate(self, prompt: str, temperature: float = 0.2, max_tokens: int = 4096) -> str:
         response = generate(
             prompt=prompt,
             system_prompt="You are a Senior Principal Software Engineer writing robust, highly optimized, and bug-free code.",
             temperature=temperature,
-            max_tokens=4096
+            max_tokens=max_tokens,
         )
         return extract_python_code(response)
 
@@ -56,6 +61,137 @@ class CodingAgent(BaseAgent):
             context_parts.append(f"Retrieved Patterns / Documentation:\n{state.retrieved_context}")
             
         full_context = "\n\n".join(context_parts)
+
+        if is_rangoli_requirement(state.raw_requirement):
+            rc = state.rangoli_design or parse_rangoli_constraints(state.raw_requirement)
+            state.rangoli_design = rc
+            has_blueprints = bool(
+                state.retrieved_context
+                and "Retrieved Rangoli Reference Blueprints" in state.retrieved_context
+            )
+
+            has_explicit_dot_grid = bool(rc.get("grid_explicit"))
+            has_custom_constraints = bool(
+                re.search(
+                    r"\b(connection|connections|adjacent|less than|at most|maximum|max|only one|single|flowers?|petals?|colors?|colours?|without|should|must|contain|include|degree|edge|edges|no\s+cross|non[\s-]crossing)\b",
+                    state.raw_requirement,
+                    re.IGNORECASE,
+                )
+            )
+            # For rich dynamic motifs (peacock, butterfly, heart, diwali, lotus, distinct multicolor petals,
+            # spiral/mandala, etc.), use the dynamic procedural engine directly so we guarantee crisp,
+            # accurate, complete visual geometry even without external LLM latency or truncation.
+            use_llm_first = (
+                not rc.get("uses_dynamic_engine")
+                and (has_blueprints or has_custom_constraints or not has_explicit_dot_grid)
+            )
+            if use_llm_first:
+                blueprint_guidance = (
+                    "inspired by the retrieved reference blueprints and user request."
+                    if has_blueprints
+                    else "faithfully matching the exact subject, motifs, and style described in the user request (do NOT fall back to a generic dot grid unless asked)."
+                )
+                rangoli_prompt = f"""Write a complete, self-contained Python Matplotlib script to draw a rich, symmetrical Indian Rangoli/Kolam/Muggu {blueprint_guidance}
+
+{full_context}
+
+Explicit Parsed Constraints:
+- Category: {rc['category']}
+- Primary Motif: {rc.get('primary_motif')}
+- Shape: {rc.get('shape')}
+- Layers: {rc.get('layers')}
+- Grid Dimensions: {f"{rc['rows']}x{rc['cols']}" if has_explicit_dot_grid else 'not specified (design freely for the requested motif)'}
+- Petal Count: {rc['petal_count'] if rc['petal_count'] is not None else 'choose harmoniously'}
+- Distinct Color Per Petal: {bool(rc.get('distinct_petal_colors'))}
+- Symmetry: {rc['symmetry_label'] or 'match the requested subject and style'}
+- Layout: {rc['layout'] or 'match the requested subject and style'}
+- Decorations: {', '.join(rc.get('decorations') or []) or 'traditional decorative borders'}
+- Requested Colors: {', '.join(rc['colors']) if rc['colors'] else 'use a vibrant traditional palette suited to the prompt'}
+
+STRICT REQUIREMENTS:
+- Keep the script CONCISE (under 65 lines, no long docstrings or verbose comments) so it completes cleanly without truncation.
+- Use `matplotlib.pyplot` (and `matplotlib.patches`) with `ax.set_aspect("equal")` and `ax.axis("off")`.
+- Do NOT use `os`, `subprocess`, `sys`, `tkinter`, `pygame`, or `input()`.
+- Do NOT merely print ASCII dots; faithfully draw the exact constraints and motifs requested by the user (and blueprint motifs if provided).
+- Ensure the drawing function is called inside `if __name__ == "__main__":` and ends with `plt.show()`.
+- Return ONLY executable Python code inside a ```python ... ``` block.
+"""
+                try:
+                    for idx, temp in enumerate((0.2, 0.45)):
+                        cand = self._generate_single_candidate(rangoli_prompt, temperature=temp, max_tokens=900)
+                        if not cand or not cand.strip():
+                            continue
+                        uses_visual = any(
+                            tok in cand for tok in ("matplotlib", "pylab", "turtle", "<svg")
+                        )
+                        has_render_call = any(
+                            tok in cand for tok in ("plt.show(", "savefig(", "turtle.done(", "print(")
+                        )
+                        if not (uses_visual and has_render_call):
+                            self.log(f"Rangoli LLM candidate #{idx + 1} missing visual renderer; retrying...")
+                            continue
+                        try:
+                            compile(cand, "<string>", "exec")
+                            import ast
+                            parsed = ast.parse(cand)
+                            defined_funcs = {
+                                n.name for n in parsed.body if isinstance(n, ast.FunctionDef)
+                            }
+                            if defined_funcs:
+                                has_top_level_call = any(
+                                    isinstance(n, ast.Call)
+                                    and isinstance(n.func, ast.Name)
+                                    and n.func.id in defined_funcs
+                                    for node in parsed.body
+                                    if not isinstance(node, ast.FunctionDef)
+                                    for n in ast.walk(node)
+                                )
+                                if not has_top_level_call:
+                                    self.log(f"Rangoli LLM candidate #{idx + 1} never calls its drawing function; retrying...")
+                                    continue
+                            state.code = cand
+                            state.action_history.append(self.name)
+                            state.step_count += 1
+                            self.log(
+                                f"Synthesized blueprint-guided {rc['category']} Rangoli script "
+                                f"({len(cand.splitlines())} lines)."
+                            )
+                            return state
+                        except SyntaxError:
+                            self.log(f"Rangoli LLM candidate #{idx + 1} failed syntax check; retrying...")
+                            continue
+                except Exception as exc:
+                    self.log(f"Rangoli LLM synthesis unavailable ({exc}); using dynamic procedural generator.")
+
+            # Dynamic procedural Rangoli engine / category-specific fallback generator
+            rangoli_code = build_rangoli_script(
+                rows=rc["rows"],
+                cols=rc["cols"],
+                category=rc["category"],
+                variant=rc["variant"],
+                petal_count=rc["petal_count"],
+                symmetry_folds=rc["symmetry_folds"],
+                layout=rc["layout"],
+                colors=rc["colors"],
+                design_spec=rc,
+            )
+            state.code = rangoli_code
+            state.action_history.append(self.name)
+            state.step_count += 1
+            if rc.get("is_chukkala_muggu"):
+                self.log(
+                    f"[MUGGU DEBUG] prompt={state.raw_requirement!r} | "
+                    f"arrangement={rc.get('dot_arrangement')} | "
+                    f"grid={rc['rows']}x{rc['cols']} | "
+                    f"row_counts={rc.get('dot_row_counts')} | "
+                    f"strategy={rc.get('muggu_pattern')} ({rc.get('line_style')}) | "
+                    f"continuous_loop={rc.get('continuous_loop')}"
+                )
+            self.log(
+                f"Synthesized {rc.get('muggu_pattern') or rc.get('primary_motif') or rc['category']} Matplotlib rangoli script "
+                f"({rc['rows']}x{rc['cols']}, {len(rangoli_code.splitlines())} lines)."
+            )
+            return state
 
         if is_visual_or_standalone_requirement(state.raw_requirement):
             prompt = f"""Write a complete, concise, standalone Python program to solve the following task:

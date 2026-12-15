@@ -279,6 +279,9 @@ class Turtle:
         self._pen_size = 1.0
         self._filling = False
         self._fill_points = []
+        self._recording_poly = False
+        self._poly = []
+        self._stamp_id = 0
         self._visible = visible
         self.screen = _DEFAULT_SCREEN
 
@@ -364,6 +367,8 @@ class Turtle:
         self._y = ny
         if self._filling:
             self._fill_points.append((self._x, self._y))
+        if self._recording_poly:
+            self._poly.append((self._x, self._y))
 
     def forward(self, distance):
         rad = math.radians(self._heading)
@@ -431,8 +436,25 @@ class Turtle:
             tx, ty = float(x), float(y)
         return math.degrees(math.atan2(ty - self._y, tx - self._x)) % 360.0
 
+    def begin_poly(self):
+        self._recording_poly = True
+        self._poly = [(self._x, self._y)]
+
+    def end_poly(self):
+        self._recording_poly = False
+
+    def get_poly(self):
+        return tuple(self._poly)
+
     def stamp(self):
-        return 0
+        self._stamp_id += 1
+        rad = math.radians(self._heading)
+        size = 10.0
+        tip = (self._x + size * math.cos(rad), self._y + size * math.sin(rad))
+        left = (self._x + size * 0.6 * math.cos(rad + 2.4), self._y + size * 0.6 * math.sin(rad + 2.4))
+        right = (self._x + size * 0.6 * math.cos(rad - 2.4), self._y + size * 0.6 * math.sin(rad - 2.4))
+        _SCENE.add_polygon([tip, left, right], self._fill_color, self._pen_color, max(1.0, self._pen_size * 0.8))
+        return self._stamp_id
 
     def dot(self, size=None, *color):
         d = float(size) if size is not None else max(self._pen_size + 4.0, 2.0 * self._pen_size)
@@ -496,7 +518,7 @@ for _name in (
     "pensize", "width", "pencolor", "fillcolor", "color", "begin_fill", "end_fill",
     "hideturtle", "ht", "showturtle", "st", "speed", "shape", "shapesize",
     "turtlesize", "write", "xcor", "ycor", "position", "pos", "heading", "isdown",
-    "distance", "towards", "stamp", "getscreen",
+    "distance", "towards", "stamp", "begin_poly", "end_poly", "get_poly", "getscreen",
 ):
     globals()[_name] = getattr(_DEFAULT_TURTLE, _name)
 

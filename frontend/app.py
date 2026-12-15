@@ -76,6 +76,7 @@ class AgentStepLog(BaseModel):
 
 class PipelineResponse(BaseModel):
     mode: str
+    requirement: str = ""
     success: bool
     total_steps: int
     total_reward: float
@@ -92,6 +93,11 @@ class PipelineResponse(BaseModel):
     test_details: List[Dict[str, Any]]
     test_stdout: str
     test_stderr: str
+    visual_svg: Optional[str] = None
+    visual_png_path: Optional[str] = None
+    visual_png_url: Optional[str] = None
+    visual_validation: Optional[Dict[str, Any]] = None
+    rangoli_design: Optional[Dict[str, Any]] = None
     error_type: Optional[str] = None
     structured_requirement: Optional[Dict[str, Any]] = None
     plan: Optional[List[str]] = None
@@ -124,9 +130,24 @@ class ScriptRunResponse(BaseModel):
     stdout: str = ""
     stderr: str = ""
     svg: Optional[str] = None
+    png_path: Optional[str] = None
+    png_url: Optional[str] = None
     output_type: str = "none"
     execution_time_ms: float = 0.0
     error: Optional[str] = None
+
+
+_GENERATED_RANGOLI_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "generated_rangoli")
+)
+
+
+def _png_url_for_path(png_path: Optional[str]) -> Optional[str]:
+    if not png_path:
+        return None
+    filename = os.path.basename(png_path)
+    return f"/api/rangoli_images/{filename}" if filename else None
+
 
 def build_pipeline_response(
     state: ProjectState,
@@ -139,8 +160,10 @@ def build_pipeline_response(
     if state.test_result and state.test_result.test_details:
         test_details_json = [t.model_dump() for t in state.test_result.test_details]
 
+    png_path = getattr(state, "visual_png_path", None)
     return PipelineResponse(
         mode=mode,
+        requirement=state.raw_requirement,
         success=bool(state.test_result and state.test_result.passed),
         total_steps=state.step_count,
         total_reward=round(state.total_reward, 2),
@@ -157,6 +180,11 @@ def build_pipeline_response(
         test_details=test_details_json,
         test_stdout=state.test_result.stdout if state.test_result else "",
         test_stderr=state.test_result.stderr if state.test_result else "",
+        visual_svg=state.visual_svg,
+        visual_png_path=png_path,
+        visual_png_url=_png_url_for_path(png_path),
+        visual_validation=getattr(state, "visual_validation", None),
+        rangoli_design=getattr(state, "rangoli_design", None),
         error_type=state.test_result.error_type if state.test_result else None,
         structured_requirement=state.structured_requirement.model_dump() if state.structured_requirement else None,
         plan=state.plan or [],
@@ -165,6 +193,18 @@ def build_pipeline_response(
         observation_vector=observation_vector if observation_vector is not None else state.to_feature_vector().tolist(),
         action_mask=action_mask or []
     )
+
+
+@app.get("/api/rangoli_images/{filename}")
+def serve_generated_rangoli_image(filename: str):
+    """Safely serve a generated Rangoli PNG image directly to the web UI."""
+    safe_name = os.path.basename(filename)
+    if not safe_name or not safe_name.lower().endswith(".png") or safe_name != filename:
+        raise HTTPException(status_code=400, detail="Invalid image filename.")
+    full_path = os.path.abspath(os.path.join(_GENERATED_RANGOLI_DIR, safe_name))
+    if not full_path.startswith(_GENERATED_RANGOLI_DIR + os.sep) or not os.path.isfile(full_path):
+        raise HTTPException(status_code=404, detail="Generated image not found.")
+    return FileResponse(full_path, media_type="image/png")
 
 @app.get("/api/config")
 def get_system_config():
@@ -246,13 +286,19 @@ def execute_standalone_script(req: ScriptRunRequest):
     if not code:
         raise HTTPException(status_code=400, detail="No source code available to execute.")
 
-    timeout = max(0.5, min(float(req.timeout or 5.0), 15.0))
-    result = run_script_in_sandbox(code=code, timeout=timeout)
+    timeout = max(0.5, min(float(req.timeout or 5.0), 25.0))
+    save_png = ("matplotlib" in code) or ("pylab" in code) or ("PIL" in code)
+    if save_png and timeout < 15.0:
+        timeout = 18.0
+    result = run_script_in_sandbox(code=code, timeout=timeout, save_png=save_png)
+    png_path = result.get("png_path")
     return ScriptRunResponse(
         success=result.get("success", False),
         stdout=result.get("stdout", ""),
         stderr=result.get("stderr", ""),
         svg=result.get("svg"),
+        png_path=png_path,
+        png_url=_png_url_for_path(png_path),
         output_type=result.get("output_type", "none"),
         execution_time_ms=result.get("execution_time_ms", 0.0),
         error=result.get("error"),

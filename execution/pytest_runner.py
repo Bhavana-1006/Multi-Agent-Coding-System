@@ -709,15 +709,62 @@ with open(out_file, "w", encoding="utf-8") as f:
             }
 
 
+def _uses_matplotlib(code: str) -> bool:
+    """Return True if the AST of code imports matplotlib or pylab."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return "matplotlib" in code or "pylab" in code
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root = alias.name.split(".")[0]
+                if root in ("matplotlib", "pylab"):
+                    return True
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            root = node.module.split(".")[0]
+            if root in ("matplotlib", "pylab"):
+                return True
+    return False
+
+
+_DEFAULT_PNG_OUTPUT_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.dirname(__file__)), "generated_rangoli")
+)
+
+
+def _save_png_bytes(png_bytes: bytes, output_dir: Optional[str] = None, prefix: str = "rangoli") -> Optional[str]:
+    """Persist PNG bytes to the generated output directory and return the absolute path."""
+    if not png_bytes:
+        return None
+    target_dir = output_dir or _DEFAULT_PNG_OUTPUT_DIR
+    try:
+        os.makedirs(target_dir, exist_ok=True)
+        import hashlib
+        digest = hashlib.sha256(png_bytes).hexdigest()[:10]
+        ts = time.strftime("%Y%m%d_%H%M%S")
+        filename = f"{prefix}_{ts}_{digest}.png"
+        out_path = os.path.join(target_dir, filename)
+        with open(out_path, "wb") as f:
+            f.write(png_bytes)
+        return out_path
+    except Exception:
+        return None
+
+
 def run_script_in_sandbox(
     code: str,
     timeout: float = 5.0,
     memory_limit_mb: int = 512,
+    save_png: bool = False,
+    png_output_dir: Optional[str] = None,
+    png_prefix: str = "rangoli",
 ) -> dict:
     """
-    Executes a standalone Python script (text, SVG, turtle, or matplotlib) in an
+    Executes a standalone Python script (text, SVG, turtle, matplotlib, or PIL) in an
     isolated sandbox directory without opening desktop windows.
-    Captures stdout, stderr, execution timing, and any rendered SVG visual output.
+    Captures stdout, stderr, execution timing, rendered SVG visual output, and
+    optionally saves a rendered PNG image to disk (returning png_path).
     """
     if not code or not code.strip():
         return {
@@ -725,6 +772,7 @@ def run_script_in_sandbox(
             "stdout": "",
             "stderr": "No code provided to execute.",
             "svg": None,
+            "png_path": None,
             "output_type": "error",
             "execution_time_ms": 0.0,
             "error": "EmptyCodeError",
@@ -738,6 +786,7 @@ def run_script_in_sandbox(
             "stdout": "",
             "stderr": f"SyntaxError on line {e.lineno}: {e.msg}\n  {e.text.strip() if e.text else ''}",
             "svg": None,
+            "png_path": None,
             "output_type": "error",
             "execution_time_ms": 0.0,
             "error": f"SyntaxError: {e.msg}",
@@ -750,6 +799,7 @@ def run_script_in_sandbox(
             "stdout": "",
             "stderr": security_violation,
             "svg": None,
+            "png_path": None,
             "output_type": "error",
             "execution_time_ms": 0.0,
             "error": "SecurityError",
@@ -765,16 +815,19 @@ def run_script_in_sandbox(
                 "Desktop GUI windows are not supported; use SVG output, turtle, or matplotlib instead."
             ),
             "svg": None,
+            "png_path": None,
             "output_type": "unsupported_graphics",
             "execution_time_ms": 0.0,
             "error": f"UnsupportedGraphicalLibrary: {unsupported_gui}",
         }
 
+    uses_mpl = _uses_matplotlib(code)
     with tempfile.TemporaryDirectory() as tmpdir:
         script_path = os.path.join(tmpdir, "solution.py")
         turtle_path = os.path.join(tmpdir, "turtle.py")
         runner_path = os.path.join(tmpdir, "script_runner.py")
         out_json_path = os.path.join(tmpdir, "script_output.json")
+        captured_png_file = os.path.join(tmpdir, "_captured_output.png")
 
         with open(script_path, "w", encoding="utf-8") as f:
             f.write(code)
@@ -797,12 +850,16 @@ import time
 import glob
 import traceback
 from contextlib import redirect_stdout, redirect_stderr
-""" + limit_block + """
+""" + limit_block + f"""
+_USES_MPL = {uses_mpl!r}
+_SAVE_PNG = {save_png!r}
+""" + """
 captured_stdout = io.StringIO()
 captured_stderr = io.StringIO()
 success = False
 err_msg = None
 mpl_svgs = []
+mpl_png_saved = False
 _plt = None
 
 start_time = time.perf_counter()
@@ -810,32 +867,85 @@ try:
     with open("solution.py", "r", encoding="utf-8") as sf:
         user_src = sf.read()
 
-    # Pre-configure headless matplotlib only when the script uses matplotlib
-    if "matplotlib" in user_src:
+    # Pre-configure headless matplotlib when the script imports matplotlib/pylab
+    if _USES_MPL:
         try:
             import matplotlib
             matplotlib.use("Agg", force=True)
             import matplotlib.pyplot as _plt
+            from matplotlib.figure import Figure as _MplFigure
             _orig_savefig = _plt.savefig
+            _orig_close = _plt.close
+            _orig_fig_savefig = _MplFigure.savefig
+            _in_capture = [False]
+
             def _capture_fig_svg(fig):
-                buf = io.StringIO()
-                fig.savefig(buf, format="svg", bbox_inches="tight")
-                svg_val = buf.getvalue()
-                if svg_val and svg_val not in mpl_svgs:
-                    mpl_svgs.append(svg_val)
+                global mpl_png_saved
+                if fig is None or _in_capture[0]:
+                    return
+                _in_capture[0] = True
+                try:
+                    # Only capture figures that actually contain drawn axes/artists
+                    if not fig.axes and not fig.patches and not fig.lines and not fig.texts:
+                        return
+                    buf = io.StringIO()
+                    _orig_fig_savefig(fig, buf, format="svg", bbox_inches="tight")
+                    svg_val = buf.getvalue()
+                    if svg_val and svg_val not in mpl_svgs:
+                        mpl_svgs.append(svg_val)
+                    if _SAVE_PNG:
+                        _orig_fig_savefig(
+                            fig,
+                            "_captured_output.png",
+                            format="png",
+                            dpi=150,
+                            bbox_inches="tight",
+                            facecolor=fig.get_facecolor(),
+                        )
+                        mpl_png_saved = True
+                finally:
+                    _in_capture[0] = False
+
             def _headless_show(*args, **kwargs):
                 for fignum in list(_plt.get_fignums()):
                     fig = _plt.figure(fignum)
                     _capture_fig_svg(fig)
-                    _plt.close(fig)
+                    _orig_close(fig)
+
             def _headless_savefig(*args, **kwargs):
                 res = _orig_savefig(*args, **kwargs)
                 if _plt.get_fignums():
                     _capture_fig_svg(_plt.gcf())
                 return res
+
+            def _headless_fig_savefig(self, *args, **kwargs):
+                res = _orig_fig_savefig(self, *args, **kwargs)
+                _capture_fig_svg(self)
+                return res
+
+            def _headless_close(fig=None):
+                try:
+                    if fig == "all":
+                        for fignum in list(_plt.get_fignums()):
+                            _capture_fig_svg(_plt.figure(fignum))
+                    elif fig is None:
+                        if _plt.get_fignums():
+                            _capture_fig_svg(_plt.gcf())
+                    elif isinstance(fig, int):
+                        if fig in _plt.get_fignums():
+                            _capture_fig_svg(_plt.figure(fig))
+                    elif hasattr(fig, "axes"):
+                        _capture_fig_svg(fig)
+                except Exception:
+                    pass
+                return _orig_close(fig)
+
             _plt.show = _headless_show
             _plt.savefig = _headless_savefig
-        except Exception:
+            _plt.close = _headless_close
+            _MplFigure.savefig = _headless_fig_savefig
+        except Exception as _mpl_exc:
+            captured_stderr.write(f"[Sandbox] Matplotlib headless setup failed: {_mpl_exc}\\n")
             _plt = None
 
     with redirect_stdout(captured_stdout), redirect_stderr(captured_stderr):
@@ -849,10 +959,8 @@ try:
     if _plt is not None and _plt.get_fignums():
         for fignum in list(_plt.get_fignums()):
             fig = _plt.figure(fignum)
-            buf = io.StringIO()
-            fig.savefig(buf, format="svg", bbox_inches="tight")
-            mpl_svgs.append(buf.getvalue())
-            _plt.close(fig)
+            _capture_fig_svg(fig)
+            _orig_close(fig)
     success = True
 except Exception as e:
     err_msg = f"{type(e).__name__}: {e}"
@@ -873,11 +981,21 @@ else:
             svg_content = uf.read().strip()
             break
 
+png_file_found = None
+if mpl_png_saved and os.path.exists("_captured_output.png"):
+    png_file_found = "_captured_output.png"
+elif _SAVE_PNG:
+    for pfile in sorted(glob.glob("*.png")):
+        if os.path.isfile(pfile) and os.path.getsize(pfile) > 0:
+            png_file_found = pfile
+            break
+
 res = {
     "success": success,
     "stdout": captured_stdout.getvalue(),
     "stderr": captured_stderr.getvalue().strip(),
     "svg": svg_content,
+    "png_file": png_file_found,
     "execution_time_ms": round(elapsed_ms, 2),
     "error": err_msg,
 }
@@ -901,6 +1019,17 @@ with open("script_output.json", "w", encoding="utf-8") as f:
                     data = json.load(rf)
                 raw_stdout = data.get("stdout", "") or ""
                 svg_out = data.get("svg")
+                saved_png_path = None
+                png_rel = data.get("png_file")
+                if save_png and png_rel:
+                    cand_png = os.path.join(tmpdir, png_rel)
+                    if os.path.isfile(cand_png):
+                        with open(cand_png, "rb") as pf:
+                            saved_png_path = _save_png_bytes(
+                                pf.read(),
+                                output_dir=png_output_dir,
+                                prefix=png_prefix,
+                            )
                 if not svg_out and raw_stdout:
                     extracted_svg, remaining_stdout = extract_svg_from_text(raw_stdout)
                     if extracted_svg:
@@ -913,8 +1042,8 @@ with open("script_output.json", "w", encoding="utf-8") as f:
 
                 if not data.get("success", False):
                     out_type = "error"
-                elif svg_out:
-                    out_type = "svg"
+                elif svg_out or saved_png_path:
+                    out_type = "svg" if svg_out else "png"
                 elif raw_stdout:
                     out_type = "text"
                 else:
@@ -925,6 +1054,7 @@ with open("script_output.json", "w", encoding="utf-8") as f:
                     "stdout": raw_stdout,
                     "stderr": data.get("stderr", ""),
                     "svg": svg_out,
+                    "png_path": saved_png_path,
                     "output_type": out_type,
                     "execution_time_ms": float(data.get("execution_time_ms", 0.0)),
                     "error": data.get("error"),
@@ -935,6 +1065,7 @@ with open("script_output.json", "w", encoding="utf-8") as f:
                 "stdout": sub.stdout.strip(),
                 "stderr": sub.stderr.strip() or "Script runner failed to produce output.",
                 "svg": None,
+                "png_path": None,
                 "output_type": "error",
                 "execution_time_ms": 0.0,
                 "error": "ExecutionError",
@@ -945,6 +1076,7 @@ with open("script_output.json", "w", encoding="utf-8") as f:
                 "stdout": "",
                 "stderr": f"Execution timed out after {timeout} seconds.",
                 "svg": None,
+                "png_path": None,
                 "output_type": "error",
                 "execution_time_ms": timeout * 1000.0,
                 "error": "TimeoutError",
@@ -955,6 +1087,7 @@ with open("script_output.json", "w", encoding="utf-8") as f:
                 "stdout": "",
                 "stderr": f"Sandbox execution error: {ex}",
                 "svg": None,
+                "png_path": None,
                 "output_type": "error",
                 "execution_time_ms": 0.0,
                 "error": type(ex).__name__,
